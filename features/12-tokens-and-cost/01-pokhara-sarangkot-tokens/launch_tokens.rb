@@ -7,10 +7,7 @@
 # - tokens.input and tokens.output are integers on a finished message.
 # - cost.total is read off the same message.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module PokharaSarangkotTokens
   # The launch clerk at Sarangkot reads one thermal window off the posted
@@ -51,32 +48,33 @@ module PokharaSarangkotTokens
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
+      # region: ask
+      # focus: ask
       brief = chat.ask(BOARD_QUESTION)
+      # endregion: ask
 
+      # region: tokens
+      # focus: tokens
       Result.new(
         brief: brief.content,
         input_tokens: brief.tokens.input,
         output_tokens: brief.tokens.output,
         thinking_tokens: brief.tokens.thinking,
+      # endregion: tokens
+        # region: cost
+        # focus: cost
         cost_total: brief.cost.total,
         finish: brief.finish_reason,
         roles: chat.messages.map(&:role)
       )
+        # endregion: cost
     end
 
     def self.open_chat
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openrouter))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter)
   end
 end
 

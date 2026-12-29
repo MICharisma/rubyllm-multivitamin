@@ -7,10 +7,7 @@
 # - The desk keeps lots whose score is at least the first-place score
 #   minus a margin.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module FrancistownAgateCutoff
   class AgateCutoff
@@ -30,28 +27,32 @@ module FrancistownAgateCutoff
     def self.conduct
       configure
 
+      # region: score
+      # focus: score
       ranked = RubyLLM.rerank(QUERY, LOTS, **Multivitamin::Models.rerank)
       top = ranked.results.first.score
       floor = top - MARGIN
-      kept = ranked.results.select { |row| row.score >= floor }
-      dropped = ranked.results.reject { |row| row.score >= floor }
+      # endregion: score
+      # region: partition
+      # focus: partition
+      kept, dropped = ranked.results.partition { |row| row.score >= floor }
+      # endregion: partition
+      # region: lambda
+      # focus: ->
+      entry = ->(row) { { index: row.index, score: row.score } }
+      # endregion: lambda
 
+      # region: map
+      # focus: &entry
       Result.new(
-        kept: kept.map { |row| { index: row.index, score: row.score } },
-        dropped: dropped.map { |row| { index: row.index, score: row.score } },
+        kept: kept.map(&entry),
+        dropped: dropped.map(&entry),
         top_score: top
+      # endregion: map
       )
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter, timeout: 60)
   end
 end
 

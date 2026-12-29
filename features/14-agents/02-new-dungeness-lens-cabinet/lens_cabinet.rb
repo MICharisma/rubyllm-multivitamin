@@ -7,10 +7,7 @@
 # - tool_options choice: forces that tool on the first ask.
 # - self.tool_name keeps a short domain name.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module NewDungenessLensCabinet
   class PostedLensDrawer < RubyLLM::Tool
@@ -26,16 +23,22 @@ module NewDungenessLensCabinet
       Bullseye drawer: spare 4th-order panel, wrapped, marked ND-4.
     TEXT
 
+    # region: execute
+    # focus: execute
     def execute
       CARD
     end
+    # endregion: execute
   end
 
+  # region: tool-options
+  # focus: tool_options
   class LensKeeper < RubyLLM::Agent
     model Multivitamin::Models::OPENAI_CHAT, provider: :openai
     tools PostedLensDrawer
     tool_options choice: PostedLensDrawer
     temperature 0.2
+  # endregion: tool-options
 
     instructions <<~TEXT.strip
       You are the lens keeper at New Dungeness Light Station.
@@ -65,15 +68,21 @@ module NewDungenessLensCabinet
 
     def self.conduct
       configure
+      # region: ask
+      # focus: ask
       agent = open_agent
       answer = agent.ask(DRAWER_QUESTION)
       tool_message = agent.messages.find { |message| message.role == :tool }
+      # endregion: ask
 
+      # region: tools
+      # focus: tools
       Result.new(
         answer: answer.content,
         roles: agent.messages.map(&:role),
         tool_content: tool_message&.content,
         tool_names: agent.tools.keys.map(&:to_s),
+      # endregion: tools
         finish: answer.finish_reason,
         cost: answer.cost.total
       )
@@ -88,15 +97,7 @@ module NewDungenessLensCabinet
       agent
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

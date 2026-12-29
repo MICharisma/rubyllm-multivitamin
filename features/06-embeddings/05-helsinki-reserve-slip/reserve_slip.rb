@@ -36,23 +36,32 @@ module HelsinkiReserveSlip
     def self.conduct
       configure
       args = Multivitamin::Models.embed(provider: :openai)
+      # region: task-type
+      # focus: RETRIEVAL_QUERY
       query = RubyLLM.embed(
         REMARK,
         **args,
         task_type: "RETRIEVAL_QUERY",
         title: "Helsinki reserve slip B4"
       )
+      # endregion: task-type
+      # region: task-type-2
+      # focus: RETRIEVAL_DOCUMENT
       document = RubyLLM.embed(
         REMARK,
         **args,
         task_type: "RETRIEVAL_DOCUMENT",
         title: "Helsinki reserve slip B4"
       )
+      # endregion: task-type-2
 
       Result.new(
+        # region: cosine
+        # focus: cosine
         query_vector: query.vectors,
         document_vector: document.vectors,
         score: cosine(query.vectors, document.vectors),
+        # endregion: cosine
         model_id: query.model,
         query_tokens: query.tokens.input,
         cost: query.cost.total + document.cost.total

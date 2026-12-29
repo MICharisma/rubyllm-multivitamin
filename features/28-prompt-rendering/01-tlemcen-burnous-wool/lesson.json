@@ -1,0 +1,58 @@
+{
+  "title": "Tlemcen burnous wool",
+  "source": "burnous.rb",
+  "steps": [
+    {
+      "label": "Resolve files from the weaver’s directory",
+      "api": "in_root",
+      "regions": [
+        {
+          "name": "in-root",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Supply Yasmina and her lot as locals",
+      "api": "render_prompt",
+      "regions": [
+        {
+          "name": "render-prompt",
+          "role": "primary"
+        },
+        {
+          "name": "in-root",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Use the rendered orders as the chat’s instructions",
+      "api": "with_instructions",
+      "regions": [
+        {
+          "name": "with-instructions",
+          "role": "primary"
+        },
+        {
+          "name": "render-prompt",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the finished prompt with the reply",
+      "api": "Result.new",
+      "regions": [
+        {
+          "name": "result-new",
+          "role": "primary"
+        },
+        {
+          "name": "with-instructions",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

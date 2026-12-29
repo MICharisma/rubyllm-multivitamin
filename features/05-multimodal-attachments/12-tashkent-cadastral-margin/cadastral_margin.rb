@@ -7,16 +7,16 @@
 # - RubyLLM sniffs the MIME type from the bytes. The caller does not pass one.
 # - The request sends image/png, and the reply names the correction in the margin.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module TashkentCadastralMargin
   # The plotter saved the margin scan without an extension. The clerk
   # still hands that path to ask.
   class CadastralMargin
+    # region: file-expand-path
+    # focus: File.expand_path
     SCAN = File.expand_path("cadastral-margin", __dir__)
+    # endregion: file-expand-path
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the cadastre clerk in Tashkent.
@@ -34,17 +34,26 @@ module TashkentCadastralMargin
 
     def self.conduct
       configure
+      # region: attachment-new
+      # focus: Attachment.new
       scan = RubyLLM::Attachment.new(SCAN)
+      # endregion: attachment-new
+      # region: ask
+      # focus: ask
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       notice = chat.ask(CORRECTION_QUESTION, with: scan)
+      # endregion: ask
 
+      # region: mime-type
+      # focus: mime_type
       Result.new(
         notice: notice.content,
         mime_type: scan.mime_type,
         extension: scan.extension,
         attachment_type: scan.type,
         finish: notice.finish_reason,
+      # endregion: mime-type
         cost: notice.cost.total
       )
     end
@@ -56,15 +65,7 @@ module TashkentCadastralMargin
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

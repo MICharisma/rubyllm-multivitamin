@@ -1,0 +1,58 @@
+{
+  "title": "Kyoto Fushimi lantern watch",
+  "source": "lantern_watch.rb",
+  "steps": [
+    {
+      "label": "Prepare Haruka’s relief briefing before tracing",
+      "api": "RubyLLM.chat",
+      "regions": [
+        {
+          "name": "rubyllm-chat",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Turn tracing on twice in the same capture",
+      "api": "OpenTelemetry.enable",
+      "regions": [
+        {
+          "name": "opentelemetry-enable",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-chat",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record one lantern handoff",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "opentelemetry-enable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Expect just one client span with the gem’s version",
+      "api": "capture.spans",
+      "regions": [
+        {
+          "name": "lantern_watch_test.rb#capture-spans",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

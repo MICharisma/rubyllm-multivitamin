@@ -6,10 +6,7 @@
 # - A chat must be awaiting the model before it can enter a batch.
 # - After a live tool round, ask_later stages the next turn for RubyLLM.batch.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module FaenzaMaiolicaBowl
   class PostedMaiolicaCard < RubyLLM::Tool
@@ -51,25 +48,26 @@ module FaenzaMaiolicaBowl
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
+      # region: with-tool-options
+      # focus: with_tool_options
       chat.with_tools(PostedMaiolicaCard)
       chat.with_tool_options(choice: PostedMaiolicaCard)
       chat.ask(FIRST)
       tool_roles = chat.messages.map(&:role)
+      # endregion: with-tool-options
+      # region: ask-later
+      # focus: ask_later
       chat.ask_later(FOLLOW)
       awaiting = !chat.complete? && %i[user tool].include?(chat.messages.last.role)
+      # endregion: ask-later
+      # region: rubyllm-batch
+      # focus: RubyLLM.batch
       batch = RubyLLM.batch([chat])
       Result.new(tool_roles: tool_roles, batch_id: batch.id, status: batch.status, awaiting: awaiting)
+      # endregion: rubyllm-batch
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
 
     def self.open_chat(model: nil)
       kwargs = Multivitamin::Models.chat(provider: :openai)

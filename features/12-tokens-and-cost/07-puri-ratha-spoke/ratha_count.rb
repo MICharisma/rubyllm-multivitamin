@@ -9,10 +9,7 @@
 # - cost_for on gpt-4.1-mini, using Tokens without reported_cost, is a
 #   registry estimate for the same work.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module PuriRathaSpoke
   # The spoke clerk at the Puri ratha yard files the morning count on
@@ -57,21 +54,36 @@ module PuriRathaSpoke
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
+      # region: ask
+      # focus: ask
       brief = chat.ask(BOARD_QUESTION)
+      # endregion: ask
 
+      # region: tokens-new
+      # focus: Tokens.new
       work = RubyLLM::Tokens.new(input: brief.tokens.input, output: brief.tokens.output)
+      # endregion: tokens-new
+      # region: model-default
+      # focus: Model.default
       mini = RubyLLM.models.find("gpt-4.1-mini", provider: :openai)
       unlisted = RubyLLM::Model.default(UNLISTED, "openai")
+      # endregion: model-default
 
       Result.new(
         brief: brief.content,
+        # region: reported-cost
+        # focus: reported_cost
         cost_total: brief.cost.total,
         cost_input: brief.cost.input,
         cost_output: brief.cost.output,
         reported_cost: brief.tokens.reported_cost,
+        # endregion: reported-cost
+        # region: cost-for
+        # focus: cost_for
         registry_mini_total: mini.cost_for(work).total,
         unlisted_with_reported: unlisted.cost_for(brief.tokens).total,
         bare_unlisted_total: unlisted.cost_for(work).total,
+        # endregion: cost-for
         input_tokens: brief.tokens.input,
         output_tokens: brief.tokens.output
       )
@@ -81,15 +93,7 @@ module PuriRathaSpoke
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openrouter))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter)
   end
 end
 

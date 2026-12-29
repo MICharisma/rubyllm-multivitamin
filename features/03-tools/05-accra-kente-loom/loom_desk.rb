@@ -17,9 +17,12 @@ module AccraKenteLoom
 
     def self.tool_name = "reed_sett"
 
+    # region: execute
+    # focus: execute
     def execute
       "Bonwire reed sett at 14:00 is 11.2 ends per centimetre."
     end
+    # endregion: execute
   end
 
   class ClothLength < RubyLLM::Tool
@@ -36,9 +39,12 @@ module AccraKenteLoom
       @cards = cards
     end
 
+    # region: execute-2
+    # focus: execute
     def execute(cloth:)
       @cards.fetch(cloth.to_i) { "No length card for cloth #{cloth}." }
     end
+    # endregion: execute-2
   end
 
   class LoomDesk
@@ -62,8 +68,11 @@ module AccraKenteLoom
       configure
 
       chat = open_desk
+      # region: with-tool-options
+      # focus: :required
       chat.with_tool_options(choice: :required)
       answer = chat.ask(LOOM_QUESTION)
+      # endregion: with-tool-options
 
       Result.new(
         answer: answer.content,
@@ -80,7 +89,10 @@ module AccraKenteLoom
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tools
+      # focus: with_tools
       chat.with_tools(ReedSett, ClothLength.new(cards: LENGTH_CARDS))
+      # endregion: with-tools
       chat
     end
 

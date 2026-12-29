@@ -1,6 +1,8 @@
 # Durable agents and Rails · 01 · Kyoto torii watch
 
-One persisted move per ActiveJob; enqueue unless complete? or waiting?.
+The lantern crew reaches Fushimi Inari at 06:20. Can it fit through the lower
+passage? Follow the watch ID from the queued question to the job that reads
+the width and the job that writes the answer.
 
 **What it teaches**
 

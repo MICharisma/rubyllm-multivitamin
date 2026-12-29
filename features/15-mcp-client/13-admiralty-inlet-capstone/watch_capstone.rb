@@ -7,21 +7,21 @@
 # - The second question uses the earlier tool result without repeating the board.
 # - close ends the stdio process.
 
-require "logger"
 require "rbconfig"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module AdmiraltyInletMcpCapstone
   SERVER = File.expand_path("../stdio_server.rb", __dir__)
   PROFILE = File.expand_path("desk.json", __dir__)
 
+  # region: prefix
+  # focus: prefix
   class AdmiraltyInletWatchDesk < RubyLLM::MCP
     command RbConfig.ruby, SERVER, PROFILE
     only :posted_tide_board, :posted_horn_card
     prefix :admiralty
   end
+  # endregion: prefix
 
   class WatchCapstone
     INSTRUCTIONS = <<~TEXT.strip
@@ -53,15 +53,26 @@ module AdmiraltyInletMcpCapstone
     def self.conduct
       configure
       desk = AdmiraltyInletWatchDesk.new
+      # region: resource
+      # focus: resource
       latch = desk.resource("watch://admiralty-inlet/lens-latch.md")
+      # endregion: resource
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-mcp
+      # focus: with_mcp
       chat.with_mcp(desk)
       tide = chat.ask(TIDE_QUESTION)
+      # endregion: with-mcp
+      # region: ask
+      # focus: with:
       horn = chat.ask(HORN_QUESTION, with: latch)
+      # endregion: ask
 
+      # region: messages
+      # focus: messages
       Result.new(
         tide_answer: tide.content,
         horn_answer: horn.content,
@@ -70,6 +81,7 @@ module AdmiraltyInletMcpCapstone
         latch_uri: latch.uri,
         tool_names: chat.tools.keys.map(&:to_s)
       )
+      # endregion: messages
     ensure
       desk&.close
     end
@@ -78,15 +90,7 @@ module AdmiraltyInletMcpCapstone
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

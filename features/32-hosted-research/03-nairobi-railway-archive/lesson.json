@@ -1,0 +1,44 @@
+{
+  "title": "Nairobi railway archive",
+  "source": "railway_archive.rb",
+  "steps": [
+    {
+      "label": "Turn a retention rule into a research brief",
+      "api": "proc",
+      "regions": [
+        {
+          "name": "proc",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Consult the documentation server about carriage scans",
+      "api": "provider_tools",
+      "regions": [
+        {
+          "name": "provider-tools",
+          "role": "primary"
+        },
+        {
+          "name": "proc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the names of the tools behind the answer",
+      "api": "then",
+      "regions": [
+        {
+          "name": "then",
+          "role": "primary"
+        },
+        {
+          "name": "provider-tools",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

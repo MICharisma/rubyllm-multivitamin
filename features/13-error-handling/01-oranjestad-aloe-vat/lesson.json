@@ -1,0 +1,44 @@
+{
+  "title": "Oranjestad aloe vat",
+  "source": "missing_key.rb",
+  "steps": [
+    {
+      "label": "Remove the keys before the aloe-vat exercise",
+      "api": "RubyLLM.configure",
+      "regions": [
+        {
+          "name": "rubyllm-configure",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Try to open a chat without making a request",
+      "api": "RubyLLM.chat",
+      "regions": [
+        {
+          "name": "rubyllm-chat",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-configure",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which rescue clause catches the missing configuration",
+      "api": "ConfigurationError",
+      "regions": [
+        {
+          "name": "configurationerror",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-chat",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -70,6 +70,8 @@ module SoussePressAndStall
       configure
       args = ConfigurationPaidOpenrouter.chat_args
 
+      # region: rubyllm-context
+      # focus: RubyLLM.context
       mill = RubyLLM.context do |config|
         config.openrouter_app_name = MILL_TITLE
         config.openrouter_app_url = MILL_URL
@@ -78,7 +80,10 @@ module SoussePressAndStall
       mill_chat.with_instructions(MILL_INSTRUCTIONS)
       mill_chat.with_temperature(0.2)
       mill_brief = mill_chat.ask(MILL_QUESTION)
+      # endregion: rubyllm-context
 
+      # region: rubyllm-context-2
+      # focus: RubyLLM.context
       stall = RubyLLM.context do |config|
         config.openrouter_app_name = STALL_TITLE
         config.openrouter_app_url = STALL_URL
@@ -87,7 +92,10 @@ module SoussePressAndStall
       stall_chat.with_instructions(STALL_INSTRUCTIONS)
       stall_chat.with_temperature(0.2)
       stall_log = stall_chat.ask(STALL_QUESTION)
+      # endregion: rubyllm-context-2
 
+      # region: config
+      # focus: RubyLLM.config
       Result.new(
         mill_brief: mill_brief.content,
         stall_log: stall_log.content,
@@ -96,6 +104,7 @@ module SoussePressAndStall
         global_title_after: RubyLLM.config.openrouter_app_name,
         global_url_after: RubyLLM.config.openrouter_app_url
       )
+      # endregion: config
     end
 
     def self.open_chat(context, args)

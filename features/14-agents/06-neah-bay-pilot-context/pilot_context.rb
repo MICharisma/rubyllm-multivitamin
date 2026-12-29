@@ -26,16 +26,22 @@ module NeahBayPilotContext
       Do not invent ladder lengths.
     TEXT
 
+    # region: context
+    # focus: context
     # Zero-argument form defers until the chat is built, so the isolated
     # copy includes the key configure() just set. An arity-1 block would
     # snapshot at class load, before that key exists.
     context do
+    # endregion: context
+      # region: rubyllm-context
+      # focus: RubyLLM.context
       RubyLLM.context do |config|
         config.openrouter_app_name = "Neah Bay pilot boat Alden"
         config.openrouter_app_url = "https://www.navcen.uscg.gov/"
         config.request_timeout = 90
       end
     end
+      # endregion: rubyllm-context
   end
 
   class LadderBrief
@@ -61,11 +67,16 @@ module NeahBayPilotContext
       keyword_init: true
     )
 
+    # region: ask
+    # focus: ask
     def self.conduct
       configure
       agent = open_agent
       brief = agent.ask(LADDER_QUESTION)
+    # endregion: ask
 
+      # region: request-timeout
+      # focus: request_timeout
       Result.new(
         brief: brief.content,
         roles: agent.messages.map(&:role),
@@ -73,6 +84,7 @@ module NeahBayPilotContext
         global_timeout_after: RubyLLM.config.request_timeout,
         agent_timeout: agent.context.config.request_timeout
       )
+      # endregion: request-timeout
     end
 
     def self.open_agent

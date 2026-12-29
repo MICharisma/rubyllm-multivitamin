@@ -9,10 +9,7 @@
 #   POST.
 # - request_shape is nil: embeddings send no conversation.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module SzegedPaprikaMill
   # The mill clerk pastes a season of Szeged paprika dryer readings into
@@ -40,26 +37,37 @@ module SzegedPaprikaMill
       configure
 
       error = nil
+      # region: rubyllm-embed
+      # focus: RubyLLM.embed
       begin
         RubyLLM.embed(
           logbook,
           model: Multivitamin::Models::OPENAI_EMBEDDING,
           provider: :openai
         )
+      # endregion: rubyllm-embed
+      # region: rescue
+      # focus: rescue
       rescue RubyLLM::Error => raised
         error = raised
       end
+      # endregion: rescue
 
       Result.new(
         error: error,
+        # region: request-shape
+        # focus: request_shape
         status: error&.response&.status,
         message: error&.message,
         shape: error&.request_shape,
         is_llm_error: error.is_a?(RubyLLM::Error),
         retried: false
       )
+        # endregion: request-shape
     end
 
+    # region: times
+    # focus: times
     def self.logbook
       lines = [INSTRUCTIONS_NOTE]
       700.times do |index|
@@ -69,16 +77,9 @@ module SzegedPaprikaMill
       end
       lines.join("\n")
     end
+    # endregion: times
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

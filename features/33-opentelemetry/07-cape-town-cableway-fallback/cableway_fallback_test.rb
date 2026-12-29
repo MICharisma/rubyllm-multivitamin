@@ -11,6 +11,8 @@ class CapeTownCablewayFallbackTest < Minitest::Test
 
     assert_includes capture.value.fetch(:message).content, "11:30"
     assert_equal ["RateLimitError"], capture.value.fetch(:fallback_errors)
+    # region: parent-span-id
+    # focus: parent_span_id
     attempts = capture.spans.select { |span| span.kind == :client }
     assert_equal 2, attempts.size
     failed, spare = attempts
@@ -21,6 +23,7 @@ class CapeTownCablewayFallbackTest < Minitest::Test
     refute spare.attributes.key?("error.type")
     assert_equal failed.parent_span_id, spare.parent_span_id
     assert_equal 1, capture.spans.map(&:trace_id).uniq.size
+    # endregion: parent-span-id
   end
 
   def test_cassette_has_only_filtered_credentials

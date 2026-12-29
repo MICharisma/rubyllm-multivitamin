@@ -27,9 +27,12 @@ module PetraCisternHandover
     Multivitamin::Durable.prepare!(chat_class: WatchLog, message_class: WatchEntry, **options)
   end
 
+  # region: question
+  # focus: question
   CisternCard = Data.define(:custodian, :cistern, :litres) do
     def question = "Petra card: #{custodian} logged #{litres} litres in #{cistern}. Repeat the custodian, cistern and litres."
   end
+  # endregion: question
 
   class WaterKeeper < RubyLLM::Agent
     chat_model WatchLog
@@ -40,24 +43,36 @@ module PetraCisternHandover
   module Handover
     module_function
 
+    # region: tap
+    # focus: tap
     def stage(card)
       WaterKeeper.create!.tap { |watch| watch.ask_later(card.question) }.id
     end
+    # endregion: tap
 
+    # region: then
+    # focus: then
     def resume(watch_id)
       WaterKeeper.find(watch_id).then do |watch|
         opening = watch.complete
         watch.ask_later("Which cistern did Salma log? Keep the cistern name.")
+    # endregion: then
+        # region: find
+        # focus: find
         { opening: opening.content, follow_up: WaterKeeper.find(watch_id).complete.content,
           system_rows: WatchLog.find(watch_id).watch_entries.where(role: :system).count }
       end
     end
+        # endregion: find
   end
 
   def self.conduct
     prepare!
+    # region: then-5
+    # focus: then
     CisternCard.new(custodian: "Salma", cistern: "Siq inlet", litres: 840)
                .then { Handover.stage(_1) }.then { Handover.resume(_1) }
+    # endregion: then-5
   end
 end
 

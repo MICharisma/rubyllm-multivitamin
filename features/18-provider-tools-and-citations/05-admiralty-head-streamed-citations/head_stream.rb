@@ -8,10 +8,7 @@
 # - The completed message has the full, deduplicated list.
 # - server_tool_calls on that message still names web_search_call.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module AdmiraltyHeadStreamedCitations
   # The lighthouse at Admiralty Head, on the west side of Whidbey, dictates
@@ -47,25 +44,37 @@ module AdmiraltyHeadStreamedCitations
     def self.conduct
       configure
       chat = open_chat
+      # region: with-provider-tools
+      # focus: with_provider_tools
       chat.with_instructions(INSTRUCTIONS)
       chat.with_provider_tools(:web_search)
+      # endregion: with-provider-tools
 
+      # region: filter-map
+      # focus: filter_map
       chunk_urls = []
       chunks_with_citations = 0
       message = chat.ask(QUESTION) do |chunk|
-        urls = chunk.citations.map(&:url).compact
+        urls = chunk.citations.filter_map(&:url)
         next if urls.empty?
+      # endregion: filter-map
 
+        # region: concat
+        # focus: concat
         chunks_with_citations += 1
         chunk_urls.concat(urls)
       end
+        # endregion: concat
 
       Result.new(
         speech: message.content,
+        # region: uniq
+        # focus: uniq
         citations: message.citations,
         chunk_citation_urls: chunk_urls.uniq,
         chunks_with_citations: chunks_with_citations,
         call_types: message.server_tool_calls.map(&:type),
+        # endregion: uniq
         search_requests: message.tokens.server_tool_use&.[]("web_search_requests"),
         cost: message.cost.total
       )
@@ -78,15 +87,7 @@ module AdmiraltyHeadStreamedCitations
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

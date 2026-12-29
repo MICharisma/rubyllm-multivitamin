@@ -1,0 +1,58 @@
+{
+  "title": "Salvador acarajé stall",
+  "source": "acaraje_stall.rb",
+  "steps": [
+    {
+      "label": "Limit the result to one acarajé stall",
+      "api": "top_n",
+      "regions": [
+        {
+          "name": "top-n",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Require exactly one winner",
+      "api": "pattern matching",
+      "regions": [
+        {
+          "name": "pattern-matching",
+          "role": "primary"
+        },
+        {
+          "name": "top-n",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give the clerk only that stall’s description",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "pattern-matching",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the source position beside the reply",
+      "api": "index",
+      "regions": [
+        {
+          "name": "index",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

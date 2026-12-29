@@ -42,13 +42,24 @@ module LusakaWardHandover
 
     def self.conduct
       configure
+      # region: rubyllm-embed
+      # focus: RubyLLM.embed
       bodies = [QUERY, *LOGS.map(&:body)]
       embedding = RubyLLM.embed(bodies, **Multivitamin::Models.embed(provider: :openai))
+      # endregion: rubyllm-embed
+      # region: fetch
+      # focus: fetch
       query_vector = embedding.vectors.fetch(0)
+      # endregion: fetch
+      # region: sort-by
+      # focus: sort_by
       ranking = LOGS.each_with_index.map do |log, index|
         Ranked.new(title: log.title, score: cosine(query_vector, embedding.vectors.fetch(index + 1)))
       end.sort_by { |row| -row.score }
+      # endregion: sort-by
 
+      # region: result-new
+      # focus: Result.new
       Result.new(
         winner: ranking.fetch(0).title,
         ranking: ranking,
@@ -56,6 +67,7 @@ module LusakaWardHandover
         input_tokens: embedding.tokens.input,
         cost: embedding.cost.total,
         roles: %i[query corpus]
+      # endregion: result-new
       )
     end
 

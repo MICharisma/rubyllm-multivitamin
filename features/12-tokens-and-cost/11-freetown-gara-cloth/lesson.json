@@ -1,0 +1,44 @@
+{
+  "title": "Freetown gara-cloth harvest tools",
+  "source": "gara_cloth.rb",
+  "steps": [
+    {
+      "label": "Have the dyer consult the posted card",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the final answer’s share",
+      "api": "Message#tokens",
+      "regions": [
+        {
+          "name": "message-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count the extra work of reaching the answer",
+      "api": "usage_entries",
+      "regions": [
+        {
+          "name": "usage-entries",
+          "role": "primary"
+        },
+        {
+          "name": "message-tokens",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -7,10 +7,7 @@
 # - Both ids are in the bundled registry, so assume_model_exists is off.
 # - The cassette request names the id that was painted.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module AlmatyMedeuModels
   # The rink clerk at Medeu wants the same oval painted on the cheap
@@ -26,23 +23,24 @@ module AlmatyMedeuModels
 
     def self.conduct
       configure
+      # region: rubyllm-paint
+      # focus: RubyLLM.paint
       mini = RubyLLM.paint(PROMPT, **Multivitamin::Models.image_paint)
+      # endregion: rubyllm-paint
+      # region: image-paint
+      # focus: model:
       full = RubyLLM.paint(
         PROMPT,
         **Multivitamin::Models.image_paint(model: "gpt-image-2")
       )
+      # endregion: image-paint
+      # region: result-new
+      # focus: Result.new
       Result.new(mini: mini, full: full)
+      # endregion: result-new
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

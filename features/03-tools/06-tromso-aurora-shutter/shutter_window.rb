@@ -53,9 +53,12 @@ module TromsoAuroraShutter
       configure
 
       chat = open_desk
+      # region: with-tool-options
+      # focus: with_tool_options
       chat.with_tool_options(choice: ShutterWindow)
       answer = chat.ask(SHUTTER_QUESTION)
       tool_message = chat.messages.find { |message| message.role == :tool }
+      # endregion: with-tool-options
 
       Result.new(
         answer: answer.content,
@@ -72,9 +75,18 @@ module TromsoAuroraShutter
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tools
+      # focus: with_tools
       chat.with_tools(KpIndexWindow)
+      # endregion: with-tools
+      # region: with-tools-2
+      # focus: nil
       chat.with_tools(nil)
+      # endregion: with-tools-2
+      # region: with-tools-3
+      # focus: with_tools
       chat.with_tools(ShutterWindow)
+      # endregion: with-tools-3
       chat
     end
 

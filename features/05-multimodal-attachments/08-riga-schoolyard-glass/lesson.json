@@ -1,0 +1,58 @@
+{
+  "title": "Riga schoolyard glass",
+  "source": "schoolyard_round.rb",
+  "steps": [
+    {
+      "label": "Locate the photograph and the written round",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Tell the teacher which source records 08:00",
+      "api": "heredoc",
+      "regions": [
+        {
+          "name": "heredoc",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send the image before the text file",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "heredoc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the combined schoolyard observation",
+      "api": "Message#content",
+      "regions": [
+        {
+          "name": "message-content",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

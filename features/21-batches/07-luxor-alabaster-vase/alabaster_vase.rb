@@ -6,10 +6,7 @@
 # - batch.cost.total is nil until the batch ends.
 # - tokens stay empty while messages are still nil.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module LuxorAlabasterVase
   class VaseBatch
@@ -30,28 +27,29 @@ module LuxorAlabasterVase
     def self.conduct
       configure
       chat = open_chat
+      # region: rubyllm-batch
+      # focus: RubyLLM.batch
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       chat.ask_later(CARD)
       batch = RubyLLM.batch([chat])
+      # endregion: rubyllm-batch
+      # region: refresh
+      # focus: refresh
       batch.refresh
+      # endregion: refresh
       Result.new(
+        # region: tokens
+        # focus: tokens
         complete: batch.complete?,
         cost_total: batch.cost.total,
         token_input: batch.tokens.input,
         status: batch.status
+        # endregion: tokens
       )
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
 
     def self.open_chat(model: nil)
       kwargs = Multivitamin::Models.chat(provider: :openai)

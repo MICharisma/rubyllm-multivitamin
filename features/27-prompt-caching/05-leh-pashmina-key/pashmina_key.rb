@@ -7,16 +7,16 @@
 # - Gemini CachedContent (id:) needs a key this catalog does not have.
 # - The mill names the cache; the provider still decides the hit.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module LehPashminaKey
   class PashminaKey
+    # region: map
+    # focus: map
     POLICY = (1..24).map { |n|
       "Leh pashmina standing order #{n}: shawl #{n} is lot LEH-2026-1016-P#{n}."
     }.join(" ")
+    # endregion: map
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the shawl clerk in Leh.
@@ -24,8 +24,11 @@ module LehPashminaKey
       Answer in one short sentence. Name Tsering and 10:05.
     TEXT
 
+    # region: cache-key
+    # focus: CACHE_KEY
     BOARD = "Board: Tsering weighs shawl LEH-2026-1016-P8 at 10:05. When does Tsering weigh?"
     CACHE_KEY = "leh-pashmina-2026-1016"
+    # endregion: cache-key
 
     Result = Struct.new(:brief, keyword_init: true)
 
@@ -33,24 +36,22 @@ module LehPashminaKey
       configure
 
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
+      # region: with-caching
+      # focus: with_caching
       chat.with_caching(key: CACHE_KEY)
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
+      # endregion: with-caching
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: ask
+      # focus: ask
       brief = chat.ask(BOARD)
 
       Result.new(brief: brief.content)
+      # endregion: ask
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

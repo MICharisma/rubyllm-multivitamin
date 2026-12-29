@@ -10,6 +10,8 @@ class LalibelaRoofBriefRefusalTest < Minitest::Test
     end
 
     assert_instance_of RubyLLM::BadRequestError, capture.value
+    # region: error-type
+    # focus: error.type
     assert_equal 3, capture.spans.size
     capture.spans.each do |span|
       assert_equal "RubyLLM::BadRequestError", span.attributes.fetch("error.type")
@@ -18,6 +20,7 @@ class LalibelaRoofBriefRefusalTest < Minitest::Test
       refute_includes span.status.description.to_s, "temperature"
       refute_includes span.attributes.to_s, "Dawit"
     end
+    # endregion: error-type
     refute OpenTelemetry::Trace.current_span.context.valid?
   end
 

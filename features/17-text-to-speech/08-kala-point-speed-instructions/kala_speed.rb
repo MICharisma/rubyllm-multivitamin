@@ -7,48 +7,49 @@
 # - Those keys sit beside model, input, and voice.
 # - tts-1 accepts the fields. The clip stays short.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module KalaPointSpeedInstructions
   # The bluff watch at Kala Point wants the hail spoken slowly, with a
   # calm delivery, so the packets in Port Townsend Bay can copy it.
   class KalaSpeed
+    # region: instructions
+    # focus: INSTRUCTIONS
     HAIL = "Kala Point. Slow the hail."
     INSTRUCTIONS = "Speak slowly, as a calm bluff watch copying a card."
+    # endregion: instructions
 
     Result = Struct.new(:model, :voice, :format, keyword_init: true)
 
     def self.conduct
       configure
+      # region: provider-options
+      # focus: provider_options
       speech = RubyLLM.speak(
         HAIL,
         **Multivitamin::Models.speech(
           provider_options: {
             instructions: INSTRUCTIONS,
+      # endregion: provider-options
+            # region: speed
+            # focus: speed
             speed: 0.85
           }
         )
       )
+            # endregion: speed
 
       Result.new(
+        # region: format
+        # focus: format
         model: speech.model,
         voice: speech.voice,
         format: speech.format
+        # endregion: format
       )
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

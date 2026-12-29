@@ -1,0 +1,44 @@
+{
+  "title": "Duckabush choice :none then :auto",
+  "source": "elk_ford.rb",
+  "steps": [
+    {
+      "label": "Ask about the ford with tools unavailable",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Restore automatic choice on the same chat",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options-2",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the two answers and the first turn’s roles",
+      "api": "closed_roles",
+      "regions": [
+        {
+          "name": "closed-roles",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

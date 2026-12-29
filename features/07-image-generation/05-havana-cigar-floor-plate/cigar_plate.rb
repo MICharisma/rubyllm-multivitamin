@@ -7,10 +7,7 @@
 # - Image#mime_type is still "image/png" (RubyLLM hardcodes it).
 # - to_blob starts with JPEG magic when the provider honored jpeg.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module HavanaCigarFloorPlate
   # The ledger clerk at Partagás wants a documentary plate of galera 2
@@ -26,28 +23,29 @@ module HavanaCigarFloorPlate
 
     def self.conduct
       configure
+      # region: provider-options
+      # focus: output_format
       image = RubyLLM.paint(
         PROMPT,
         **Multivitamin::Models.image_paint(provider_options: { output_format: "jpeg" })
       )
+      # endregion: provider-options
+      # region: to-blob
+      # focus: to_blob
       blob = image.to_blob
+      # endregion: to-blob
 
+      # region: byteslice
+      # focus: byteslice
       Result.new(
         mime_type: image.mime_type,
         magic: blob.byteslice(0, 3),
         base64: image.base64?
       )
+      # endregion: byteslice
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

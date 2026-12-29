@@ -18,10 +18,13 @@ module MelbourneCricketNet
       "ball_stock"
     end
 
+    # region: parameter
+    # focus: parameter
     parameter :grade, type: :string, description: "Ball grade, such as four-piece", required: true
 
     def execute(grade:)
       return "Four-piece Kookaburra at the MCG practice net: 14 dozen." if grade.to_s.match?(/four|4/i)
+    # endregion: parameter
 
       "No dozen count for #{grade}."
     end
@@ -62,10 +65,16 @@ module MelbourneCricketNet
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tools
+      # focus: with_tools
       chat.with_tools(BallStock, StumpGauge)
+      # endregion: with-tools
+      # region: with-tool-options
+      # focus: BallStock
       chat.with_tool_options(choice: BallStock)
 
       answer = chat.ask(TICKET_QUESTION)
+      # endregion: with-tool-options
 
       Result.new(
         answer: answer.content,

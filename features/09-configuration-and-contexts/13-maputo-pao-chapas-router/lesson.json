@@ -1,0 +1,72 @@
+{
+  "title": "Maputo pão and chapas router",
+  "source": "desk_router.rb",
+  "steps": [
+    {
+      "label": "Select one Maputo desk and copy its attribution",
+      "api": "fetch",
+      "regions": [
+        {
+          "name": "fetch",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Start the bakery chat directly on its copy",
+      "api": "context_for",
+      "regions": [
+        {
+          "name": "context-for",
+          "role": "primary"
+        },
+        {
+          "name": "fetch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put an overnight header on that chat alone",
+      "api": "with_headers",
+      "regions": [
+        {
+          "name": "with-headers",
+          "role": "primary"
+        },
+        {
+          "name": "context-for",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Rebind an existing chat to the chapa rank",
+      "api": "with_context",
+      "regions": [
+        {
+          "name": "with-context",
+          "role": "primary"
+        },
+        {
+          "name": "fetch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare both titles with the global configuration",
+      "api": "config",
+      "regions": [
+        {
+          "name": "config",
+          "role": "primary"
+        },
+        {
+          "name": "with-context",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

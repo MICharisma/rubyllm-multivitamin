@@ -1,0 +1,31 @@
+{
+  "feature": "tools",
+  "title": "Tools",
+  "covers": [
+    "heredoc",
+    "execute",
+    "with_tools",
+    "Message#role",
+    "Hash",
+    "Hash#fetch",
+    "before_tool_call",
+    "after_tool_result",
+    "parameter",
+    "with_tool_options",
+    "initialize",
+    "case/in",
+    "Chat#messages",
+    "raise",
+    "rescue",
+    "tool_call?",
+    "match?",
+    "tool_calls",
+    "fetch",
+    "progress",
+    "after_tool_progress",
+    "Chunk#content",
+    "ask_later",
+    "run_tools",
+    "reverse_each"
+  ]
+}

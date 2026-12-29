@@ -6,7 +6,9 @@ The weather clerk on Smith Island reads the posted glass. The loopback MCP requi
 
 - `bearer_token` sends `Authorization` on every request.
 - `oauth grant: :client_credentials` obtains a token after 401.
-- Loopback HTTP is allowed; other hosts need HTTPS.
+- The desk binds to loopback for live recording. Replay uses the recorded
+  MCP exchange, including the challenge and token response, without starting
+  a local HTTP service.
 
 **Files**
 

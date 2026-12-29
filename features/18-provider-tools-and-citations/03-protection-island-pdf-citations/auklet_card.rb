@@ -17,7 +17,10 @@ module ProtectionIslandPdfCitations
   # The landing clerk at Protection Island reads the posted auklet card,
   # a one-page PDF, and asks for citations. OpenAI does not cite the page.
   class AukletCard
+    # region: file-expand-path
+    # focus: File.expand_path
     CARD = File.expand_path("auklet-card.pdf", __dir__)
+    # endregion: file-expand-path
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the landing clerk at Protection Island.
@@ -52,10 +55,15 @@ module ProtectionIslandPdfCitations
       RubyLLM.instance_variable_set(:@logger, nil)
 
       chat = open_chat
+      # region: with-citations
+      # focus: with_citations
       chat.with_instructions(INSTRUCTIONS)
       chat.with_citations
       brief = chat.ask(QUESTION, with: CARD)
+      # endregion: with-citations
 
+      # region: citations
+      # focus: citations
       Result.new(
         brief: brief.content,
         citations: brief.citations,
@@ -63,6 +71,7 @@ module ProtectionIslandPdfCitations
         finish: brief.finish_reason,
         cost: brief.cost.total
       )
+      # endregion: citations
     ensure
       RubyLLM.instance_variable_set(:@logger, nil)
     end

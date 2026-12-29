@@ -16,12 +16,18 @@ module HallstattSaltFace
       "face_card"
     end
 
+    # region: parameter
+    # focus: parameter
     parameter :station, type: :string, description: "Mine station, such as Hallstatt", required: true
+    # endregion: parameter
 
     HALLSTATT_CARD = "The face at Hallstatt Kaiserin Elisabeth is 38 m at 10:30 on 15 October 2026."
 
+    # region: match
+    # focus: match?
     def execute(station:)
       return HALLSTATT_CARD if station.to_s.match?(/hallstatt/i)
+    # endregion: match
 
       "No face card for #{station}."
     end
@@ -50,18 +56,27 @@ module HallstattSaltFace
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tools
+      # focus: with_tools
       chat.with_tools(FaceCard)
       chat.with_tool_options(choice: FaceCard)
 
       answer = chat.ask(FACE_QUESTION)
+      # endregion: with-tools
+      # region: tool-calls
+      # focus: tool_calls
       tool_call = chat.messages.find(&:tool_call?)&.tool_calls&.values&.first
       tool_message = chat.messages.find { |message| message.role == :tool }
+      # endregion: tool-calls
 
       Result.new(
         answer: answer.content,
         roles: chat.messages.map(&:role),
         tool_content: tool_message&.content,
+        # region: fetch
+        # focus: fetch
         station: tool_call&.arguments&.fetch("station")
+        # endregion: fetch
       )
     end
 

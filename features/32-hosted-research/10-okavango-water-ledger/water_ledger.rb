@@ -12,17 +12,26 @@ module OkavangoWaterLedger
   module_function
 
   def conduct
+    # region: research-later
+    # focus: research_later
     job = Multivitamin::Research.context.research_later(
       "Research the provenance of Okavango Delta seasonal flood maps. " \
       "Compare satellite and ground observations, retain publication dates, and flag gaps in coverage.",
       provider: :vertexai, agent: Multivitamin::Models::VERTEXAI_RESEARCH
     ).wait(timeout: 600, interval: Multivitamin::Research.interval)
+    # endregion: research-later
+    # region: zip
+    # focus: zip
     counts = [job.tokens.input, job.tokens.output, job.tokens.thinking]
     buckets = %i[input output thinking].zip(counts).to_h
+    # endregion: zip
+    # region: job-cost
+    # focus: job.cost
     { report: job.message.content, buckets: buckets,
       billed_tokens: counts.take(2).sum { _1 || 0 },
       cost: job.cost.total, message_cost: job.message.cost.total,
       agent: job.agent }
+    # endregion: job-cost
   end
 end
 

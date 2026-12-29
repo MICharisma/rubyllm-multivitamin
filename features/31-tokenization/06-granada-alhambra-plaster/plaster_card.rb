@@ -11,6 +11,8 @@ require_relative "../../../support/runtime"
 
 module GranadaAlhambraPlaster
   class PlasterCard < Schematist::Schema
+    # region: object
+    # focus: object
     title "alhambra_plaster_card"
     string :courtyard, description: "Courtyard named on the conservation slip"
     object :repair do
@@ -18,6 +20,7 @@ module GranadaAlhambraPlaster
       number :area_cm2, description: "Measured plaster loss in square centimetres"
       boolean :hold, description: "Whether the panel must remain roped off"
     end
+    # endregion: object
   end
 
   QUESTION = "Court of the Lions: Inés logs panel ALH-6, plaster loss 24 cm2, rope remains. Prepare the repair card."
@@ -25,13 +28,22 @@ module GranadaAlhambraPlaster
 
   def conduct
     Multivitamin::Runtime.configure(provider: :openai)
+    # region: count-tokens
+    # focus: count_tokens
     RubyLLM.chat(model: Multivitamin::Models::OPENAI_CHAT, provider: :openai)
       .with_instructions("Copy the Alhambra conservation slip exactly.")
       .then do |chat|
         bare = chat.count_tokens(QUESTION)
+    # endregion: count-tokens
+        # region: with-schema
+        # focus: with_schema
         structured = chat.with_schema(PlasterCard).count_tokens(QUESTION)
+        # endregion: with-schema
+        # region: messages
+        # focus: messages
         { bare: bare, structured: structured, roles: chat.messages.map(&:role) }
       end
+        # endregion: messages
   end
 end
 

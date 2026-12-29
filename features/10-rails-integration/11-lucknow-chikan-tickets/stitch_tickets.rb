@@ -7,22 +7,25 @@
 #   association than the stitch tickets the karigar posts.
 # - The model sees only llm_messages. The atelier log can hold a shorter note.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/active_record"
 
 module LucknowChikanTickets
   class AtelierLog < ActiveRecord::Base
     self.table_name = "lucknow_atelier_logs"
+    # region: has-many
+    # focus: has_many
     has_many :stitch_tickets,
              class_name: "LucknowChikanTickets::StitchTicket",
              foreign_key: :lucknow_atelier_log_id,
              dependent: :destroy
+    # endregion: has-many
+    # region: acts-as-chat
+    # focus: acts_as_chat
     acts_as_chat messages: :llm_messages,
                  message_class: "LucknowChikanTickets::LlmMessage",
                  messages_foreign_key: :lucknow_atelier_log_id
+    # endregion: acts-as-chat
   end
 
   class LlmMessage < ActiveRecord::Base
@@ -63,19 +66,28 @@ module LucknowChikanTickets
 
     def self.conduct
       log = open_log
+      # region: ask
+      # focus: ask
       log.with_instructions(INSTRUCTIONS)
       log.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(log, provider: :openai)
       brief = log.ask(STITCH_QUESTION)
+      # endregion: ask
+      # region: create
+      # focus: create!
       log.stitch_tickets.create!(role: "clerk", content: brief.content)
+      # endregion: create
 
       Result.new(
         brief: brief.content,
+        # region: count
+        # focus: count
         llm_roles: log.llm_messages.map { |entry| entry.role.to_sym },
         llm_count: log.llm_messages.count,
         ticket_count: log.stitch_tickets.count,
         ticket_note: log.stitch_tickets.first.content
       )
+        # endregion: count
     end
 
     def self.open_log
@@ -103,15 +115,7 @@ module LucknowChikanTickets
       choice
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

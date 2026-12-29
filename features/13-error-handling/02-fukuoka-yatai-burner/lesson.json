@@ -1,0 +1,44 @@
+{
+  "title": "Fukuoka yatai burner",
+  "source": "yatai_burner.rb",
+  "steps": [
+    {
+      "label": "Search the registry for the retired burner model",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Test the general provider-error branch",
+      "api": "RubyLLM::Error",
+      "regions": [
+        {
+          "name": "rubyllm-error",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Identify the separate lookup failure",
+      "api": "ModelNotFoundError",
+      "regions": [
+        {
+          "name": "modelnotfounderror",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-error",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

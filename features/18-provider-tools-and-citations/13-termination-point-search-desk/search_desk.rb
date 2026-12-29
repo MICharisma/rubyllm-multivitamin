@@ -8,20 +8,22 @@
 # - The second ask interpolates the kelp-ledge height on the same desk.
 # - server_tool_calls from both turns stay on their own messages.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module TerminationPointSearchDesk
   # The overnight desk at Termination Point, at the mouth of Liberty Bay,
   # hails NOAA, then interpolates Alden's clearance before the relief
   # copies the card.
+  # region: provider-tools
+  # focus: provider_tools
   class WatchDesk < RubyLLM::Agent
     model Multivitamin::Models::OPENAI_CHAT, provider: :openai
     provider_tools :web_search, :code_execution
     temperature 0.2
+  # endregion: provider-tools
 
+    # region: instructions
+    # focus: instructions
     instructions <<~TEXT.strip
       You are the watch clerk at Termination Point on Liberty Bay.
       On the first question, call web search and cite the NOAA page.
@@ -29,6 +31,7 @@ module TerminationPointSearchDesk
       The first sentence of every answer must contain the exact words Termination Point and Alden.
       Do not invent a station id or a different formula.
     TEXT
+    # endregion: instructions
   end
 
   class SearchDesk
@@ -61,11 +64,16 @@ module TerminationPointSearchDesk
 
     def self.conduct
       configure
+      # region: ask
+      # focus: ask
       agent = open_agent
       hail = agent.ask(HAIL)
       height = agent.ask(INTERP)
+      # endregion: ask
 
       Result.new(
+        # region: server-tool-calls
+        # focus: server_tool_calls
         hail: hail.content,
         height: height.content,
         citation_urls: hail.citations.map(&:url),
@@ -73,6 +81,7 @@ module TerminationPointSearchDesk
         height_calls: height.server_tool_calls.map(&:type),
         roles: agent.messages.map(&:role),
         declared_tools: WatchDesk.provider_tools,
+        # endregion: server-tool-calls
         cost: height.cost.total
       )
     end
@@ -86,15 +95,7 @@ module TerminationPointSearchDesk
       agent
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

@@ -9,6 +9,8 @@ class VeniceRialtoSealedManifestTest < Minitest::Test
       VeniceRialtoSealedManifest.conduct
     end
 
+    # region: refute-includes
+    # focus: refute_includes
     assert_includes capture.value.fetch(:message).content, VeniceRialtoSealedManifest::PRIVATE_SEAL
     assert_equal ["chat.ruby_llm"], capture.value.fetch(:observed)
     exported = capture.spans.map { |span| [span.name, span.attributes, span.events, span.status.description] }.inspect
@@ -16,6 +18,7 @@ class VeniceRialtoSealedManifestTest < Minitest::Test
     refute_includes exported, "Lucia"
     refute_includes exported, "05:50"
     refute_match(/prompt|instructions|authorization|receiving_seal/i, exported)
+    # endregion: refute-includes
     assert_equal "openai", capture.spans.find { |span| span.kind == :client }.attributes.fetch("gen_ai.provider.name")
   end
 

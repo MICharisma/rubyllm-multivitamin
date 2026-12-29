@@ -1,0 +1,58 @@
+{
+  "title": "Mostar copper pot",
+  "source": "copper_pot.rb",
+  "steps": [
+    {
+      "label": "Keep the smith and lot fixed",
+      "api": "Hash",
+      "regions": [
+        {
+          "name": "hash",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Load the nested prompt without a suffix",
+      "api": "render_prompt",
+      "regions": [
+        {
+          "name": "render-prompt",
+          "role": "primary"
+        },
+        {
+          "name": "hash",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Spell out the entire template filename",
+      "api": "render_prompt",
+      "regions": [
+        {
+          "name": "render-prompt-3",
+          "role": "primary"
+        },
+        {
+          "name": "hash",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask with the short form and keep both renderings",
+      "api": "with_instructions",
+      "regions": [
+        {
+          "name": "with-instructions",
+          "role": "primary"
+        },
+        {
+          "name": "render-prompt",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

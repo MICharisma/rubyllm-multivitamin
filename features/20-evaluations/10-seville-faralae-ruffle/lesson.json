@@ -1,0 +1,58 @@
+{
+  "title": "Seville faralae-ruffle expected versus output",
+  "source": "faralae_ruffle.rb",
+  "steps": [
+    {
+      "label": "Disable the model grader for the sewing loft",
+      "api": "evaluator",
+      "regions": [
+        {
+          "name": "evaluator",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Supply the ruffle count and seamstress",
+      "api": "heredoc",
+      "regions": [
+        {
+          "name": "heredoc",
+          "role": "primary"
+        },
+        {
+          "name": "evaluator",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Request the clerk’s answer",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "heredoc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check whole-number output and the expected name in Ruby",
+      "api": "assert_match",
+      "regions": [
+        {
+          "name": "assert-match",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

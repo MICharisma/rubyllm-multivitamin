@@ -7,10 +7,7 @@
 # - An engine directory appended with << is searched next.
 # - A host file at the same relative path overrides the engine.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/prompts"
 
 module LjubljanaBeehivePanel
@@ -21,6 +18,8 @@ module LjubljanaBeehivePanel
 
     def self.conduct
       configure
+      # region: promptnotfounderror
+      # focus: PromptNotFoundError
       Multivitamin::Prompts.in_root(__dir__) do
         without_engine_error = nil
         begin
@@ -28,27 +27,29 @@ module LjubljanaBeehivePanel
         rescue RubyLLM::PromptNotFoundError => raised
           without_engine_error = raised
         end
+      # endregion: promptnotfounderror
 
+        # region: prompt-roots
+        # focus: Prompt.roots
         RubyLLM::Prompt.roots << ENGINE
+        # endregion: prompt-roots
+        # region: render-prompt
+        # focus: render_prompt
         host_card = RubyLLM.render_prompt("panel/instructions")
         engine_only = RubyLLM.render_prompt("engine_only/card")
+        # endregion: render-prompt
+        # region: result-new
+        # focus: Result.new
         Result.new(
           host_card: host_card,
           engine_only: engine_only,
           without_engine_error: without_engine_error
         )
+        # endregion: result-new
       end
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

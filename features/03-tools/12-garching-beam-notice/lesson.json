@@ -1,0 +1,72 @@
+{
+  "title": "Garching beam-time notice",
+  "source": "beam_stream.rb",
+  "steps": [
+    {
+      "label": "Announce the folio opening before returning the notice",
+      "api": "progress",
+      "regions": [
+        {
+          "name": "progress",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Elect the beam notice tool",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "progress",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record progress separately from arguments and results",
+      "api": "after_tool_progress",
+      "regions": [
+        {
+          "name": "after-tool-progress",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Preserve the incoming call fragments",
+      "api": "tool_calls",
+      "regions": [
+        {
+          "name": "tool-calls",
+          "role": "primary"
+        },
+        {
+          "name": "after-tool-progress",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep only text on the spoken channel",
+      "api": "Chunk#content",
+      "regions": [
+        {
+          "name": "chunk-content",
+          "role": "primary"
+        },
+        {
+          "name": "tool-calls",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

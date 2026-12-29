@@ -51,10 +51,13 @@ module MarrakeshMedinaHandover
       string :booking, description: "Unique handcart booking code"
     end
     def self.tool_name = "issue_pass"
+    # region: find-or-create-by
+    # focus: find_or_create_by!
     def execute(booking:)
       pass = DeliveryPass.find_or_create_by!(booking: booking)
       "Medina pass #{pass.booking}: Bab Doukkala, 06:45, Amina's handcart."
     end
+    # endregion: find-or-create-by
   end
 
   class MedinaKeeper < RubyLLM::Agent
@@ -64,6 +67,8 @@ module MarrakeshMedinaHandover
     instructions "You keep Marrakesh's medina delivery watch. Call gate_window and issue_pass for booking MD-73 together, then state Amina's gate and time from the pass."
   end
 
+  # region: perform-later
+  # focus: perform_later
   class TurnJob < Multivitamin::DurableJob
     STOP = proc { |watch| watch.complete? || watch.waiting? }
 
@@ -73,17 +78,23 @@ module MarrakeshMedinaHandover
       watch.step
       self.class.perform_later(watch_id, remaining - 1) unless STOP.call(watch) || remaining == 1
     end
+  # endregion: perform-later
   end
 
   def self.conduct
     prepare!
+    # region: index
+    # focus: index
     ActiveRecord::Schema.define do
       create_table :marrakesh_delivery_passes do |column|
         column.string :booking, null: false
         column.index :booking, unique: true
       end
     end
+    # endregion: index
     DeliveryPass.reset_column_information
+    # region: drain
+    # focus: drain
     watch = MedinaKeeper.create!
     watch.ask_later("Medina booking MD-73: request Amina's handcart pass before dawn.")
     TurnJob.perform_later(watch.id, 1)
@@ -91,6 +102,9 @@ module MarrakeshMedinaHandover
     limited = MedinaKeeper.find(watch.id)
     budget_exhausted = !limited.complete? && !limited.waiting?
     queued_after_cap = Multivitamin::Durable.queued
+    # endregion: drain
+    # region: approve
+    # focus: approve
     TurnJob.perform_later(watch.id, 2)
     parking_jobs = Multivitamin::Durable.drain
     reviewer = MedinaKeeper.find(watch.id)
@@ -99,12 +113,16 @@ module MarrakeshMedinaHandover
     reviewer.approve(reviewer.pending_approvals.first)
     TurnJob.perform_later(watch.id, 2)
     resumed_jobs = Multivitamin::Durable.drain
+    # endregion: approve
+    # region: pattern-matching
+    # focus: String =>
     found = MedinaKeeper.find(watch.id)
     transcript = found.watch_entries.map { [_1.role, _1.content] }
     handover = case transcript
                in [*, ["tool", String], ["assistant", String => brief]] then brief.notice_line
                else raise "Medina handover is incomplete"
                end
+    # endregion: pattern-matching
     { first_jobs: first_jobs, parking_jobs: parking_jobs, budget_exhausted: budget_exhausted,
       queued_after_cap: queued_after_cap, resumed_jobs: resumed_jobs, parked: parked, passes_before: passes_before,
       passes_after: DeliveryPass.count, complete: found.complete?, handover: handover,

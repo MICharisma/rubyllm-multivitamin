@@ -8,17 +8,17 @@
 # - The first message is the dalang's question.
 # - The missing file is not an error.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/prompts"
 
 module YogyakartaWayangKulit
+  # region: rubyllm-agent
+  # focus: RubyLLM::Agent
   class PuppetClerk < RubyLLM::Agent
     model Multivitamin::Models::OPENAI_CHAT, provider: :openai
     temperature 0.2
   end
+  # endregion: rubyllm-agent
 
   class WayangKulit
     BOARD = "Board: Wayan cues figure YGY-2026-1016-W1 at 19:30. When does Wayan cue? One short sentence."
@@ -27,31 +27,31 @@ module YogyakartaWayangKulit
 
     def self.conduct
       configure
+      # region: new
+      # focus: PuppetClerk.new
       Multivitamin::Prompts.in_root(__dir__) do
         chosen = Multivitamin::Models.chat(provider: :openai)
-        kwargs = { provider: chosen[:provider] }
-        kwargs[:assume_model_exists] = true if chosen[:assume_model_exists]
-        agent = PuppetClerk.new(model: chosen[:model], **kwargs)
+        options = chosen.slice(:model, :provider, :assume_model_exists)
+        agent = PuppetClerk.new(**options)
+      # endregion: new
+        # region: ask
+        # focus: ask
         Multivitamin::Models.quiet_thinking(agent, provider: :openai)
         brief = agent.ask(BOARD)
+        # endregion: ask
         Result.new(
+          # region: first
+          # focus: first
           brief: brief.content,
           roles: agent.messages.map(&:role),
           first_role: agent.messages.first.role,
           agent_class: agent.class.name
+          # endregion: first
         )
       end
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

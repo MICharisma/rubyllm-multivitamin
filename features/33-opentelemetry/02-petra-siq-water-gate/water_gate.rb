@@ -11,6 +11,8 @@ require "json"
 require_relative "../../../support/tracing"
 
 module PetraSiqWaterGate
+  # region: zip
+  # focus: zip
   GateBrief = Data.define(:message, :roles) do
     def input_buckets
       %i[uncached cache_read cache_write].zip(
@@ -19,20 +21,27 @@ module PetraSiqWaterGate
     end
     def billed_input = input_buckets.values.compact.sum
   end
+  # endregion: zip
 
   module_function
 
   def conduct
     Multivitamin::Runtime.configure(provider: :openai)
+    # region: with-max-output-tokens
+    # focus: with_max_output_tokens
     Multivitamin::Tracing.capture do
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
         .with_instructions("Brief Petra's Siq gate from the inspection card only; name Salma, the hold, and the opening time.")
         .with_temperature(0.1)
         .with_max_output_tokens(160)
+    # endregion: with-max-output-tokens
+        # region: gatebrief-new
+        # focus: GateBrief.new
         .then do |chat|
           message = chat.ask("Siq channel: Salma clears the east intake at 07:20. Hold the visitor gate until 07:35. State the opening instruction.")
           GateBrief.new(message: message, roles: chat.messages.map(&:role))
         end
+        # endregion: gatebrief-new
     end
   end
 end

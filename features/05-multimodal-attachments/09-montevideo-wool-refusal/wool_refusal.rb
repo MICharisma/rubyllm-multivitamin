@@ -10,10 +10,7 @@
 # - convert_unsupported_attachments runs for the spreadsheet and does not
 #   run for the API rejection. Returning nil keeps the original error.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module MontevideoWoolRefusal
   # The wool office has a workbook and a spoken lot call. Neither one
@@ -37,10 +34,15 @@ module MontevideoWoolRefusal
 
     def self.conduct
       configure
+      # region: try-attachment
+      # focus: try_attachment
       workbook = RubyLLM::Attachment.new(BOOK)
-      workbook_error, workbook_calls = ask_workbook
-      audio_error, audio_calls = ask_lot
+      workbook_error, workbook_calls = try_attachment(BOOK_QUESTION, BOOK, expected: RubyLLM::UnsupportedAttachmentError)
+      audio_error, audio_calls = try_attachment(LOT_QUESTION, LOT, expected: RubyLLM::Error)
+      # endregion: try-attachment
 
+      # region: safe-navigation
+      # focus: &.status
       Result.new(
         workbook_error: workbook_error,
         audio_error: audio_error,
@@ -49,33 +51,27 @@ module MontevideoWoolRefusal
         audio_converter_calls: audio_calls,
         workbook_mime: workbook.mime_type
       )
+      # endregion: safe-navigation
     end
 
-    def self.ask_workbook
+    # region: convert-unsupported-attachments
+    # focus: convert_unsupported_attachments
+    def self.try_attachment(question, file, expected:)
       calls = 0
       chat = open_chat
       chat.convert_unsupported_attachments do |_attachment|
         calls += 1
         nil
       end
-      chat.ask(BOOK_QUESTION, with: BOOK)
+    # endregion: convert-unsupported-attachments
+      # region: rescue
+      # focus: rescue
+      chat.ask(question, with: file)
       [nil, calls]
-    rescue RubyLLM::UnsupportedAttachmentError => error
+    rescue expected => error
       [error, calls]
     end
-
-    def self.ask_lot
-      calls = 0
-      chat = open_chat
-      chat.convert_unsupported_attachments do |_attachment|
-        calls += 1
-        nil
-      end
-      chat.ask(LOT_QUESTION, with: LOT)
-      [nil, calls]
-    rescue RubyLLM::Error => error
-      [error, calls]
-    end
+      # endregion: rescue
 
     def self.open_chat
       chat = RubyLLM.chat(
@@ -88,15 +84,7 @@ module MontevideoWoolRefusal
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

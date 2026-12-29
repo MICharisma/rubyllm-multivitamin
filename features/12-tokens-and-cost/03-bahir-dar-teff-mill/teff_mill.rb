@@ -7,10 +7,7 @@
 # - With no retries, chat.tokens.input equals the sum of the two replies.
 # - A second ask grows the input count because the first turn goes back.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module BahirDarTeffMill
   # The mill clerk at Bahir Dar logs the morning teff count, then answers
@@ -54,17 +51,26 @@ module BahirDarTeffMill
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
+      # region: ask
+      # focus: ask
       opening = chat.ask(COUNT_QUESTION)
       follow_up = chat.ask(GATE_QUESTION)
+      # endregion: ask
 
       Result.new(
         count_brief: opening.content,
         gate_brief: follow_up.content,
+        # region: tokens
+        # focus: tokens
         opening_input: opening.tokens.input,
         follow_up_input: follow_up.tokens.input,
+        # endregion: tokens
+        # region: chat-tokens
+        # focus: chat.tokens
         chat_input: chat.tokens.input,
         chat_output: chat.tokens.output,
         chat_cost: chat.cost.total,
+        # endregion: chat-tokens
         roles: chat.messages.map(&:role)
       )
     end
@@ -73,15 +79,7 @@ module BahirDarTeffMill
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openrouter))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter)
   end
 end
 

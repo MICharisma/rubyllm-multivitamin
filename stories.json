@@ -1,0 +1,279 @@
+[
+  {
+    "id": "cloth-ledger",
+    "title": "Where did the extra two yards go?",
+    "intro": "Kemi corrects the length of a bale. Follow six textile desks to see which details survive a second question, a saved invoice and a change of clerk.",
+    "stops": [
+      {
+        "slot": "F01E04",
+        "task": "Ask the Lagos office to repeat Kemi’s corrected yardage."
+      },
+      {
+        "slot": "F03E05",
+        "task": "Find two different facts about a Bonwire loom with one pair of tools."
+      },
+      {
+        "slot": "F05E11",
+        "task": "Ask for the length on the Cebu invoice without attaching it twice."
+      },
+      {
+        "slot": "F10E02",
+        "task": "Reopen the spool log in Varanasi and locate the gold thread."
+      },
+      {
+        "slot": "F06E11",
+        "task": "Reload the Jamdani ledger from disk and search its weaving notes."
+      },
+      {
+        "slot": "F24E08",
+        "task": "Compare an embedding with the ranked answers to a Dunedin loom question."
+      }
+    ]
+  },
+  {
+    "id": "print-room",
+    "title": "Proofs before the print run",
+    "intro": "Put together a field guide for a textile cooperative. Each workshop has a way to catch a mistake before a label, order or notice leaves the room.",
+    "stops": [
+      {
+        "slot": "F11E01",
+        "task": "Set the loom’s standing orders before the floor walker asks about warp weights."
+      },
+      {
+        "slot": "F28E12",
+        "task": "Print Ixchel’s greeting twice, once with her name and once without."
+      },
+      {
+        "slot": "F27E05",
+        "task": "Give Tsering’s recurring weigh-in instructions a stable cache key."
+      },
+      {
+        "slot": "F29E04",
+        "task": "Check which parts of the reasoning summary arrived with the puan cloth brief."
+      },
+      {
+        "slot": "F20E11",
+        "task": "Keep a record of each wax-print trial as the block counts come in."
+      },
+      {
+        "slot": "F23E13",
+        "task": "Review all three board slips in Apia and pass along just the first one cleared."
+      }
+    ]
+  },
+  {
+    "id": "lace-room",
+    "title": "Two cards in the lace room",
+    "intro": "A lace order needs a winding card and a count. Compare how clerks in Ghent and Galle prepare work for a batch and spot what is still missing.",
+    "stops": [
+      {
+        "slot": "F26E11",
+        "task": "Check that the Lille-ground lot survives an upload and download byte for byte."
+      },
+      {
+        "slot": "F21E03",
+        "task": "Inspect the two pending cards before the lace room gets its replies."
+      }
+    ]
+  },
+  {
+    "id": "half-heard",
+    "title": "When the line cuts out",
+    "intro": "The vat clerk hears only the start of a reading. Work out what a tannery can recover from a lookup, a broken stream and the final bill.",
+    "stops": [
+      {
+        "slot": "F03E02",
+        "task": "Read the Chouara vat card and see what the tool returns for an unfamiliar vat."
+      },
+      {
+        "slot": "F02E08",
+        "task": "Stop the pit caller after two spoken pieces and check the chat history."
+      },
+      {
+        "slot": "F12E12",
+        "task": "Repeat the interruption at an indigo pit and compare the last attempt with the message totals."
+      },
+      {
+        "slot": "F13E11",
+        "task": "Follow a workshop’s retry clock until the local line times out."
+      }
+    ]
+  },
+  {
+    "id": "restoration-plate",
+    "title": "Proof a restoration plate",
+    "intro": "A workshop needs a clear image and an accurate ticket. Compare the decisions behind an enamel firing, a glazed tile and a window plate.",
+    "stops": [
+      {
+        "slot": "F09E08",
+        "task": "Check which endpoint the Limoges studio uses to read its firing schedule."
+      },
+      {
+        "slot": "F04E11",
+        "task": "Untangle the crossed-out glaze from the question about Friday’s deadline."
+      },
+      {
+        "slot": "F08E08",
+        "task": "Look up the cost of a drawing model before the icon workshop commissions a plate."
+      },
+      {
+        "slot": "F07E04",
+        "task": "Check whether the orsi window arrived as bytes or a link."
+      }
+    ]
+  },
+  {
+    "id": "morning-watch",
+    "title": "Alden in the fog",
+    "intro": "Aboard the tender Alden, a gauge reading travels by radio. Visit the shore desks that check its source, record the weather and decide when a notice can go out.",
+    "stops": [
+      {
+        "slot": "F14E01",
+        "task": "Ask the Point Wilson clerk about the tide and the lens in the same conversation."
+      },
+      {
+        "slot": "F15E01",
+        "task": "Check how the gauge reports in by asking the documentation server about device twins."
+      },
+      {
+        "slot": "F18E01",
+        "task": "Recover the source for the gauge used at Diamond Point."
+      },
+      {
+        "slot": "F16E01",
+        "task": "Turn the Tatoosh foghorn tape into a written record."
+      },
+      {
+        "slot": "F17E01",
+        "task": "Give Fort Worden its spoken warning for the spit."
+      },
+      {
+        "slot": "F19E01",
+        "task": "Hold the simulated evening notice at Port Ludlow until the dockmaster approves it."
+      }
+    ]
+  },
+  {
+    "id": "overnight",
+    "title": "Relief at Point Wilson",
+    "intro": "Follow the overnight watch from a written tide card to a spoken hail. The relief needs to know which facts came from instruments and who can sound the horn.",
+    "stops": [
+      {
+        "slot": "F14E13",
+        "task": "Write down three times, then ask a follow-up without the form."
+      },
+      {
+        "slot": "F15E13",
+        "task": "Bring the horn and lens records into the watch clerk’s next turn."
+      },
+      {
+        "slot": "F16E13",
+        "task": "Keep the timestamped Squamish Harbor tape with its written brief."
+      },
+      {
+        "slot": "F18E13",
+        "task": "Check the gauge source before calculating a height between readings."
+      },
+      {
+        "slot": "F17E13",
+        "task": "File the Beckett Point recording beside the text the clerk spoke."
+      },
+      {
+        "slot": "F19E13",
+        "task": "Let the range reading through and hold the simulated horn for approval."
+      }
+    ]
+  },
+  {
+    "id": "kyoto-lanterns",
+    "title": "The lantern crew’s morning",
+    "intro": "Before Haruka hands over the lantern watch, the Kyoto desk has three jobs. Check the walking route, fit a bilingual label and get the crew through the passage.",
+    "stops": [
+      {
+        "slot": "F32E01",
+        "task": "Distinguish public paths from temple grounds and keep the route editor’s citations."
+      },
+      {
+        "slot": "F31E01",
+        "task": "Measure Akiko’s Japanese and English inscription against the label allowance."
+      },
+      {
+        "slot": "F30E01",
+        "task": "Queue the passage question for the crew’s 06:20 arrival."
+      },
+      {
+        "slot": "F33E01",
+        "task": "Confirm Haruka’s repair briefing left one trace even though tracing was enabled twice."
+      }
+    ]
+  },
+  {
+    "id": "registan",
+    "title": "Eight crates for the Registan",
+    "intro": "The mosaic crew is ready. The key still needs approval, and the unloading time has changed. Keep the research notes, roster and dispatch slip straight.",
+    "stops": [
+      {
+        "slot": "F32E02",
+        "task": "Save the job ID if the conservation desk runs out of time to poll."
+      },
+      {
+        "slot": "F31E02",
+        "task": "Keep all three occurrences of “tile” in Dilshod’s label."
+      },
+      {
+        "slot": "F30E08",
+        "task": "Read Aziza’s roster while the courtyard key waits for approval."
+      },
+      {
+        "slot": "F33E13",
+        "task": "Change unloading from 08:25 to 08:50 without changing the keeper or the eight crates."
+      }
+    ]
+  },
+  {
+    "id": "siq",
+    "title": "Salma’s cistern reading",
+    "intro": "At the Siq inlet, the next clerk needs to recover a measurement and prepare a short opening report. Follow the evidence and account for the words it takes.",
+    "stops": [
+      {
+        "slot": "F30E02",
+        "task": "Recover Salma’s 840-litre entry with the watch ID."
+      },
+      {
+        "slot": "F31E04",
+        "task": "Count a question about the recorded measurement without changing the conversation."
+      },
+      {
+        "slot": "F32E05",
+        "task": "Find the page behind each sandstone survey citation."
+      },
+      {
+        "slot": "F33E02",
+        "task": "Compare the gate briefing’s token ledger with its exported span."
+      }
+    ]
+  },
+  {
+    "id": "quarry",
+    "title": "The quarry survey on hold",
+    "intro": "A rockfall inspection stops one assignment. Follow Hina’s survey desk as it accounts for a stopped job, an attached field sheet and an unfinished report.",
+    "stops": [
+      {
+        "slot": "F30E12",
+        "task": "Check what a fresh worker does with the cancelled quarry request."
+      },
+      {
+        "slot": "F31E07",
+        "task": "Count the staged question with its PDF still attached."
+      },
+      {
+        "slot": "F32E08",
+        "task": "Mark the erosion study for follow-up when its research budget runs out."
+      },
+      {
+        "slot": "F33E12",
+        "task": "Trace a separate survey card from dispatch through the worker thread."
+      }
+    ]
+  }
+]

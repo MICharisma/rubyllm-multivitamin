@@ -1,0 +1,58 @@
+{
+  "title": "León sesame lote assume exists",
+  "source": "lote_clerk.rb",
+  "steps": [
+    {
+      "label": "See what happens when the unlisted dryer lacks a provider",
+      "api": "assume_model_exists",
+      "regions": [
+        {
+          "name": "assume-model-exists",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Supply the provider explicitly",
+      "api": "RubyLLM.chat",
+      "regions": [
+        {
+          "name": "rubyllm-chat",
+          "role": "primary"
+        },
+        {
+          "name": "assume-model-exists",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Repeat the assumption for a known model",
+      "api": "RubyLLM.chat",
+      "regions": [
+        {
+          "name": "rubyllm-chat-3",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-chat",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the unlisted capabilities and warning",
+      "api": "metadata",
+      "regions": [
+        {
+          "name": "metadata",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-chat",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

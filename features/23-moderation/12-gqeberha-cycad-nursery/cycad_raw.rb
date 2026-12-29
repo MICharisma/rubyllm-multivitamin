@@ -7,10 +7,7 @@
 # - OpenAI assessments live under results[0].category_applied_input_types.
 # - flagged_categories is still the application API.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module GqeberhaCycadNursery
   # The nursery clerk in Gqeberha screens a clean accession notice and
@@ -35,26 +32,27 @@ module GqeberhaCycadNursery
     def self.conduct
       configure
 
+      # region: raw
+      # focus: raw
       moderation = RubyLLM.moderate(NOTICE, **Multivitamin::Models.moderation)
       first = Array(moderation.raw&.[]("results")).fetch(0, {})
+      # endregion: raw
 
       Result.new(
+        # region: flagged
+        # focus: flagged?
         flagged: moderation.flagged?,
         raw_id: moderation.raw&.[]("id"),
+        # endregion: flagged
+        # region: category-applied-input-types
+        # focus: category_applied_input_types
         applied_types: first["category_applied_input_types"],
         score_keys: moderation.category_scores.keys.sort
       )
+        # endregion: category-applied-input-types
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

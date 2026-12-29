@@ -8,10 +8,7 @@
 # - halt and RubyLLM::Tool::Halt are gone. Stopping after run_tools is
 #   how the loop ends on the gauge card.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module DosewallipsGenerateRunTools
   class RiverStaff < RubyLLM::Tool
@@ -70,20 +67,32 @@ module DosewallipsGenerateRunTools
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: ask-later
+      # focus: ask_later
       chat.with_tools(RiverStaff)
       chat.with_tool_options(choice: RiverStaff)
 
       chat.ask_later(GAUGE_QUESTION)
+      # endregion: ask-later
+      # region: generate
+      # focus: generate
       chat.generate
       read_after_generate = RiverStaff.read?
+      # endregion: generate
+      # region: run-tools
+      # focus: run_tools
       chat.run_tools
+      # endregion: run-tools
 
       Result.new(
+        # region: reverse-each
+        # focus: reverse_each
         read_after_generate: read_after_generate,
         read_after_tools: RiverStaff.read?,
         settled: chat.complete?,
-        chit: chat.messages.reverse.find { |message| message.role == :tool }&.content,
+        chit: chat.messages.reverse_each.find { |message| message.role == :tool }&.content,
         roles: chat.messages.map(&:role)
+        # endregion: reverse-each
       )
     end
 
@@ -91,15 +100,7 @@ module DosewallipsGenerateRunTools
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

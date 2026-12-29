@@ -1,0 +1,58 @@
+{
+  "title": "Istanbul cistern sensors",
+  "source": "cistern_sensors.rb",
+  "steps": [
+    {
+      "label": "Limit the documentation server to search",
+      "api": "allowed_tools",
+      "regions": [
+        {
+          "name": "allowed-tools",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Convert the access list into named tools",
+      "api": "to_h",
+      "regions": [
+        {
+          "name": "to-h",
+          "role": "primary"
+        },
+        {
+          "name": "allowed-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask for separate evidence on sensors and conservation",
+      "api": "provider_tools",
+      "regions": [
+        {
+          "name": "provider-tools",
+          "role": "primary"
+        },
+        {
+          "name": "to-h",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which tools the report actually used",
+      "api": "server_tool_calls",
+      "regions": [
+        {
+          "name": "server-tool-calls",
+          "role": "primary"
+        },
+        {
+          "name": "provider-tools",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

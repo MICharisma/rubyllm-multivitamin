@@ -1,0 +1,44 @@
+{
+  "title": "Arequipa sillar quarry",
+  "source": "sillar_quarry.rb",
+  "steps": [
+    {
+      "label": "Submit the notes without losing the block list",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Use the winner’s index to recover the quarry record",
+      "api": "fetch",
+      "regions": [
+        {
+          "name": "fetch",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the original bay and stone alongside the note",
+      "api": "bay",
+      "regions": [
+        {
+          "name": "bay",
+          "role": "primary"
+        },
+        {
+          "name": "fetch",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

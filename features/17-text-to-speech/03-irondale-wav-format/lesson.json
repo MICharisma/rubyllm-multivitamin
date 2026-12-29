@@ -1,0 +1,44 @@
+{
+  "title": "Irondale WAV format",
+  "source": "irondale_wav.rb",
+  "steps": [
+    {
+      "label": "Request a WAV for the mill",
+      "api": "RubyLLM.speak",
+      "regions": [
+        {
+          "name": "rubyllm-speak",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Save the recording and read it in binary mode",
+      "api": "save",
+      "regions": [
+        {
+          "name": "save",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-speak",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the RIFF header with the reported format",
+      "api": "byteslice",
+      "regions": [
+        {
+          "name": "byteslice",
+          "role": "primary"
+        },
+        {
+          "name": "save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

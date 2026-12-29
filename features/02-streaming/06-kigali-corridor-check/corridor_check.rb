@@ -58,24 +58,33 @@ module KigaliCorridorCheck
       chat.with_temperature(0.2)
 
       notes = []
+      # region: ask
+      # focus: ask
       message = chat.ask(CHECK_QUESTION) do |chunk|
         notes << Note.new(
           content: chunk.content.to_s,
+      # endregion: ask
+          # region: chunk-tokens
+          # focus: chunk.tokens
           input_tokens: chunk.tokens.input,
           output_tokens: chunk.tokens.output,
           thinking_tokens: chunk.tokens.thinking,
           finish_reason: chunk.finish_reason
         )
+          # endregion: chunk-tokens
       end
 
       Result.new(
         speech: message.content,
         notes: notes,
+        # region: message-cost
+        # focus: message.cost
         input_tokens: message.tokens.input,
         output_tokens: message.tokens.output,
         thinking_tokens: message.tokens.thinking,
         finish_reason: message.finish_reason,
         cost: message.cost.total
+        # endregion: message-cost
       )
     end
 

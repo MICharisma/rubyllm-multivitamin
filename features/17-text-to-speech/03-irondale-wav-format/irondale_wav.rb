@@ -7,11 +7,8 @@
 # - Speech#format is wav and mime_type is audio/wav.
 # - save writes RIFF bytes and returns the path.
 
-require "logger"
-require "ruby_llm"
 require "tmpdir"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module IrondaleWavFormat
   # The mill clerk at Irondale files the pile hail as WAV for the dock
@@ -23,28 +20,29 @@ module IrondaleWavFormat
 
     def self.conduct
       configure
+      # region: rubyllm-speak
+      # focus: format:
       speech = RubyLLM.speak(HAIL, **Multivitamin::Models.speech(format: "wav"))
+      # endregion: rubyllm-speak
+      # region: save
+      # focus: save
       path = File.join(Dir.mktmpdir("irondale-mill-"), "pile_hail.wav")
       returned = speech.save(path)
       bytes = File.binread(path)
+      # endregion: save
 
+      # region: byteslice
+      # focus: byteslice
       Result.new(
         format: speech.format,
         mime_type: speech.mime_type,
         magic: bytes.byteslice(0, 4),
         returned_path: returned
+      # endregion: byteslice
       )
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

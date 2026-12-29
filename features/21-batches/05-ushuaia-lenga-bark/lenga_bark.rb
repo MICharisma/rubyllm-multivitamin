@@ -6,10 +6,7 @@
 # - RubyLLM.embed_later stages a text without contacting the provider.
 # - RubyLLM.batch accepts embedding requests. results stay nil until complete.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module UshuaiaLengaBark
   class BarkBatch
@@ -20,38 +17,31 @@ module UshuaiaLengaBark
 
     def self.conduct
       configure
-      requests = [
-        RubyLLM.embed_later(NORTH, model: Multivitamin::Models::OPENAI_EMBEDDING, provider: :openai),
-        RubyLLM.embed_later(SOUTH, model: Multivitamin::Models::OPENAI_EMBEDDING, provider: :openai)
-      ]
+      # region: hash
+      # focus: settings
+      settings = { model: Multivitamin::Models::OPENAI_EMBEDDING, provider: :openai }
+      # endregion: hash
+      # region: embed-later
+      # focus: embed_later
+      requests = [NORTH, SOUTH].map { |bark| RubyLLM.embed_later(bark, **settings) }
+      # endregion: embed-later
+      # region: rubyllm-batch
+      # focus: RubyLLM.batch
       batch = RubyLLM.batch(requests)
+      # endregion: rubyllm-batch
       Result.new(
+        # region: results
+        # focus: results
         batch_id: batch.id,
         status: batch.status,
         request_count: batch.requests.size,
         results: batch.results,
         complete: batch.complete?
+        # endregion: results
       )
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
-
-    def self.open_chat(model: nil)
-      kwargs = Multivitamin::Models.chat(provider: :openai)
-      kwargs = kwargs.merge(model: model) if model
-      chat = RubyLLM.chat(**kwargs)
-      Multivitamin::Models.quiet_thinking(chat, provider: :openai)
-      chat
-    end
-
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

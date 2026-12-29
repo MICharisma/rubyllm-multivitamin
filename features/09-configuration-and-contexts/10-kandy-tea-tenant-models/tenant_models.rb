@@ -63,17 +63,25 @@ module KandyTeaTenantModels
 
     def self.conduct
       configure
+      # region: default-model
+      # focus: default_model
       hook_slug = hook_args.fetch(:model)
       loft_slug = loft_args.fetch(:model)
 
       hook = RubyLLM.context do |config|
         config.default_model = hook_slug
       end
+      # endregion: default-model
+      # region: except
+      # focus: except
       hook_chat = open_chat(hook, hook_args.except(:model))
       hook_chat.with_instructions(LOFT_INSTRUCTIONS)
       hook_chat.with_temperature(0.2)
       hook_reply = hook_chat.ask(LOFT_QUESTION)
+      # endregion: except
 
+      # region: default-model-3
+      # focus: default_model
       loft = RubyLLM.context do |config|
         config.default_model = loft_slug
       end
@@ -81,7 +89,10 @@ module KandyTeaTenantModels
       loft_chat.with_instructions(LAB_INSTRUCTIONS)
       loft_chat.with_temperature(0.2)
       loft_reply = loft_chat.ask(LAB_QUESTION)
+      # endregion: default-model-3
 
+      # region: message-model
+      # focus: loft_reply.model
       Result.new(
         hook_reply: hook_reply.content,
         loft_reply: loft_reply.content,
@@ -91,6 +102,7 @@ module KandyTeaTenantModels
         loft_default: loft.config.default_model,
         global_default: RubyLLM.config.default_model
       )
+      # endregion: message-model
     end
 
     def self.hook_args

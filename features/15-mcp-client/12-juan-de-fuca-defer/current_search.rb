@@ -17,10 +17,13 @@ module JuanDeFucaMcpDefer
   SERVER = File.expand_path("../stdio_server.rb", __dir__)
   PROFILE = File.expand_path("desk.json", __dir__)
 
+  # region: defer
+  # focus: defer
   class JuanDeFucaChartDesk < RubyLLM::MCP
     command RbConfig.ruby, SERVER, PROFILE
     defer
   end
+  # endregion: defer
 
   class CurrentSearch
     INSTRUCTIONS = <<~TEXT.strip
@@ -51,11 +54,20 @@ module JuanDeFucaMcpDefer
       desk = JuanDeFucaChartDesk.new
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
+      # region: with-mcp
+      # focus: with_mcp
       chat.with_mcp(desk, defer: true)
+      # endregion: with-mcp
+      # region: deferred-tools
+      # focus: deferred_tools
       deferred_names = chat.deferred_tools.keys.map(&:to_s)
       offered_names = chat.tools.keys.map(&:to_s)
+      # endregion: deferred-tools
+      # region: ask
+      # focus: ask
       answer = chat.ask(GATE_QUESTION)
       tool_message = chat.messages.find { |message| message.role == :tool }
+      # endregion: ask
 
       Result.new(
         answer: answer.content,

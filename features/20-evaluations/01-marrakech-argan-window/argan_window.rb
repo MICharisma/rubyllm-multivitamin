@@ -7,17 +7,17 @@
 # - A YAML dataset beside the class lists name, inputs, and expected_output.
 # - run returns a report. passed? is true when every case matches.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module MarrakechArganWindow
   # The press clerk in the Mellah reads two return questions against the
   # posted argan card. The grader checks meaning, not wording.
+  # region: dataset
+  # focus: dataset
   class ReturnWindow < RubyLLM::Evaluation
     dataset File.expand_path("argan_window.yml", __dir__)
     evaluator Multivitamin::Models::OPENAI_CHAT, provider: :openai
+  # endregion: dataset
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the press clerk at the argan cooperative in the Mellah, Marrakech.
@@ -27,27 +27,25 @@ module MarrakechArganWindow
       Name Souad and 30 days when the tin is unopened.
     TEXT
 
+    # region: perform
+    # focus: perform
     def perform(input)
       chat = self.class.open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       chat.ask(input)
     end
+    # endregion: perform
 
+    # region: run
+    # focus: run
     def self.conduct
       configure
       run
     end
+    # endregion: run
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
 
     def self.open_chat
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))

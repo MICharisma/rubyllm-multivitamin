@@ -7,11 +7,8 @@
 # - purpose: is still required on OpenAI.
 # - The stored filename is sandalwood-chip.pdf, not a generated id.
 
-require "logger"
 require "stringio"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module PerthSandalwoodChip
   class SandalwoodChip
@@ -22,30 +19,31 @@ module PerthSandalwoodChip
     def self.conduct
       configure
 
+      # region: stringio-new
+      # focus: StringIO.new
       io = StringIO.new(File.binread(CARD))
+      # endregion: stringio-new
+      # region: filename
+      # focus: filename
       file = RubyLLM.upload(
         io,
         provider: :openai,
         purpose: "user_data",
         filename: "sandalwood-chip.pdf"
       )
+      # endregion: filename
 
+      # region: filename-3
+      # focus: filename
       Result.new(
         file_id: file.id,
         filename: file.filename,
         purpose: file.purpose
       )
+      # endregion: filename-3
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

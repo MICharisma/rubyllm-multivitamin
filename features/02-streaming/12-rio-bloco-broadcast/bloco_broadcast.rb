@@ -23,9 +23,12 @@ module RioBlocoBroadcast
       self
     end
 
+    # region: proc-call
+    # focus: listener.call
     def broadcast(piece)
       @subscriptions.each { |school, listener| listener.call(school, piece) }
     end
+    # endregion: proc-call
   end
 
   class RainBroadcast
@@ -50,10 +53,16 @@ module RioBlocoBroadcast
     def self.conduct
       configure
 
+      # region: hash-new
+      # focus: Hash.new
       tapes = Hash.new { |heard, school| heard[school] = +"" }
       channel = BlocoChannel.new
-      channel.subscribe("Mangueira") { |_school, piece| tapes["Mangueira"] << piece }
-      channel.subscribe("Portela") { |_school, piece| tapes["Portela"] << piece }
+      # endregion: hash-new
+      # region: subscribe
+      # focus: subscribe
+      record = ->(school, piece) { tapes[school] << piece }
+      channel.subscribe("Mangueira", &record).subscribe("Portela", &record)
+      # endregion: subscribe
 
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
@@ -62,6 +71,8 @@ module RioBlocoBroadcast
 
       pieces = []
       broadcasts = 0
+      # region: ask
+      # focus: ask
       message = chat.ask(WARNING_QUESTION) do |chunk|
         piece = chunk.content.to_s
         next if piece.empty?
@@ -70,8 +81,12 @@ module RioBlocoBroadcast
         broadcasts += 1
         channel.broadcast(piece)
       end
+      # endregion: ask
 
+      # region: result-new
+      # focus: Result.new
       Result.new(speech: message.content, pieces: pieces, tapes: tapes, broadcasts: broadcasts)
+      # endregion: result-new
     end
 
     def self.open_chat

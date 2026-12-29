@@ -7,10 +7,7 @@
 # - New with_instructions after the reset is the only system prompt.
 # - The next ask does not see the overnight board.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module MacauFuseReset
   # The overnight clerk at a Coloane firework workshop briefs the fuse
@@ -66,23 +63,38 @@ module MacauFuseReset
       configure
 
       chat = open_chat
+      # region: with-instructions
+      # focus: with_instructions
       chat.with_instructions(NIGHT_ORDERS)
       chat.with_temperature(0.2)
       night = chat.ask(NIGHT_QUESTION)
+      # endregion: with-instructions
 
+      # region: messages
+      # focus: messages =
       chat.messages = []
+      # endregion: messages
+      # region: with-instructions-3
+      # focus: with_instructions
       chat.with_instructions(MORNING_ORDERS)
       roles_after_reset = chat.messages.map(&:role)
+      # endregion: with-instructions-3
+      # region: ask
+      # focus: ask
       morning = chat.ask(MORNING_QUESTION)
+      # endregion: ask
 
       Result.new(
         night: night.content,
         morning: morning.content,
+        # region: roles
+        # focus: roles
         roles_after_reset: roles_after_reset,
         roles: chat.messages.map(&:role),
         night_finish: night.finish_reason,
         morning_finish: morning.finish_reason
       )
+        # endregion: roles
     end
 
     def self.open_chat
@@ -91,15 +103,7 @@ module MacauFuseReset
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

@@ -8,18 +8,18 @@
 # - Agent.chat returns a RubyLLM::Chat, not an Agent.
 # - A second ask on the same agent keeps the earlier hail.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module HoodHeadAgentTools
   # The clerk at Hood Head, on the west shore of Hood Canal, is an agent
   # whose only extra tool is provider-hosted web search.
+  # region: provider-tools
+  # focus: provider_tools
   class WatchClerk < RubyLLM::Agent
     model Multivitamin::Models::OPENAI_CHAT, provider: :openai
     provider_tools :web_search
     temperature 0.2
+  # endregion: provider-tools
 
     instructions <<~TEXT.strip
       You are the tide clerk at Hood Head on Hood Canal.
@@ -56,16 +56,22 @@ module HoodHeadAgentTools
 
     def self.conduct
       configure
+      # region: ask
+      # focus: ask
       agent = open_agent
       opening = agent.ask(BOARD_QUESTION)
       follow_up = agent.ask(LENS_QUESTION)
+      # endregion: ask
 
       Result.new(
+        # region: server-tool-calls
+        # focus: server_tool_calls
         opening: opening.content,
         follow_up: follow_up.content,
         citation_urls: opening.citations.map(&:url),
         call_types: opening.server_tool_calls.map(&:type),
         roles: agent.messages.map(&:role),
+        # endregion: server-tool-calls
         agent_class: agent.class.name,
         declared_tools: WatchClerk.provider_tools,
         cost: follow_up.cost.total
@@ -81,15 +87,7 @@ module HoodHeadAgentTools
       agent
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

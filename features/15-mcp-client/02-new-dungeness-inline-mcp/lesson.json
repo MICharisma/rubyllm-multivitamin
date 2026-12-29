@@ -1,0 +1,58 @@
+{
+  "title": "New Dungeness inline MCP",
+  "source": "lamp_current_docs.rb",
+  "steps": [
+    {
+      "label": "Build the documentation client inline",
+      "api": "RubyLLM.mcp",
+      "regions": [
+        {
+          "name": "rubyllm-mcp",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Attach it and choose search",
+      "api": "with_mcp",
+      "regions": [
+        {
+          "name": "with-mcp",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-mcp",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Locate the source of the lamp answer",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-mcp",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Release the inline client",
+      "api": "close",
+      "regions": [
+        {
+          "name": "close",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

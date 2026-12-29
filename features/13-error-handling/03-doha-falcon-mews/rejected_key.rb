@@ -47,21 +47,29 @@ module DohaFalconMews
     def self.conduct
       configure
 
+      # region: rubyllm-chat
+      # focus: RubyLLM.chat
       chat = RubyLLM.chat(
         model: Multivitamin::Models::CHAT,
         provider: :openrouter,
         assume_model_exists: true
       )
+      # endregion: rubyllm-chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
 
       error = nil
+      # region: rubyllm-error
+      # focus: RubyLLM::Error
       begin
         chat.ask(LEDGER_QUESTION)
       rescue RubyLLM::Error => raised
         error = raised
       end
+      # endregion: rubyllm-error
 
+      # region: request-shape
+      # focus: request_shape
       Result.new(
         error: error,
         status: error&.response&.status,
@@ -69,6 +77,7 @@ module DohaFalconMews
         shape_hash: error&.request_shape&.to_h,
         is_llm_error: error.is_a?(RubyLLM::Error)
       )
+      # endregion: request-shape
     end
 
     def self.configure

@@ -51,17 +51,25 @@ module BilbaoGantryRetries
 
     def self.conduct
       configure
+      # region: retry-backoff-factor
+      # focus: retry_backoff_factor
       torque_ctx = RubyLLM.context do |config|
         config.max_retries = TORQUE_RETRIES
         config.retry_interval = TORQUE_INTERVAL
         config.retry_backoff_factor = TORQUE_BACKOFF
         config.retry_interval_randomness = 0.0
       end
+      # endregion: retry-backoff-factor
+      # region: ask
+      # focus: ask
       chat = open_chat(torque_ctx)
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       torque = chat.ask(TORQUE_QUESTION)
+      # endregion: ask
 
+      # region: max-retries
+      # focus: max_retries
       Result.new(
         torque: torque.content,
         boarding_retries: torque_ctx.config.max_retries,
@@ -70,6 +78,7 @@ module BilbaoGantryRetries
         global_retries: RubyLLM.config.max_retries,
         global_interval: RubyLLM.config.retry_interval
       )
+      # endregion: max-retries
     end
 
     def self.open_chat(context)

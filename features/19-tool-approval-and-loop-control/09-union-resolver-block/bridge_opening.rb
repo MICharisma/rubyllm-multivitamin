@@ -8,10 +8,7 @@
 # - Return nil to keep waiting, true to execute. approve is not the
 #   source of truth when a resolver is declared.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module UnionResolverBlock
   module BridgeLedger
@@ -26,6 +23,8 @@ module UnionResolverBlock
       @consults
     end
 
+    # region: status
+    # focus: status
     def status(tool_call_id)
       @consults += 1
       @status[tool_call_id]
@@ -34,6 +33,7 @@ module UnionResolverBlock
     def record(tool_call_id, decision)
       @status[tool_call_id] = decision
     end
+    # endregion: status
   end
 
   class CanalBridgeOpening < RubyLLM::Tool
@@ -43,7 +43,10 @@ module UnionResolverBlock
       "canal_bridge_opening"
     end
 
+    # region: requires-approval
+    # focus: requires_approval
     requires_approval { |tool_call| BridgeLedger.status(tool_call.id) }
+    # endregion: requires-approval
 
     def self.reset!
       @opened = false
@@ -97,14 +100,20 @@ module UnionResolverBlock
       chat.with_tools(CanalBridgeOpening)
       chat.with_tool_options(choice: CanalBridgeOpening)
 
+      # region: awaiting-approval
+      # focus: awaiting_approval?
       chat.ask(OPENING_QUESTION)
       pending = chat.pending_approvals.first
       awaiting = chat.awaiting_approval?
       consults_before_grant = BridgeLedger.consults
       opened_before_grant = CanalBridgeOpening.opened?
+      # endregion: awaiting-approval
 
+      # region: complete
+      # focus: complete
       BridgeLedger.record(pending.id, true) if pending
       answer = chat.complete
+      # endregion: complete
       tool_message = chat.messages.find { |message| message.role == :tool }
 
       Result.new(
@@ -122,15 +131,7 @@ module UnionResolverBlock
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

@@ -1,0 +1,44 @@
+{
+  "title": "Perth sandalwood chip",
+  "source": "sandalwood_chip.rb",
+  "steps": [
+    {
+      "label": "Open the sandalwood card as an in-memory stream",
+      "api": "StringIO.new",
+      "regions": [
+        {
+          "name": "stringio-new",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Name the otherwise anonymous bytes on upload",
+      "api": "filename",
+      "regions": [
+        {
+          "name": "filename",
+          "role": "primary"
+        },
+        {
+          "name": "stringio-new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the returned name and purpose",
+      "api": "filename",
+      "regions": [
+        {
+          "name": "filename-3",
+          "role": "primary"
+        },
+        {
+          "name": "filename",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

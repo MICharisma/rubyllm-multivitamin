@@ -1,0 +1,58 @@
+{
+  "title": "Harar bookbinding",
+  "source": "bookbinding.rb",
+  "steps": [
+    {
+      "label": "Supply Zahra’s name through a lazy local",
+      "api": "instructions",
+      "regions": [
+        {
+          "name": "instructions",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Build the bindery clerk under the prompt root",
+      "api": "slice",
+      "regions": [
+        {
+          "name": "slice",
+          "role": "primary"
+        },
+        {
+          "name": "instructions",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Locate the rendered system turn after the first question",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "slice",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare those orders with the reply",
+      "api": "content",
+      "regions": [
+        {
+          "name": "content",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -35,21 +35,30 @@ module IguazuCatwalkCancel
 
   class StreamJob < Multivitamin::DurableJob
     def perform(watch_id)
+      # region: complete
+      # focus: complete
       worker = FallsKeeper.find(watch_id)
       @spoken = []
       worker.complete do |chunk|
         next if chunk.content.to_s.empty?
         @spoken << chunk.content
         next unless @spoken.size == 1
+      # endregion: complete
 
+        # region: cancel
+        # focus: cancel
         WatchLog.find(watch_id).cancel
         # The AR cancellation poll is throttled to one second. Let the
         # next stream checkpoint observe the other record's write.
         sleep 1.05
       end
+        # endregion: cancel
+    # region: cancellederror
+    # focus: CancelledError
     rescue RubyLLM::CancelledError
       @interrupted = true
     end
+    # endregion: cancellederror
 
     attr_reader :spoken, :interrupted
   end

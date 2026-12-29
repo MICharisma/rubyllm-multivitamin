@@ -7,10 +7,7 @@
 # - append: true adds a second :system message instead of replacing.
 # - Both system texts are sent on the next request.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module CoimbraFadoAppend
   # The hall keeper at a Coimbra fado loft posts the tuning card, then
@@ -54,15 +51,27 @@ module CoimbraFadoAppend
       configure
 
       chat = open_chat
+      # region: with-instructions
+      # focus: with_instructions
       chat.with_instructions(HALL_CARD)
+      # endregion: with-instructions
+      # region: with-instructions-2
+      # focus: append:
       chat.with_instructions(HUMIDITY_RULE, append: true)
+      # endregion: with-instructions-2
+      # region: ask
+      # focus: ask
       chat.with_temperature(0.2)
       brief = chat.ask(HUMIDITY_QUESTION)
+      # endregion: ask
 
       Result.new(
         brief: brief.content,
+        # region: filter-map
+        # focus: filter_map
         roles: chat.messages.map(&:role),
-        system_texts: chat.messages.select { |message| message.role == :system }.map(&:content),
+        system_texts: chat.messages.filter_map { |message| message.content if message.role == :system },
+        # endregion: filter-map
         finish: brief.finish_reason,
         cost: brief.cost.total
       )
@@ -74,15 +83,7 @@ module CoimbraFadoAppend
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

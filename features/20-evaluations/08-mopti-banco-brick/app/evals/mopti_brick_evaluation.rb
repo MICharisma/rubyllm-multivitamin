@@ -3,9 +3,12 @@
 # Discovered by ruby_llm:eval as app/evals/*_evaluation.rb.
 # Configure RubyLLM before loading this file.
 
+# region: dataset
+# focus: dataset
 class MoptiBrickEvaluation < RubyLLM::Evaluation
   dataset File.expand_path("mopti_brick_evaluation.yml", __dir__)
   evaluator Multivitamin::Models::OPENAI_CHAT, provider: :openai
+# endregion: dataset
 
   INSTRUCTIONS = <<~TEXT.strip
     You are the brick clerk on the west wall at the Great Mosque yard in Mopti.
@@ -20,9 +23,12 @@ class MoptiBrickEvaluation < RubyLLM::Evaluation
       #{input}
     TEXT
     chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
+    # region: ask
+    # focus: ask
     Multivitamin::Models.quiet_thinking(chat, provider: :openai)
     chat.with_instructions(INSTRUCTIONS)
     chat.with_temperature(0.2)
     chat.ask(card)
+    # endregion: ask
   end
 end

@@ -7,11 +7,8 @@
 # - ask adds every turn of that prompt before the model answers.
 # - prompts are chosen by people, like a slash command on the cook desk.
 
-require "logger"
 require "rbconfig"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module AnacortesMcpPrompt
   SERVER = File.expand_path("../stdio_server.rb", __dir__)
@@ -33,20 +30,29 @@ module AnacortesMcpPrompt
 
     def self.conduct
       configure
+      # region: prompt
+      # focus: prompt
       desk = AnacortesRetortDesk.new
       brief = desk.prompt(:retort_cook_brief, basket: "3")
+      # endregion: prompt
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: ask
+      # focus: ask
       answer = chat.ask(brief)
+      # endregion: ask
 
+      # region: messages
+      # focus: messages
       Result.new(
         answer: answer.content,
         roles: chat.messages.map(&:role),
         prompt_name: brief.name,
         prompt_turns: brief.messages.map(&:role)
       )
+      # endregion: messages
     ensure
       desk&.close
     end
@@ -55,15 +61,7 @@ module AnacortesMcpPrompt
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

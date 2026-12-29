@@ -13,24 +13,33 @@ module MandalayLacquerDrawers
   # The atelier clerk on 26th Street embeds four drawer notes together so a
   # later search can rank a cracked cup against a seized betel box.
   class LacquerDrawers
+    # region: array
+    # focus: NOTES
     NOTES = [
       "Drawer A, bamboo cup blank, catalog NP-4, cracked, do not issue.",
       "Drawer B, spare gold-leaf book, catalog NB-17, haze on the inner face.",
       "Drawer C, six horsehair brushes, catalog LC-6, two chipped at the ferrule.",
       "Drawer D, betel box latch, catalog CW-2, seized and waiting on a pin."
     ].freeze
+    # endregion: array
 
     Result = Struct.new(:vectors, :model_id, :input_tokens, :cost, keyword_init: true)
 
+    # region: rubyllm-embed
+    # focus: RubyLLM.embed
     def self.conduct
       configure
       embedding = RubyLLM.embed(NOTES, **Multivitamin::Models.embed(provider: :openai))
+    # endregion: rubyllm-embed
 
       Result.new(
+        # region: vectors
+        # focus: vectors
         vectors: embedding.vectors,
         model_id: embedding.model,
         input_tokens: embedding.tokens.input,
         cost: embedding.cost.total
+        # endregion: vectors
       )
     end
 

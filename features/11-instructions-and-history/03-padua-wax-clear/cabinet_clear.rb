@@ -7,10 +7,7 @@
 # - User and assistant turns stay on the chat.
 # - The next request has no instructions field.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module PaduaWaxClear
   # The cabinet clerk at the University of Padua wax rooms answers from
@@ -50,21 +47,33 @@ module PaduaWaxClear
       configure
 
       chat = open_chat
+      # region: ask
+      # focus: ask
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       cabinet = chat.ask(CABINET_QUESTION)
       roles_before_clear = chat.messages.map(&:role)
+      # endregion: ask
 
+      # region: with-instructions
+      # focus: nil
       chat.with_instructions(nil)
       roles_after_clear = chat.messages.map(&:role)
+      # endregion: with-instructions
+      # region: ask-3
+      # focus: ask
       lamps = chat.ask(LAMP_QUESTION)
+      # endregion: ask-3
 
       Result.new(
         cabinet: cabinet.content,
         lamps: lamps.content,
         roles_before_clear: roles_before_clear,
         roles_after_clear: roles_after_clear,
+        # region: map
+        # focus: map
         roles: chat.messages.map(&:role),
+        # endregion: map
         finish: lamps.finish_reason
       )
     end
@@ -75,15 +84,7 @@ module PaduaWaxClear
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

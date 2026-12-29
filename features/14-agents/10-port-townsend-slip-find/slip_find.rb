@@ -7,10 +7,7 @@
 # - find loads that row and applies the agent at runtime.
 # - find does not write a second system row. The follow-up still sees the gust.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/active_record"
 
 module PortTownsendSlipFind
@@ -28,9 +25,12 @@ module PortTownsendSlipFind
                     chat_foreign_key: :port_townsend_agent_slip_id
   end
 
+  # region: chat-model
+  # focus: chat_model
   class SlipClerk < RubyLLM::Agent
     chat_model SlipChat
     model Multivitamin::Models::OPENAI_CHAT, provider: :openai
+  # endregion: chat-model
     temperature 0.2
 
     instructions <<~TEXT.strip
@@ -61,14 +61,22 @@ module PortTownsendSlipFind
     )
 
     def self.conduct
+      # region: create
+      # focus: create!
       chosen = boot
-      kwargs = { provider: chosen[:provider] }
-      kwargs[:assume_model_exists] = true if chosen[:assume_model_exists]
-      slip = SlipClerk.create!(model: chosen[:model], **kwargs)
+      options = chosen.slice(:model, :provider, :assume_model_exists)
+      slip = SlipClerk.create!(**options)
+      # endregion: create
+      # region: ask
+      # focus: ask
       Multivitamin::Models.quiet_thinking(slip, provider: :openai)
       opening = slip.ask(WIND_QUESTION)
+      # endregion: ask
+      # region: find
+      # focus: find
       found = SlipClerk.find(slip.id)
       follow_up = found.ask(HOLD_QUESTION)
+      # endregion: find
 
       Result.new(
         opening: opening.content,
@@ -92,15 +100,7 @@ module PortTownsendSlipFind
       chosen
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

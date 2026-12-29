@@ -1,0 +1,58 @@
+{
+  "title": "Kano indigo-halt cancelled usage",
+  "source": "indigo_halt.rb",
+  "steps": [
+    {
+      "label": "Stop the indigo call after two pieces",
+      "api": "cancel",
+      "regions": [
+        {
+          "name": "cancel",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Capture the interruption",
+      "api": "CancelledError",
+      "regions": [
+        {
+          "name": "cancellederror",
+          "role": "primary"
+        },
+        {
+          "name": "cancel",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the last attempt alongside the message total",
+      "api": "usage_entries",
+      "regions": [
+        {
+          "name": "usage-entries",
+          "role": "primary"
+        },
+        {
+          "name": "cancellederror",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which figures survived the halt",
+      "api": "reported_cost",
+      "regions": [
+        {
+          "name": "reported-cost",
+          "role": "primary"
+        },
+        {
+          "name": "usage-entries",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

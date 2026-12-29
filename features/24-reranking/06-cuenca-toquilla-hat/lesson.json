@@ -1,0 +1,44 @@
+{
+  "title": "Cuenca toquilla hat",
+  "source": "toquilla_hat.rb",
+  "steps": [
+    {
+      "label": "Mix Cuenca and market descriptions under a Spanish query",
+      "api": "Array",
+      "regions": [
+        {
+          "name": "array",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Rank the blocks for a gala hat",
+      "api": "RubyLLM.rerank",
+      "regions": [
+        {
+          "name": "rubyllm-rerank",
+          "role": "primary"
+        },
+        {
+          "name": "array",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the chosen wording and score",
+      "api": "score",
+      "regions": [
+        {
+          "name": "score",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-rerank",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

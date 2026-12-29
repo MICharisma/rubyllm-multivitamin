@@ -44,16 +44,28 @@ module VeniceTideGate
 
   def self.conduct
     prepare!
+    # region: step
+    # focus: step
     watch = TideKeeper.create!
     watch.ask_later("Arsenale service card: read the tide staff before admitting the restoration barge.")
     watch.step
+    # endregion: step
+    # region: watchlog-find
+    # focus: WatchLog.find
     raw = WatchLog.find(watch.id)
     bare_names = raw.tools.keys
+    # endregion: watchlog-find
+    # region: tidekeeper-find
+    # focus: TideKeeper.find
     configured = TideKeeper.find(watch.id)
     pending_names = configured.watch_entries.last.ruby_llm_tool_calls.map(&method(:tool_name))
+    # endregion: tidekeeper-find
+    # region: complete
+    # focus: complete
     answer = configured.complete
     { bare_names: bare_names, restored_names: configured.tools.keys.map(&:to_s),
       pending_names: pending_names, brief: answer.content, same_id: configured.id == raw.id }
+    # endregion: complete
   end
 end
 

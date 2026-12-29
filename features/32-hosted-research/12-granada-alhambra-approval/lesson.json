@@ -1,0 +1,58 @@
+{
+  "title": "Granada Alhambra approval",
+  "source": "alhambra_approval.rb",
+  "steps": [
+    {
+      "label": "Prepare two unsupported Alhambra ticket policies",
+      "api": "require_approval",
+      "regions": [
+        {
+          "name": "require-approval",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Try each restriction separately",
+      "api": "to_h",
+      "regions": [
+        {
+          "name": "to-h",
+          "role": "primary"
+        },
+        {
+          "name": "require-approval",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Fail the exercise if the provider accepts the policy",
+      "api": "**options",
+      "regions": [
+        {
+          "name": "options",
+          "role": "primary"
+        },
+        {
+          "name": "to-h",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record the explanation under its policy",
+      "api": "ArgumentError",
+      "regions": [
+        {
+          "name": "argumenterror",
+          "role": "primary"
+        },
+        {
+          "name": "options",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

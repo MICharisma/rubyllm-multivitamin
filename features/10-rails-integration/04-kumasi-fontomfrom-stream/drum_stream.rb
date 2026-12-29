@@ -7,10 +7,7 @@
 #   before the first chunk, with empty content.
 # - Chunks fill that same row. The saved content matches the joined speech.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/active_record"
 
 module KumasiFontomfromStream
@@ -57,19 +54,30 @@ module KumasiFontomfromStream
       log.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(log, provider: :openai)
 
+      # region: before-message
+      # focus: before_message
       blank_before_chunks = nil
       log.to_llm.before_message do
         assistant = log.drum_entries.where(role: "assistant").order(:id).last
         blank_before_chunks = assistant&.content if assistant && blank_before_chunks.nil?
       end
+      # endregion: before-message
 
+      # region: ask
+      # focus: ask
       pieces = []
       message = log.ask(CARD_QUESTION) do |chunk|
         piece = chunk.content.to_s
         pieces << piece unless piece.empty?
       end
+      # endregion: ask
 
+      # region: find
+      # focus: find
       assistant = log.drum_entries.find { |entry| entry.role.to_s == "assistant" }
+      # endregion: find
+      # region: content
+      # focus: content
       Result.new(
         speech: message.content,
         saved_content: assistant&.content,
@@ -77,6 +85,7 @@ module KumasiFontomfromStream
         chunk_count: pieces.size,
         roles: log.drum_entries.map { |entry| entry.role.to_sym }
       )
+      # endregion: content
     end
 
     def self.open_log
@@ -96,15 +105,7 @@ module KumasiFontomfromStream
       choice
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

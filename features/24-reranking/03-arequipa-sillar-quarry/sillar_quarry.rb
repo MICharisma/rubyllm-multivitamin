@@ -6,10 +6,7 @@
 # - index maps a result back to the original record, not the ranked order.
 # - The clerk keeps the quarry structs and reads them by index.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module ArequipaSillarQuarry
   Block = Struct.new(:bay, :stone, :note, keyword_init: true)
@@ -31,27 +28,28 @@ module ArequipaSillarQuarry
     def self.conduct
       configure
 
+      # region: map
+      # focus: &:note
       ranked = RubyLLM.rerank(QUERY, BLOCKS.map(&:note), **Multivitamin::Models.rerank)
+      # endregion: map
+      # region: fetch
+      # focus: fetch
       winner = ranked.results.first
       block = BLOCKS.fetch(winner.index)
+      # endregion: fetch
 
       Result.new(
+        # region: bay
+        # focus: bay
         index: winner.index,
         bay: block.bay,
         stone: block.stone,
         note: block.note
+        # endregion: bay
       )
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter, timeout: 60)
   end
 end
 

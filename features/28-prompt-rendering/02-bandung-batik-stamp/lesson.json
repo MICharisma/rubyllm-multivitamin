@@ -1,0 +1,58 @@
+{
+  "title": "Bandung batik stamp",
+  "source": "batik_stamp.rb",
+  "steps": [
+    {
+      "label": "Ask the batik desk for a missing card",
+      "api": "render_prompt",
+      "regions": [
+        {
+          "name": "render-prompt",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check the provider rescue branch",
+      "api": "RubyLLM::Error",
+      "regions": [
+        {
+          "name": "rubyllm-error",
+          "role": "primary"
+        },
+        {
+          "name": "render-prompt",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Catch the local lookup failure",
+      "api": "PromptNotFoundError",
+      "regions": [
+        {
+          "name": "promptnotfounderror",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-error",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the actual exception hierarchy",
+      "api": "superclass",
+      "regions": [
+        {
+          "name": "superclass",
+          "role": "primary"
+        },
+        {
+          "name": "promptnotfounderror",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

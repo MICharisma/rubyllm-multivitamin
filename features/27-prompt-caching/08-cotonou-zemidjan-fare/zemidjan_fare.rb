@@ -7,10 +7,7 @@
 # - with_caching(false) keeps the breakpoint off the wire, so gpt-4.1-mini
 #   still answers. Reload the fare log; the boundary is still there.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/active_record"
 
 module CotonouZemidjanFare
@@ -53,23 +50,35 @@ module CotonouZemidjanFare
 
     def self.conduct
       log = open_log
+      # region: cache-until-here
+      # focus: cache_until_here
       log.with_instructions(INSTRUCTIONS, cache_until_here: { ttl: "1h" })
+      # endregion: cache-until-here
+      # region: with-caching
+      # focus: false
       log.with_caching(false)
       log.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(log, provider: :openai)
       brief = log.ask(BOARD)
+      # endregion: with-caching
 
-      system_row = log.fare_entries.find_by(role: "system")
+      # region: find-by
+      # focus: find_by!
+      system_row = log.fare_entries.find_by!(role: "system")
       reloaded = FareLog.find(log.id)
-      reloaded_system = reloaded.fare_entries.find_by(role: "system")
+      reloaded_system = reloaded.fare_entries.find_by!(role: "system")
+      # endregion: find-by
 
       Result.new(
         brief: brief.content,
+        # region: cache-ttl
+        # focus: cache_ttl
         cache_until_here: system_row.cache_until_here?,
         cache_ttl: system_row.cache_ttl,
         reloaded_ttl: reloaded_system.cache_ttl,
         system_count: log.fare_entries.where(role: "system").count
       )
+        # endregion: cache-ttl
     end
 
     def self.open_log
@@ -89,15 +98,7 @@ module CotonouZemidjanFare
       choice
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

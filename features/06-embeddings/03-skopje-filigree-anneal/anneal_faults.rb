@@ -11,6 +11,8 @@ require_relative "../../../support/runtime"
 require_relative "../../../support/vectors"
 
 module SkopjeFiligreeAnneal
+  # region: refine
+  # focus: refine
   module AnnealingVectors
     refine Array do
       def cosine_sim(other) = Multivitamin::Vectors.cosine(self, other)
@@ -18,6 +20,7 @@ module SkopjeFiligreeAnneal
   end
 
   using AnnealingVectors
+  # endregion: refine
 
   # The silversmith in the Old Bazaar compares a new annealing complaint
   # to last week's gas-pressure note and to an unrelated burek bake.
@@ -40,12 +43,18 @@ module SkopjeFiligreeAnneal
 
     def self.conduct
       configure
+      # region: vectors
+      # focus: vectors
       embedding = RubyLLM.embed(NOTES, **Multivitamin::Models.embed(provider: :openai))
       twin, echo, cook = embedding.vectors
+      # endregion: vectors
 
+      # region: cosine-sim
+      # focus: cosine_sim
       Result.new(
         twin_score: twin.cosine_sim(echo),
         cook_score: twin.cosine_sim(cook),
+      # endregion: cosine-sim
         vectors: embedding.vectors,
         model_id: embedding.model,
         input_tokens: embedding.tokens.input,

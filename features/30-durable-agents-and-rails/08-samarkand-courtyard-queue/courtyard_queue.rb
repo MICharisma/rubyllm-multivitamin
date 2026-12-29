@@ -48,25 +48,37 @@ module SamarkandCourtyardQueue
   end
 
   class CourtyardJob < Multivitamin::DurableJob
+    # region: after-tool-result
+    # focus: after_tool_result
     def perform(watch_id)
       watch = CourtyardKeeper.find(watch_id)
       watch.after_tool_result { |result| RubyLLM.logger.info("Registan roster posted: #{result}") }
       watch.step
+    # endregion: after-tool-result
+      # region: waiting
+      # focus: waiting?
       self.class.perform_later(watch_id) unless watch.complete? || watch.waiting?
     end
   end
+      # endregion: waiting
 
   def self.conduct
     prepare!
+    # region: ask-later
+    # focus: ask_later
     watch = CourtyardKeeper.create!
     watch.ask_later("Registan morning board: read the roster and request opening for Aziza's crew.")
     CourtyardJob.perform_later(watch.id)
     jobs = Multivitamin::Durable.drain
+    # endregion: ask-later
+    # region: each-with-object
+    # focus: each_with_object
     found = CourtyardKeeper.find(watch.id)
     roles = found.watch_entries.each_with_object(Hash.new(0)) { |entry, counts| counts[entry.role] += 1 }
     { jobs: jobs, queued: Multivitamin::Durable.queued, waiting: found.waiting?, complete: found.complete?,
       pending: found.pending_approvals.map(&:name), role_counts: roles,
       roster: found.watch_entries.find_by(role: :tool).content }
+    # endregion: each-with-object
   end
 end
 

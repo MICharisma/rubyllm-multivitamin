@@ -1,0 +1,58 @@
+{
+  "title": "Tegucigalpa marimba desk",
+  "source": "rehearsal_desk.rb",
+  "steps": [
+    {
+      "label": "Read the posted rehearsal board through a tool",
+      "api": "with_tools",
+      "regions": [
+        {
+          "name": "with-tools",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask the relief question using the recorded exchange",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "with-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Require a saved tool entry for this handover",
+      "api": "find_by!",
+      "regions": [
+        {
+          "name": "find-by",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect tool calls, model type and usage across both turns",
+      "api": "ruby_llm_usages",
+      "regions": [
+        {
+          "name": "ruby-llm-usages",
+          "role": "primary"
+        },
+        {
+          "name": "find-by",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

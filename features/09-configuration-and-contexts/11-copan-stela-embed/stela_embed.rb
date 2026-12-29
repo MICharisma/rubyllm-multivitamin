@@ -38,20 +38,31 @@ module CopanStelaEmbed
 
     def self.conduct
       configure
+      # region: default-embedding-model
+      # focus: default_embedding_model
       park = RubyLLM.context do |config|
         Multivitamin::Models.configure(config, provider: :openrouter)
         config.openrouter_app_name = "Copán epigraphy desk"
         config.openrouter_app_url = "https://whc.unesco.org/en/list/129"
         config.default_embedding_model = ConfigurationPaidOpenrouter.embed_args.fetch(:model)
       end
+      # endregion: default-embedding-model
 
+      # region: embed
+      # focus: embed
       context_embedding = park.embed(NOTICE, **ConfigurationPaidOpenrouter.embed_args)
+      # endregion: embed
+      # region: rubyllm-embed
+      # focus: RubyLLM.embed
       global_embedding = RubyLLM.embed(
         NOTICE,
         model: Multivitamin::Models::OPENAI_EMBEDDING,
         provider: :openai
       )
+      # endregion: rubyllm-embed
 
+      # region: vectors
+      # focus: vectors
       Result.new(
         context_width: context_embedding.vectors.length,
         global_width: global_embedding.vectors.length,
@@ -60,6 +71,7 @@ module CopanStelaEmbed
         context_title: park.config.openrouter_app_name,
         global_title: RubyLLM.config.openrouter_app_name
       )
+      # endregion: vectors
     end
 
     def self.configure

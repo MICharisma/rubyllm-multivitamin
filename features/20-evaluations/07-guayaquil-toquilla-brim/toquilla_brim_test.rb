@@ -5,14 +5,20 @@ require_relative "toquilla_brim"
 
 class GuayaquilToquillaBrimTest < Minitest::Test
   def test_the_helper_defines_one_method_per_case
+    # region: evaluates
+    # focus: evaluates
     klass = Class.new do
       extend RubyLLM::Evaluation::Minitest
       evaluates GuayaquilToquillaBrim::BrimWidth
     end
+    # endregion: evaluates
 
+    # region: grep
+    # focus: grep
     names = klass.instance_methods(false).map(&:to_s).grep(/\Atest_/)
     assert_equal 1, names.size
     assert_match(/brim_width/, names.first)
+    # endregion: grep
   end
 
   def test_the_brim_case_passes
@@ -21,9 +27,12 @@ class GuayaquilToquillaBrimTest < Minitest::Test
       report = GuayaquilToquillaBrim::BrimWidth.conduct
     end
 
+    # region: passed
+    # focus: passed?
     assert_equal true, report.passed?
     assert_match(/12/, report.trials.first.output.to_s)
     assert_match(/Dolores/, report.trials.first.output.to_s)
+    # endregion: passed
   end
 
   def test_cassette_does_not_carry_a_live_key

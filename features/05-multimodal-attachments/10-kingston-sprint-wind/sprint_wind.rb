@@ -9,17 +9,16 @@
 # - The wire carries the replacement text, wrapped as a file element,
 #   and does not carry the xlsx bytes.
 
-require "logger"
 require "stringio"
 require "zlib"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module KingstonSprintWind
   # Chat Completions cannot send the wind book. The starter reads the
   # sheet and hands the model a text attachment instead.
   class WindBook
+    # region: sheet-rows
+    # focus: Sheet.rows
     def self.plain_text(attachment)
       rows = Sheet.rows(attachment.content)
       _header, *body = rows
@@ -28,6 +27,7 @@ module KingstonSprintWind
       end
       (["Kingston National Stadium sprint wind book."] + lines).join("\n")
     end
+    # endregion: sheet-rows
   end
 
   # Reads the one sheet this catalog writes. ZIP uses raw deflate.
@@ -86,20 +86,32 @@ module KingstonSprintWind
       replacement = nil
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
+      # region: convert-unsupported-attachments
+      # focus: convert_unsupported_attachments
       chat.convert_unsupported_attachments do |attachment|
         next unless attachment.document?
+      # endregion: convert-unsupported-attachments
 
+        # region: stringio-new
+        # focus: StringIO.new
         text = WindBook.plain_text(attachment)
         replacement = RubyLLM::Attachment.new(StringIO.new(text), filename: "sprint-wind.txt")
       end
+        # endregion: stringio-new
+      # region: ask
+      # focus: ask
       reading = chat.ask(WIND_QUESTION, with: BOOK)
       kept = chat.messages.find { |message| message.role == :user }.attachments.first
+      # endregion: ask
 
+      # region: filename
+      # focus: filename
       Result.new(
         reading: reading.content,
         replacement: replacement&.content,
         kept_name: kept.filename,
         kept_type: kept.type,
+      # endregion: filename
         finish: reading.finish_reason,
         cost: reading.cost.total
       )
@@ -116,15 +128,7 @@ module KingstonSprintWind
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

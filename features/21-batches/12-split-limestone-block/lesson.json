@@ -1,0 +1,44 @@
+{
+  "title": "Split limestone-block headers dropped",
+  "source": "limestone_block.rb",
+  "steps": [
+    {
+      "label": "Attach the shift header to the limestone chat",
+      "api": "with_headers",
+      "regions": [
+        {
+          "name": "with-headers",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Render the queued card before submission",
+      "api": "render",
+      "regions": [
+        {
+          "name": "render",
+          "role": "primary"
+        },
+        {
+          "name": "with-headers",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the payload keys with the separate chat headers",
+      "api": "RubyLLM.batch",
+      "regions": [
+        {
+          "name": "rubyllm-batch",
+          "role": "primary"
+        },
+        {
+          "name": "render",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

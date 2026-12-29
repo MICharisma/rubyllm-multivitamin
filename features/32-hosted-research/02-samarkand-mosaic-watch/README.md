@@ -5,7 +5,7 @@ A Registan conservation desk owns the remote job, records queued/running/complet
 **What it teaches**
 
 - An instance owns a research_later job and polls refresh in a bounded loop.
-- An Enumerator records state transitions; pending message is nil and refresh returns self.
+- The watch pauses between refreshes and keeps a history even when the state repeats.
 
 **Files**
 

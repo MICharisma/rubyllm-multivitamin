@@ -17,8 +17,11 @@ module NicosiaScaldAndVat
   # The halloumi shop has the vat board and the scald procedure at the
   # same time. Eleni's first scald and the vat hold are one brief.
   class ScaldAndVat
+    # region: file-expand-path
+    # focus: File.expand_path
     BOARD = File.expand_path("scald-board.png", __dir__)
     PROCEDURE = File.expand_path("scald-procedure.pdf", __dir__)
+    # endregion: file-expand-path
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the clerk at a Nicosia halloumi shop.
@@ -40,14 +43,23 @@ module NicosiaScaldAndVat
     def self.conduct
       configure
       chat = open_chat
+      # region: ask
+      # focus: [BOARD
       chat.with_instructions(INSTRUCTIONS)
       brief = chat.ask(BRIEF_QUESTION, with: [BOARD, PROCEDURE])
+      # endregion: ask
+      # region: chat-messages
+      # focus: chat.messages
       user = chat.messages.find { |message| message.role == :user }
+      # endregion: chat-messages
 
+      # region: map
+      # focus: &:type
       Result.new(
         brief: brief.content,
         attachment_types: user.attachments.map(&:type),
         finish: brief.finish_reason,
+      # endregion: map
         input_tokens: brief.tokens.input,
         cost: brief.cost.total
       )

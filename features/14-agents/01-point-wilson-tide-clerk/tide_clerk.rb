@@ -8,16 +8,16 @@
 # - Agent.chat returns a RubyLLM::Chat, not an Agent.
 # - Recorded on OpenAI gpt-4.1-mini after the free OpenRouter daily cap.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module PointWilsonTideClerk
   # The incoming watch at Point Wilson reads two questions off the posted
   # tide board. The clerk is an agent, not a one-off chat chain.
+  # region: rubyllm-agent
+  # focus: RubyLLM::Agent
   class TideClerk < RubyLLM::Agent
     model Multivitamin::Models::OPENAI_CHAT, provider: :openai
+  # endregion: rubyllm-agent
 
     instructions <<~TEXT.strip
       You are the tide clerk at Point Wilson Light Station on Admiralty Inlet.
@@ -59,16 +59,22 @@ module PointWilsonTideClerk
 
     def self.conduct
       configure
+      # region: ask
+      # focus: ask
       agent = open_agent
       opening = agent.ask(BOARD_QUESTION)
       follow_up = agent.ask(LENS_QUESTION)
+      # endregion: ask
 
       Result.new(
+        # region: messages
+        # focus: messages
         opening: opening.content,
         follow_up: follow_up.content,
         roles: agent.messages.map(&:role),
         agent_class: agent.class.name,
         declared_model: TideClerk.model.fetch(:model),
+        # endregion: messages
         opening_finish: opening.finish_reason,
         opening_input_tokens: opening.tokens.input,
         opening_cost: opening.cost.total
@@ -76,23 +82,17 @@ module PointWilsonTideClerk
     end
 
     def self.open_agent
+      # region: slice
+      # focus: slice
       chosen = Multivitamin::Models.chat(provider: :openai)
-      kwargs = { provider: chosen[:provider] }
-      kwargs[:assume_model_exists] = true if chosen[:assume_model_exists]
-      agent = TideClerk.new(model: chosen[:model], **kwargs)
+      options = chosen.slice(:model, :provider, :assume_model_exists)
+      agent = TideClerk.new(**options)
+      # endregion: slice
       Multivitamin::Models.quiet_thinking(agent, provider: :openai)
       agent
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

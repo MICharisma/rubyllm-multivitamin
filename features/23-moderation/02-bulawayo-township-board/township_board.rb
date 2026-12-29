@@ -7,10 +7,7 @@
 # - flagged_categories names the families. category_scores keeps the
 #   highest score per family.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module BulawayoTownshipBoard
   # A threatening classifieds slip lands on the township board in Bulawayo.
@@ -37,25 +34,26 @@ module BulawayoTownshipBoard
     def self.conduct
       configure
 
+      # region: rubyllm-moderate
+      # focus: RubyLLM.moderate
       moderation = RubyLLM.moderate(SLIP, **Multivitamin::Models.moderation)
+      # endregion: rubyllm-moderate
 
       Result.new(
+        # region: flagged-categories
+        # focus: flagged_categories
         flagged: moderation.flagged?,
         categories: moderation.flagged_categories,
+        # endregion: flagged-categories
+        # region: category-scores
+        # focus: category_scores
         violence_score: moderation.category_scores["violence"],
         model: moderation.model
       )
+        # endregion: category-scores
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

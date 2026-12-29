@@ -1,0 +1,72 @@
+{
+  "title": "Puri ratha-spoke reported price",
+  "source": "ratha_count.rb",
+  "steps": [
+    {
+      "label": "Ask for the wheel board",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep just the raw input and output counts",
+      "api": "Tokens.new",
+      "regions": [
+        {
+          "name": "tokens-new",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pair a priced model with an unlisted one",
+      "api": "Model.default",
+      "regions": [
+        {
+          "name": "model-default",
+          "role": "primary"
+        },
+        {
+          "name": "tokens-new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the actual cost components",
+      "api": "reported_cost",
+      "regions": [
+        {
+          "name": "reported-cost",
+          "role": "primary"
+        },
+        {
+          "name": "model-default",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reprice the work with and without a reported amount",
+      "api": "cost_for",
+      "regions": [
+        {
+          "name": "cost-for",
+          "role": "primary"
+        },
+        {
+          "name": "reported-cost",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Hanoi phở stock card",
+  "source": "stock_card.rb",
+  "steps": [
+    {
+      "label": "Group the kettle contents and simmer time",
+      "api": "object",
+      "regions": [
+        {
+          "name": "object",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the vessel its own identity",
+      "api": "object",
+      "regions": [
+        {
+          "name": "object-2",
+          "role": "primary"
+        },
+        {
+          "name": "object",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep both temperatures under one key",
+      "api": "object",
+      "regions": [
+        {
+          "name": "object-3",
+          "role": "primary"
+        },
+        {
+          "name": "object-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Request one stock card with three nested objects",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        },
+        {
+          "name": "object-3",
+          "role": "setup"
+        },
+        {
+          "name": "parsed",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Retrieve the structured kitchen record",
+      "api": "parsed",
+      "regions": [
+        {
+          "name": "parsed",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

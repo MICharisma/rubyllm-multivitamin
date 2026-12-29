@@ -1,0 +1,58 @@
+{
+  "title": "Quilcene step until complete?",
+  "source": "oyster_staff.rb",
+  "steps": [
+    {
+      "label": "Place the oyster staff question in the queue",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Advance until finished or waiting",
+      "api": "step",
+      "regions": [
+        {
+          "name": "step",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Remove the setup roles from the log",
+      "api": "Array#-",
+      "regions": [
+        {
+          "name": "array",
+          "role": "primary"
+        },
+        {
+          "name": "step",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Test an extra step after the loop",
+      "api": "step",
+      "regions": [
+        {
+          "name": "step-4",
+          "role": "primary"
+        },
+        {
+          "name": "step",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

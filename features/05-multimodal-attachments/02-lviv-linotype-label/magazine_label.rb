@@ -7,16 +7,16 @@
 # - :high asks the provider for the finer image detail.
 # - The attachment object is what with: receives. A path is not required.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module LvivMagazineLabel
   # The magazine label is small. The compositor asks for high detail so the
   # point size survives.
   class MagazineLabel
+    # region: file-expand-path
+    # focus: File.expand_path
     LABEL = File.expand_path("magazine-label.png", __dir__)
+    # endregion: file-expand-path
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the compositor at a Lviv linotype shop.
@@ -31,17 +31,26 @@ module LvivMagazineLabel
 
     def self.conduct
       configure
+      # region: attachment-new
+      # focus: resolution
       label = RubyLLM::Attachment.new(LABEL, resolution: :high)
+      # endregion: attachment-new
+      # region: ask
+      # focus: ask
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       reading = chat.ask(LABEL_QUESTION, with: label)
+      # endregion: ask
 
+      # region: resolution
+      # focus: resolution
       Result.new(
         reading: reading.content,
         resolution: label.resolution,
         finish: reading.finish_reason,
         input_tokens: reading.tokens.input,
         cost: reading.cost.total
+      # endregion: resolution
       )
     end
 
@@ -52,15 +61,7 @@ module LvivMagazineLabel
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

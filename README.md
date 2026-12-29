@@ -2,7 +2,7 @@
 
 Thirteen samples of healthy code for each feature of the
 [RubyLLM](https://rubyllm.com) gem. This is the RubyLLM sibling of
-[Stimulus Multivitamin](https://github.com/mikeymicrophone/stimulus-multivitamin).
+[Stimulus Multivitamin](https://github.com/MICharisma/stimulus-multivitamin).
 
 | Supplement Facts | |
 | --- | --- |
@@ -13,6 +13,13 @@ Thirteen samples of healthy code for each feature of the
 | Bottled | 403 |
 | Active ingredient | RubyLLM 2.1.1 |
 | Default run | cassettes |
+
+[Read the highlighted source](https://micharisma.github.io/rubyllm-multivitamin/) · [Choose a story](https://micharisma.github.io/rubyllm-multivitamin/#/stories?catalog=rubyllm) · [Combine libraries](https://micharisma.github.io/multivitamin-web/#/combinations?catalog=rubyllm)
+
+Start with **Eight crates for the Registan** to follow a mosaic repair from a
+conservation study to a revised unloading time. Each stop opens the working
+Ruby source. The reader covers all 403 bottled scenarios, including the test
+assertions that explain the OpenTelemetry traces.
 
 ## Why
 
@@ -231,12 +238,17 @@ Each feature README repeats the row that belongs to it.
 ```
 Rakefile                           runs features/**/*_test.rb against cassettes
 support/cassettes.rb               VCR + WebMock, LIVE=1, key filtering
-support/models.rb                  free-model slugs (not scenario copy)
+support/models.rb                  provider and model choices
+support/runtime.rb                 common transport settings for bottled scenarios
+multivitamin.json                  chapters ready for the reader
+stories.json                       reading order across chapters
 support/tracing.rb                 isolated SDK + in-memory trace exporter
 features/
   01-chat-basics/
+    feature.json                   APIs covered by this chapter
     README.md                      what the feature covers, and its 13 slots
     01-bengaluru-inverter-board/
+      lesson.json                  steps keyed to named regions in the source
       inverter_briefing.rb         the script
       inverter_briefing_test.rb
       README.md

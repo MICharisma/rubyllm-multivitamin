@@ -7,6 +7,7 @@
 # - A catering card that borrows the same tokens (DH, 18465, 300, northwest)
 #   stays out of that cluster and ranks below a true match.
 
+require "set"
 require_relative "../../../support/runtime"
 require_relative "../../../support/vectors"
 
@@ -51,16 +52,25 @@ module BeirutGalleyProofs
     def self.conduct
       configure
       bodies = [QUERY, *NOTES.map(&:body)]
+      # region: drop
+      # focus: drop
       embedding = RubyLLM.embed(bodies, **Multivitamin::Models.embed(provider: :openai))
       query_vector = embedding.vectors.fetch(0)
       note_vectors = embedding.vectors.drop(1)
       groups = cluster(NOTES, note_vectors)
+      # endregion: drop
+      # region: find
+      # focus: find
       duplicate = groups.find { |group| group.members.length > 1 }
       cook = groups.find { |group| group.members.include?("Catering card DH-18465") }
+      # endregion: find
+      # region: sort-by
+      # focus: sort_by
       ranking = NOTES.each_with_index.map do |note, index|
         Ranked.new(title: note.title, score: cosine(query_vector, note_vectors.fetch(index)))
       end.sort_by { |row| -row.score }
       cook_row = ranking.find { |row| row.title == "Catering card DH-18465" }
+      # endregion: sort-by
 
       Result.new(
         clusters: groups,
@@ -74,12 +84,17 @@ module BeirutGalleyProofs
       )
     end
 
+    # region: set-new
+    # focus: Set.new
     def self.cluster(notes, vectors)
-      assigned = []
+      assigned = Set.new
       groups = []
       notes.each_with_index do |note, index|
         next if assigned.include?(index)
+    # endregion: set-new
 
+        # region: cosine
+        # focus: cosine
         members = [note.title]
         assigned << index
         notes.each_with_index do |other, other_index|
@@ -91,6 +106,7 @@ module BeirutGalleyProofs
         end
         groups << Cluster.new(title: members.fetch(0), members: members)
       end
+        # endregion: cosine
       groups
     end
 

@@ -11,6 +11,8 @@ class SvalbardSeedVaultStreamTest < Minitest::Test
 
     assert_equal capture.value.fetch(:message).content, capture.value.fetch(:speech)
     assert_includes capture.value.fetch(:speech), "Ingrid"
+    # region: gen-ai-request-stream
+    # focus: gen_ai.request.stream
     refute_empty capture.value.fetch(:observations)
     assert capture.value.fetch(:observations).all? { |finished, current| finished.zero? && current }
     assert_equal 1, capture.spans.size
@@ -18,6 +20,7 @@ class SvalbardSeedVaultStreamTest < Minitest::Test
     assert_equal true, span.attributes.fetch("gen_ai.request.stream")
     assert_equal "openrouter", span.attributes.fetch("gen_ai.provider.name")
     assert_equal capture.value.fetch(:message).tokens.output, span.attributes.fetch("gen_ai.usage.output_tokens")
+    # endregion: gen-ai-request-stream
   end
 
   def test_cassette_has_only_filtered_credentials

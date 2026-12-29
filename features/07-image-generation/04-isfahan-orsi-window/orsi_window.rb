@@ -9,10 +9,7 @@
 #   BadRequestError, shown in slot 12's cousin: this slot reads the
 #   delivery that actually arrived.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module IsfahanOrsiWindow
   # The restoration atelier in Jolfa needs a plate of the orsi window
@@ -29,25 +26,26 @@ module IsfahanOrsiWindow
 
     def self.conduct
       configure
+      # region: rubyllm-paint
+      # focus: RubyLLM.paint
       image = RubyLLM.paint(PROMPT, **Multivitamin::Models.image_paint)
+      # endregion: rubyllm-paint
 
+      # region: base64
+      # focus: base64?
       Result.new(
         url: image.url,
         base64: image.base64?,
+      # endregion: base64
+        # region: safe-navigation
+        # focus: &.bytesize
         data_bytes: image.data&.bytesize,
         mime_type: image.mime_type
       )
+        # endregion: safe-navigation
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

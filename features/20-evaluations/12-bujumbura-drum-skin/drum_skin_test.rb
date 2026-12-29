@@ -10,16 +10,22 @@ class BujumburaDrumSkinTest < Minitest::Test
       report = BujumburaDrumSkin::SkinCount.conduct
     end
 
+    # region: refute
+    # focus: refute
     refute report.passed?
     trial = report.trials.first
     assert_equal :failed, trial.status
     item = trial.evaluations.first
     assert_equal :correctness, item.name
     assert_equal :failed, item.status
+    # endregion: refute
+    # region: refute-match
+    # focus: refute_match
     assert_match(/18/, trial.output.to_s)
     assert_match(/Immaculee/, trial.output.to_s)
     refute_match(/\b14\b/, trial.output.to_s)
     assert item.reason || report.to_s.match?(/correctness/)
+    # endregion: refute-match
   end
 
   def test_cassette_does_not_carry_a_live_key

@@ -1,0 +1,58 @@
+{
+  "title": "Marrowstone SearchResults RAG",
+  "source": "kelp_cards.rb",
+  "steps": [
+    {
+      "label": "Return matching kelp cards as search results",
+      "api": "SearchResults.new",
+      "regions": [
+        {
+          "name": "searchresults-new",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Require the local cabinet tool",
+      "api": "with_tools",
+      "regions": [
+        {
+          "name": "with-tools",
+          "role": "primary"
+        },
+        {
+          "name": "searchresults-new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Decode its message back into results",
+      "api": "from_content",
+      "regions": [
+        {
+          "name": "from-content",
+          "role": "primary"
+        },
+        {
+          "name": "with-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the local titles with the provider’s citations",
+      "api": "citations",
+      "regions": [
+        {
+          "name": "citations",
+          "role": "primary"
+        },
+        {
+          "name": "from-content",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

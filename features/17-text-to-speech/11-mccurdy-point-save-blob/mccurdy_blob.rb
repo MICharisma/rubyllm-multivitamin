@@ -7,11 +7,8 @@
 # - save returns the path.
 # - Both read the inline audio. Neither GETs a URL.
 
-require "logger"
-require "ruby_llm"
 require "tmpdir"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module McCurdyPointSaveBlob
   # The spit clerk at McCurdy Point writes the kelp-ledge hail to a file
@@ -23,28 +20,29 @@ module McCurdyPointSaveBlob
 
     def self.conduct
       configure
+      # region: to-blob
+      # focus: to_blob
       speech = RubyLLM.speak(HAIL, **Multivitamin::Models.speech)
       blob = speech.to_blob
+      # endregion: to-blob
+      # region: save
+      # focus: save
       path = File.join(Dir.mktmpdir("mccurdy-point-"), "kelp_ledge.mp3")
       returned = speech.save(path)
+      # endregion: save
 
+      # region: file-binread
+      # focus: File.binread
       Result.new(
         blob: blob,
         file_bytes: File.binread(path),
         returned_path: returned,
         magic: blob.getbyte(0)
       )
+      # endregion: file-binread
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

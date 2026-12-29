@@ -12,6 +12,8 @@ class AngkorWatCausewayTrialsTest < Minitest::Test
     assert capture.value.passed?
     assert_equal 2, capture.value.trials.size
     assert capture.value.trials.all? { |trial| trial.assertion_count >= 2 && trial.evaluations.empty? }
+    # region: trace-id
+    # focus: trace_id
     roots = capture.spans.select { |span| span.name.start_with?("invoke_workflow ") }
     assert_equal 2, roots.size
     assert_equal 2, roots.map(&:trace_id).uniq.size
@@ -20,6 +22,7 @@ class AngkorWatCausewayTrialsTest < Minitest::Test
     capture.spans.select { |span| span.kind == :client }.each do |span|
       parent = capture.spans.find { |candidate| candidate.span_id == span.parent_span_id }
       assert_equal "ruby_llm.workflow_step perform", parent.name
+    # endregion: trace-id
     end
   end
 

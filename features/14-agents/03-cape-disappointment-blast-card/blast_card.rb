@@ -8,10 +8,7 @@
 # - content stays the JSON text.
 
 require "json"
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module CapeDisappointmentBlastCard
   class HornClerk < RubyLLM::Agent
@@ -25,12 +22,15 @@ module CapeDisappointmentBlastCard
       Do not invent a pattern.
     TEXT
 
+    # region: schema
+    # focus: schema
     schema do
       string :station, description: "Light station name, copied from the horn card"
       integer :blast_seconds, description: "Length of each blast in seconds"
       integer :gap_seconds, description: "Silence between blasts in seconds"
       integer :compressor_psi, description: "Posted compressor pressure"
     end
+    # endregion: schema
   end
 
   class BlastCard
@@ -47,13 +47,19 @@ module CapeDisappointmentBlastCard
     def self.conduct
       configure
       agent = open_agent
+      # region: ask
+      # focus: ask
       answer = agent.ask(HORN_CARD)
+      # endregion: ask
 
+      # region: parsed
+      # focus: parsed
       Result.new(
         content: answer.content,
         parsed: answer.parsed,
         roles: agent.messages.map(&:role),
         schema_title: agent.schema&.[]("name") || agent.schema&.[](:name),
+      # endregion: parsed
         cost: answer.cost.total
       )
     end
@@ -67,15 +73,7 @@ module CapeDisappointmentBlastCard
       agent
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

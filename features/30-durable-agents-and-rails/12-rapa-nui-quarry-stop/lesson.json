@@ -1,0 +1,44 @@
+{
+  "title": "Rapa Nui quarry stop",
+  "source": "quarry_stop.rb",
+  "steps": [
+    {
+      "label": "Cancel the queued survey from a fresh record",
+      "api": "cancel",
+      "regions": [
+        {
+          "name": "cancel",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Let the next worker observe the stop at its first step",
+      "api": "CancelledError",
+      "regions": [
+        {
+          "name": "cancellederror",
+          "role": "primary"
+        },
+        {
+          "name": "cancel",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that the request was consumed and no answer was added",
+      "api": "cancelled?",
+      "regions": [
+        {
+          "name": "cancelled",
+          "role": "primary"
+        },
+        {
+          "name": "cancellederror",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

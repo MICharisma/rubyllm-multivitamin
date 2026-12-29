@@ -13,18 +13,27 @@ require_relative "../../../support/tracing"
 module LalibelaRoofBriefRefusal
   def self.conduct
     Multivitamin::Runtime.configure(provider: :openai)
+    # region: workflow-step
+    # focus: workflow.step
     Multivitamin::Tracing.capture do
       begin
         RubyLLM.workflow("Roof inspection brief", id: "roof-inspection") do |workflow|
           workflow.step("Read roof card") do
+    # endregion: workflow-step
+            # region: with-temperature
+            # focus: with_temperature
             RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
               .with_temperature(9)
               .ask("Lalibela roof card: Dawit closes the north scaffold until 14:20. Brief the conservators.")
+            # endregion: with-temperature
           end
         end
+      # region: badrequesterror
+      # focus: BadRequestError
       rescue RubyLLM::BadRequestError => refusal
         refusal
       end
+      # endregion: badrequesterror
     end
   end
 end

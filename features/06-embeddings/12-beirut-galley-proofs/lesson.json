@@ -1,0 +1,72 @@
+{
+  "title": "Beirut galley proofs",
+  "source": "galley_proofs.rb",
+  "steps": [
+    {
+      "label": "Separate the query from the proofs before clustering",
+      "api": "drop",
+      "regions": [
+        {
+          "name": "drop",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Track the proof indices already assigned",
+      "api": "Set.new",
+      "regions": [
+        {
+          "name": "set-new",
+          "role": "primary"
+        },
+        {
+          "name": "drop",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Add unclaimed proofs that clear the similarity floor",
+      "api": "cosine",
+      "regions": [
+        {
+          "name": "cosine",
+          "role": "primary"
+        },
+        {
+          "name": "set-new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Locate the duplicate set and the catering card",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "drop",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check where the catering card ranks for the query",
+      "api": "sort_by",
+      "regions": [
+        {
+          "name": "sort-by",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

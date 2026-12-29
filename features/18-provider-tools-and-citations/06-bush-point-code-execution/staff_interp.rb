@@ -7,10 +7,7 @@
 # - server_tool_calls records a code_interpreter_call.
 # - tokens.server_tool_use stays nil on this model even after the run.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module BushPointCodeExecution
   # The staff at Bush Point, on the west shore of Whidbey, needs the
@@ -44,16 +41,25 @@ module BushPointCodeExecution
     def self.conduct
       configure
       chat = open_chat
+      # region: with-provider-tools
+      # focus: :code_execution
       chat.with_instructions(INSTRUCTIONS)
       chat.with_provider_tools(:code_execution)
       brief = chat.ask(QUESTION)
+      # endregion: with-provider-tools
 
+      # region: server-tool-calls
+      # focus: server_tool_calls
       Result.new(
         brief: brief.content,
         call_types: brief.server_tool_calls.map(&:type),
+      # endregion: server-tool-calls
+        # region: server-tool-use
+        # focus: server_tool_use
         server_tool_use: brief.tokens.server_tool_use,
         roles: chat.messages.map(&:role),
         cost: brief.cost.total
+        # endregion: server-tool-use
       )
     end
 
@@ -64,15 +70,7 @@ module BushPointCodeExecution
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

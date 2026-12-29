@@ -1,0 +1,28 @@
+{
+  "feature": "reranking",
+  "title": "Reranking",
+  "covers": [
+    "RubyLLM.rerank",
+    "first",
+    "score",
+    "Array",
+    "top_n",
+    "map",
+    "fetch",
+    "bay",
+    "assume_model_exists",
+    "model",
+    "partition",
+    "lambda",
+    "RubyLLM.embed",
+    "vectors",
+    "tokens",
+    "CRATES",
+    "ArgumentError",
+    "rescue",
+    "Result.new",
+    "pattern matching",
+    "ask",
+    "index"
+  ]
+}

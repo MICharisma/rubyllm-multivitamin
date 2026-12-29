@@ -52,34 +52,49 @@ module KirunaSkipRelief
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tool-options
+      # focus: with_tool_options
       chat.with_tools(PostedSkipCard)
       chat.with_tool_options(choice: PostedSkipCard)
+      # endregion: with-tool-options
 
+      # region: before-tool-call
+      # focus: before_tool_call
       tool_arguments = nil
       chat.before_tool_call { |tool_call| tool_arguments = tool_call.arguments }
+      # endregion: before-tool-call
 
       spoken = []
       fragments = []
       error = nil
       begin
+        # region: tool-calls
+        # focus: tool_calls
         chat.ask(RELIEF_QUESTION) do |chunk|
           if chunk.tool_call?
             chunk.tool_calls.each_value do |call|
               fragments << [call.name, call.arguments]
             end
           end
+        # endregion: tool-calls
 
+          # region: cancel
+          # focus: cancel
           piece = chunk.content.to_s
           next if piece.empty?
 
           spoken << piece
           chat.cancel if tool_arguments && spoken.size == 2
         end
+          # endregion: cancel
+      # region: cancellederror
+      # focus: CancelledError
       rescue RubyLLM::CancelledError => raised
         error = raised
       end
 
       tool_message = chat.messages.find { |message| message.role == :tool }
+      # endregion: cancellederror
 
       Result.new(
         spoken: spoken,

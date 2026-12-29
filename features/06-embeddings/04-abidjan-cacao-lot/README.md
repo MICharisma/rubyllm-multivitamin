@@ -11,6 +11,9 @@ archive keeps the default 1536-wide vector, and the pocket ledger asks for
 - The pocket request sends `"dimensions":512`, and `vectors.length` is 512.
 - `text-embedding-3-small` accepts that cut. Input tokens stay the same
   because the note did not change.
+- Before ranking, embed the query at the width of the ledger. The shared
+  cosine helper rejects unequal lengths in either order. A zero vector has
+  no direction, so the helper rejects it too.
 
 **Files**
 

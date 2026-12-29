@@ -21,6 +21,17 @@ class ApiaSiapoPrintDeskTest < Minitest::Test
     assert_equal 2, interactions.length
   end
 
+  def test_an_entirely_flagged_stack_stops_before_chat
+    held = RubyLLM::Moderation::Result.new(flagged: true, categories: [], category_scores: {})
+    moderation = RubyLLM::Moderation.new(id: "held", model: nil, results: [held] * 3)
+    result = ApiaSiapoPrint::SiapoDesk.brief_first_clean(moderation)
+
+    assert result.outer_flagged
+    assert_equal [true, true, true], result.flags
+    assert_nil result.brief
+    assert_empty result.roles
+  end
+
   def test_cassette_does_not_carry_a_live_key
     cassette = File.binread(CASSETTE)
 

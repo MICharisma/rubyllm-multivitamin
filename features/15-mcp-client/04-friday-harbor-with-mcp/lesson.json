@@ -1,0 +1,58 @@
+{
+  "title": "Friday Harbor with_mcp",
+  "source": "berth_mcp.rb",
+  "steps": [
+    {
+      "label": "Connect the berth desk and look it up by name",
+      "api": "with_mcp",
+      "regions": [
+        {
+          "name": "with-mcp",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the berth length",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "with-mcp",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Remove the desk from this chat",
+      "api": "with_mcp",
+      "regions": [
+        {
+          "name": "with-mcp-3",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Close the client independently",
+      "api": "close",
+      "regions": [
+        {
+          "name": "close",
+          "role": "primary"
+        },
+        {
+          "name": "with-mcp-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

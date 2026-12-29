@@ -1,0 +1,58 @@
+{
+  "title": "Kumasi fontomfrom stream",
+  "source": "drum_stream.rb",
+  "steps": [
+    {
+      "label": "Look for a blank drum entry before the first chunk",
+      "api": "before_message",
+      "regions": [
+        {
+          "name": "before-message",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep nonempty pieces of the spoken card",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "before-message",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find the assistant entry after the last piece",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare its saved text with the streamed result",
+      "api": "content",
+      "regions": [
+        {
+          "name": "content",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

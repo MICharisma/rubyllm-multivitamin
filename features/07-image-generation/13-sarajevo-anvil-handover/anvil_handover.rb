@@ -8,11 +8,8 @@
 # - A 1x1 PNG stand-in replaces the saved bytes before ask so the
 #   cassette stays small. Replay and live send the same attachment.
 
-require "logger"
-require "ruby_llm"
 require "tmpdir"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module SarajevoAnvilHandover
   # The outgoing smith on Kazandžiluk paints the anvil table, files
@@ -40,35 +37,39 @@ module SarajevoAnvilHandover
     def self.conduct
       configure
 
+      # region: save
+      # focus: save
       image = RubyLLM.paint(PAINT_PROMPT, **Multivitamin::Models.image_paint)
       path = File.join(Dir.mktmpdir("sarajevo-anvil-"), "anvil_table.png")
       image.save(path)
+      # endregion: save
+      # region: file-binwrite
+      # focus: File.binwrite
       # Live bytes are megabytes of PNG. The stand-in keeps the chat request
       # small and identical on replay, after the cassette has shrunk b64_json.
       File.binwrite(path, Multivitamin::Cassettes::TINY_PNG)
+      # endregion: file-binwrite
 
+      # region: ask
+      # focus: with:
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       answer = chat.ask(QUESTION, with: path)
+      # endregion: ask
 
+      # region: message-content
+      # focus: answer.content
       Result.new(
         paint_model: image.model,
         saved_path: path,
         answer: answer.content,
         roles: chat.messages.map(&:role)
       )
+      # endregion: message-content
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

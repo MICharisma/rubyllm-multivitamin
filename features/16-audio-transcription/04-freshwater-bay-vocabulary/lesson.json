@@ -1,0 +1,44 @@
+{
+  "title": "Freshwater Bay vocabulary prompt",
+  "source": "freshwater_vocab.rb",
+  "steps": [
+    {
+      "label": "Collect local terms and the Fresnel name",
+      "api": "VOCABULARY",
+      "regions": [
+        {
+          "name": "vocabulary",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Supply them as a hint for the recording",
+      "api": "prompt",
+      "regions": [
+        {
+          "name": "prompt",
+          "role": "primary"
+        },
+        {
+          "name": "vocabulary",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the transcribed place names with the hint",
+      "api": "Transcription#text",
+      "regions": [
+        {
+          "name": "transcription-text",
+          "role": "primary"
+        },
+        {
+          "name": "prompt",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

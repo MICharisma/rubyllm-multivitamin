@@ -11,6 +11,8 @@ require "json"
 require_relative "../../../support/tracing"
 
 module ZanzibarStoneTownSteps
+  # region: rubyllm-tool
+  # focus: RubyLLM::Tool
   class LandingTide < RubyLLM::Tool
     description "Reads the posted landing tide at Stone Town"
     def self.tool_name = "landing_tide"
@@ -19,6 +21,7 @@ module ZanzibarStoneTownSteps
     end
     def execute(landing:) = { landing: landing, clearance_cm: 45, keeper: "Asha" }
   end
+  # endregion: rubyllm-tool
 
   class StepRope < RubyLLM::Tool
     description "Reads the spare rope length at Stone Town"
@@ -30,16 +33,25 @@ module ZanzibarStoneTownSteps
 
   def conduct
     Multivitamin::Runtime.configure(provider: :openai)
+    # region: workflow-step
+    # focus: workflow.step
     Multivitamin::Tracing.capture do
       RubyLLM.workflow("Landing inspection", id: "landing-inspection") do |workflow|
         workflow.step("Read landing card", id: "landing-card") do
+    # endregion: workflow-step
+          # region: with-tool-options
+          # focus: with_tool_options
           chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
           chat.with_tools(LandingTide, StepRope.new)
           chat.with_tool_options(choice: LandingTide)
+          # endregion: with-tool-options
+          # region: run-tools
+          # focus: run_tools
           chat.ask_later("Read the posted tide for Forodhani steps. Leave the landing decision to Asha.")
           chat.generate
           chat.run_tools
           { roles: chat.messages.map(&:role), card: JSON.parse(chat.messages.last.content) }
+          # endregion: run-tools
         end
       end
     end

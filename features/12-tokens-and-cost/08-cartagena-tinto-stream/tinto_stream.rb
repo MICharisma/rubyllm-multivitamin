@@ -8,10 +8,7 @@
 #   nil token counts.
 # - The returned message's tokens and cost match that last chunk.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module CartagenaTintoStream
   # The tinto clerk on the Getsemaní corner dictates the steep time
@@ -61,9 +58,14 @@ module CartagenaTintoStream
       chat.with_temperature(0.2)
 
       notes = []
+      # region: ask
+      # focus: ask
       message = chat.ask(CARD_QUESTION) do |chunk|
         notes << Note.new(
           content: chunk.content.to_s,
+      # endregion: ask
+          # region: chunk-tokens
+          # focus: chunk.tokens
           input_tokens: chunk.tokens.input,
           output_tokens: chunk.tokens.output,
           thinking_tokens: chunk.tokens.thinking,
@@ -71,15 +73,19 @@ module CartagenaTintoStream
           cost_total: chunk.cost.total
         )
       end
+          # endregion: chunk-tokens
 
       Result.new(
         speech: message.content,
         notes: notes,
+        # region: message-tokens
+        # focus: message.tokens
         input_tokens: message.tokens.input,
         output_tokens: message.tokens.output,
         thinking_tokens: message.tokens.thinking,
         finish_reason: message.finish_reason,
         cost: message.cost.total
+        # endregion: message-tokens
       )
     end
 
@@ -87,15 +93,7 @@ module CartagenaTintoStream
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openrouter))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter, timeout: 180)
   end
 end
 

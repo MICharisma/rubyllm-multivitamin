@@ -7,10 +7,7 @@
 # - Reload the cork log; the thinking columns are still there.
 # - tokens.thinking lives on the usage ledger, not those columns.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 require_relative "../../../support/active_record"
 
@@ -50,23 +47,35 @@ module EvoraCorkPlank
     )
 
     def self.conduct
+      # region: with-thinking
+      # focus: with_thinking
       log = open_log
       log.with_thinking(effort: :medium, display: :summarized)
       log.with_instructions(INSTRUCTIONS)
       brief = log.ask(BOARD)
+      # endregion: with-thinking
 
-      assistant = log.cork_entries.find_by(role: "assistant")
+      # region: find-by
+      # focus: find_by!
+      assistant = log.cork_entries.find_by!(role: "assistant")
       reloaded = CorkLog.find(log.id)
-      reloaded_assistant = reloaded.cork_entries.find_by(role: "assistant")
+      reloaded_assistant = reloaded.cork_entries.find_by!(role: "assistant")
+      # endregion: find-by
 
       Result.new(
+        # region: thinking-signature
+        # focus: thinking_signature
         brief: brief.content,
         thinking_text: assistant.thinking_text,
         thinking_signature: assistant.thinking_signature,
         reloaded_text: reloaded_assistant.thinking_text,
         reloaded_signature: reloaded_assistant.thinking_signature,
+        # endregion: thinking-signature
+        # region: count
+        # focus: count
         assistant_count: log.cork_entries.where(role: "assistant").count
       )
+        # endregion: count
     end
 
     def self.open_log
@@ -87,15 +96,7 @@ module EvoraCorkPlank
       configure
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

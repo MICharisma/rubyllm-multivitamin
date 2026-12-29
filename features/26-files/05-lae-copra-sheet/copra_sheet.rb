@@ -14,7 +14,10 @@ require_relative "../../../support/models"
 
 module LaeCopraSheet
   class CopraSheet
+    # region: file-expand-path
+    # focus: File.expand_path
     SHEET = File.expand_path("copra-sheet.pdf", __dir__)
+    # endregion: file-expand-path
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the kiln clerk in Lae.
@@ -29,23 +32,32 @@ module LaeCopraSheet
     def self.conduct
       configure
 
+      # region: ask
+      # focus: ask
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
       brief = chat.ask(QUESTION, with: SHEET)
+      # endregion: ask
 
       Result.new(
+        # region: file-size
+        # focus: File.size
         brief: brief.content,
         byte_size: File.size(SHEET),
         auto_upload: RubyLLM.config.auto_upload_large_files
       )
+        # endregion: file-size
     end
 
     def self.configure
+      # region: auto-upload-large-files
+      # focus: auto_upload_large_files
       RubyLLM.configure do |config|
         Multivitamin::Models.configure(config, provider: :openai)
         config.auto_upload_large_files = true
+      # endregion: auto-upload-large-files
         config.max_retries = 0
         config.request_timeout = 120
         config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)

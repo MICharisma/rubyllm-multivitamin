@@ -17,17 +17,26 @@ module IguazuWalkwayBrief
 
   module_function
 
+  # region: format-notice
+  # focus: format_notice
   def format_notice(notice)
     walkway, instruction = notice
     "#{walkway}: #{instruction}."
   end
+  # endregion: format-notice
 
   def conduct
     Multivitamin::Runtime.configure(provider: :openai)
+    # region: method-to-proc
+    # focus: &method
     bulletin = NOTICES.map(&method(:format_notice)).join("\n")
     question = "Iguazú dispatch board:\n#{bulletin}\nWhich group must wait?"
+    # endregion: method-to-proc
+    # region: count-tokens
+    # focus: count_tokens
     count = RubyLLM.count_tokens(question, model: Multivitamin::Models::OPENAI_CHAT, provider: :openai)
     { bulletin: bulletin, count: count }
+    # endregion: count-tokens
   end
 end
 

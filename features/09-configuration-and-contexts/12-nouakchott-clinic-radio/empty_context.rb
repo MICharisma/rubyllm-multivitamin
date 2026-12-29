@@ -46,14 +46,19 @@ module NouakchottClinicRadio
     def self.conduct
       configure
       args = ConfigurationPaidOpenrouter.chat_args
+      # region: rubyllm-context
+      # focus: RubyLLM.context
       empty = RubyLLM.context do |config|
         config.openrouter_api_key = nil
         config.openai_api_key = nil
       end
+      # endregion: rubyllm-context
 
       empty_error_class = nil
       empty_error_message = nil
       empty_is_llm_error = nil
+      # region: is-a
+      # focus: is_a?
       begin
         empty.chat(**args)
       rescue StandardError => error
@@ -61,11 +66,15 @@ module NouakchottClinicRadio
         empty_error_message = error.message
         empty_is_llm_error = error.is_a?(RubyLLM::Error)
       end
+      # endregion: is-a
 
+      # region: ask
+      # focus: ask
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       ledger = chat.ask(LEDGER_QUESTION)
+      # endregion: ask
 
       Result.new(
         empty_error_class: empty_error_class,

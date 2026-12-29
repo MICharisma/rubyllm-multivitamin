@@ -7,10 +7,7 @@
 # - find reloads filename and byte_size. Download is slot 04.
 # - Mistral-generated CSV needs a key this catalog does not have.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module MedanDurianLot
   class DurianLot
@@ -21,27 +18,28 @@ module MedanDurianLot
     def self.conduct
       configure
 
+      # region: rubyllm-upload
+      # focus: RubyLLM.upload
       file = RubyLLM.upload(SHEET, provider: :openai, purpose: "user_data")
+      # endregion: rubyllm-upload
+      # region: uploadedfile-find
+      # focus: UploadedFile.find
       found = RubyLLM::UploadedFile.find(file.id, provider: :openai)
+      # endregion: uploadedfile-find
 
       Result.new(
+        # region: byte-size
+        # focus: byte_size
         file_id: file.id,
         filename: found.filename,
         purpose: found.purpose,
         byte_size: found.byte_size,
         found_id: found.id
       )
+        # endregion: byte-size
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

@@ -34,20 +34,32 @@ module SalvadorAcarajeStall
     def self.conduct
       configure
 
+      # region: top-n
+      # focus: top_n
       ranked = RubyLLM.rerank(QUERY, STALLS, **Multivitamin::Models.rerank, top_n: 1)
-      winner = ranked.results.first
+      # endregion: top-n
+      # region: pattern-matching
+      # focus: =>
+      ranked.results => [winner]
+      # endregion: pattern-matching
 
+      # region: ask
+      # focus: ask
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
       message = chat.ask(winner.document)
+      # endregion: ask
 
       Result.new(
+        # region: index
+        # focus: index
         index: winner.index,
         brief: message.content,
         roles: chat.messages.map(&:role)
       )
+        # endregion: index
     end
 
     def self.configure

@@ -1,0 +1,72 @@
+{
+  "title": "Squamish Harbor watch tape capstone",
+  "source": "squamish_capstone.rb",
+  "steps": [
+    {
+      "label": "Tell the model the watch vocabulary",
+      "api": "prompt",
+      "regions": [
+        {
+          "name": "prompt",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Collect both word and segment times",
+      "api": "timestamps",
+      "regions": [
+        {
+          "name": "timestamps",
+          "role": "primary"
+        },
+        {
+          "name": "prompt",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Turn the transcript into a watch card",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "timestamps",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the brief next to the original text",
+      "api": "content",
+      "regions": [
+        {
+          "name": "content",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Retain the timing details for checking the brief",
+      "api": "segments",
+      "regions": [
+        {
+          "name": "segments",
+          "role": "primary"
+        },
+        {
+          "name": "timestamps",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

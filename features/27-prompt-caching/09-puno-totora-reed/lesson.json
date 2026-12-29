@@ -1,0 +1,44 @@
+{
+  "title": "Puno totora reed",
+  "source": "totora_reed.rb",
+  "steps": [
+    {
+      "label": "Request implicit mode for the reed card",
+      "api": "with_caching",
+      "regions": [
+        {
+          "name": "with-caching",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send the configured question",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-caching",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the rejection of the options object",
+      "api": "BadRequestError",
+      "regions": [
+        {
+          "name": "badrequesterror",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

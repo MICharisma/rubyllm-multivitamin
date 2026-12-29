@@ -14,24 +14,33 @@ module PetraCisternSurvey
 
   class SurveyDesk
     def initialize
+      # region: add-message
+      # focus: add_message
       context = RubyLLM.context { |config| Multivitamin::Runtime.apply(config, provider: :openai) }
       @chat = context.chat(model: Multivitamin::Models::OPENAI_CHAT, provider: :openai)
         .with_instructions("You are Petra's cistern clerk. Keep the Siq survey separate from the Treasury steps.")
       @chat.add_message(role: :user, content: "Nadia measured Siq cistern PTR-4 at 62 cm.")
       @chat.add_message(role: :assistant, content: "PTR-4 is logged at 62 cm for Nadia.")
+      # endregion: add-message
     end
 
     def self.conduct = new.conduct
 
     def conduct
+      # region: pattern-matching
+      # focus: Survey[
       survey = Survey.new(cistern: "PTR-4", surveyor: "Nadia", depth_cm: 62)
       question = case survey
       in Survey[cistern:, surveyor:, depth_cm:]
         "Does #{surveyor}'s #{cistern} reading of #{depth_cm} cm belong to the Siq?"
       end
+      # endregion: pattern-matching
+      # region: count-tokens
+      # focus: count_tokens
       before = @chat.messages.dup
       estimate = @chat.count_tokens(question)
       { estimate: estimate, before: before, after: @chat.messages.dup, question: question }
+      # endregion: count-tokens
     end
   end
 end

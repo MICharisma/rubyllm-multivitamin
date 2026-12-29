@@ -7,10 +7,7 @@
 # - calls: :many lets one assistant turn carry both calls.
 # - Tool results join the transcript as each call finishes.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module LilliwaupConcurrencyThreads
   class CreekStage < RubyLLM::Tool
@@ -50,7 +47,10 @@ module LilliwaupConcurrencyThreads
 
   def self.record_worker(name)
     @workers_mutex.synchronize do
+      # region: thread
+      # focus: Thread
       @workers << { name: name, thread_id: Thread.current.object_id }
+      # endregion: thread
     end
   end
 
@@ -95,20 +95,29 @@ module LilliwaupConcurrencyThreads
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tool-options
+      # focus: :threads
       chat.with_tools(CreekStage, BoomLog)
       chat.with_tool_options(choice: :required, calls: :many, concurrency: :threads)
+      # endregion: with-tool-options
 
+      # region: tool-call
+      # focus: tool_call?
       answer = chat.ask(CREEK_QUESTION)
       tool_turn = chat.messages.find(&:tool_call?)
       workers = LilliwaupConcurrencyThreads.workers
+      # endregion: tool-call
 
       Result.new(
         answer: answer.content,
+        # region: map
+        # focus: map
         tool_contents: chat.messages.select { |message| message.role == :tool }.map(&:content),
         call_count: tool_turn&.tool_calls&.size,
         worker_names: workers.map { |worker| worker[:name] }.sort,
         thread_ids: workers.map { |worker| worker[:thread_id] },
         roles: chat.messages.map(&:role)
+        # endregion: map
       )
     end
 
@@ -116,15 +125,7 @@ module LilliwaupConcurrencyThreads
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

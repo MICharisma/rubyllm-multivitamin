@@ -1,0 +1,44 @@
+{
+  "title": "Mats Mats silent tape",
+  "source": "mats_silence.rb",
+  "steps": [
+    {
+      "label": "Locate the quiet reel with the covered microphone",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Process the reel like any other recording",
+      "api": "RubyLLM.transcribe",
+      "regions": [
+        {
+          "name": "rubyllm-transcribe",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Treat blank text as a recorded silence",
+      "api": "empty?",
+      "regions": [
+        {
+          "name": "empty",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-transcribe",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -31,15 +31,27 @@ module SibiuEggLoft
 
     def self.conduct
       configure
+      # region: vectors
+      # focus: vectors
       embedding = RubyLLM.embed(NOTES, **Multivitamin::Models.embed(provider: :openai))
       query, paraphrase, crane = embedding.vectors
+      # endregion: vectors
+      # region: curry
+      # focus: curry
       score_against_query = Multivitamin::Vectors.method(:cosine).curry[query]
+      # endregion: curry
+      # region: map
+      # focus: &score_against_query
       paraphrase_score, eave_score = [paraphrase, crane].map(&score_against_query)
+      # endregion: map
 
+      # region: result-new
+      # focus: Result.new
       Result.new(
         paraphrase_score: paraphrase_score,
         crane_score: eave_score,
         model_id: embedding.model,
+      # endregion: result-new
         input_tokens: embedding.tokens.input,
         cost: embedding.cost.total
       )

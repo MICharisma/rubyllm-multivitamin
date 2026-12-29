@@ -51,8 +51,13 @@ module DhakaJamdaniLedger
 
     def self.conduct
       configure
+      # region: rubyllm-embed
+      # focus: RubyLLM.embed
       args = Multivitamin::Models.embed(provider: :openai)
       corpus = RubyLLM.embed(NOTES.map(&:body), **args)
+      # endregion: rubyllm-embed
+      # region: each-with-index
+      # focus: each_with_index
       stored_model = corpus.model
       page = {
         "model" => stored_model,
@@ -61,10 +66,17 @@ module DhakaJamdaniLedger
           { "title" => note.title, "body" => note.body, "vector" => corpus.vectors.fetch(index) }
         end
       }
+      # endregion: each-with-index
+      # region: json-parse
+      # focus: JSON.parse
       reloaded = JSON.parse(JSON.generate(page))
+      # endregion: json-parse
 
+      # region: rank
+      # focus: rank
       query = RubyLLM.embed(QUERY, **args)
       ranking = rank(query.vectors, reloaded.fetch("notes"))
+      # endregion: rank
 
       foreign_error = nil
       begin
@@ -85,12 +97,15 @@ module DhakaJamdaniLedger
       )
     end
 
+    # region: argumenterror
+    # focus: ArgumentError
     def self.search_ledger(ledger, question, model:, provider:)
       raise ArgumentError, "do not mix #{model} with a ledger stored as #{ledger.fetch('model')}" if model != ledger.fetch("model")
 
       query = RubyLLM.embed(question, model: model, provider: provider)
       rank(query.vectors, ledger.fetch("notes"))
     end
+    # endregion: argumenterror
 
     def self.rank(query_vector, notes)
       notes.map do |note|

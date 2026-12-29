@@ -36,24 +36,36 @@ module OmdurmanToubCloth
     def self.conduct
       configure_openai
       chat = RubyLLM.chat(model: Multivitamin::Models::OPENAI_REASONING, provider: :openai)
+      # region: with-thinking
+      # focus: with_thinking
       chat.with_thinking(effort: :low, display: :summarized)
       chat.with_instructions(INSTRUCTIONS)
       opening = chat.ask(BOARD)
+      # endregion: with-thinking
 
+      # region: with-model
+      # focus: with_model
       configure_openrouter
       chat.with_model(
         Multivitamin::Models::CHAT,
         provider: :openrouter,
         assume_model_exists: true
       )
+      # endregion: with-model
+      # region: with-thinking-3
+      # focus: with_thinking
       chat.with_thinking(false)
       follow_up = chat.ask(FOLLOW)
+      # endregion: with-thinking-3
       Result.new(
+        # region: signature
+        # focus: signature
         opening: opening.content,
         follow_up: follow_up.content,
         opening_signature: opening.thinking&.signature,
         follow_model: follow_up.model,
         opening_model: opening.model
+        # endregion: signature
       )
     end
 

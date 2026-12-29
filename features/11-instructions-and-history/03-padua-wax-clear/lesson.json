@@ -1,0 +1,58 @@
+{
+  "title": "Padua wax cabinet clears instructions",
+  "source": "cabinet_clear.rb",
+  "steps": [
+    {
+      "label": "Read the cabinet under the standing orders",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Clear the instructions and inspect the remaining roles",
+      "api": "with_instructions",
+      "regions": [
+        {
+          "name": "with-instructions",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask about the lamps on the same chat",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask-3",
+          "role": "primary"
+        },
+        {
+          "name": "with-instructions",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the complete role sequence",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "ask-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

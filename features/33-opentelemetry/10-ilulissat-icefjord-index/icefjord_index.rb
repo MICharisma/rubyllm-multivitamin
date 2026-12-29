@@ -11,24 +11,36 @@ require "json"
 require_relative "../../../support/tracing"
 
 module IlulissatIcefjordIndex
+  # region: refine
+  # focus: refine
   module OperationLabels
     refine String do
       def operation_label = split(" ", 2).first
     end
   end
   using OperationLabels
+  # endregion: refine
 
   NOTICES = ["Sermermiut boardwalk: stay behind the rope.", "Icefjord Centre: evening talk at 19:00.", "Old harbour: kayak briefing at 08:15."].freeze
 
   def self.conduct
     Multivitamin::Runtime.configure(provider: :openai)
+    # region: rubyllm-embed
+    # focus: RubyLLM.embed
     Multivitamin::Tracing.capture do |exporter|
-      notices = NOTICES.each.lazy.map(&:strip).reject(&:empty?).force
+      notices = NOTICES.lazy.map(&:strip).reject(&:empty?).force
       embedding = RubyLLM.embed(notices, model: Multivitamin::Models::OPENAI_EMBEDDING, provider: :openai, dimensions: 3)
+    # endregion: rubyllm-embed
+      # region: group-by
+      # focus: group_by
       snapshot = exporter.finished_spans
       counts = snapshot.group_by { |span| span.name.operation_label }.transform_values { _1.size }
+      # endregion: group-by
+      # region: reset
+      # focus: reset
       exporter.reset
       { vectors: embedding.vectors, tokens: embedding.tokens, snapshot: snapshot, counts: counts, after_reset: exporter.finished_spans.size }
+      # endregion: reset
     end
   end
 end

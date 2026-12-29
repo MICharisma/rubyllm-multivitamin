@@ -1,0 +1,58 @@
+{
+  "title": "Napier art deco",
+  "source": "cancelled_brief.rb",
+  "steps": [
+    {
+      "label": "Ignore empty pieces of the Napier card",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Stop after two audible pieces",
+      "api": "cancel",
+      "regions": [
+        {
+          "name": "cancel",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Catch the cancellation on its own",
+      "api": "CancelledError",
+      "regions": [
+        {
+          "name": "cancellederror",
+          "role": "primary"
+        },
+        {
+          "name": "cancel",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect its class relationship and the surviving roles",
+      "api": "is_a?",
+      "regions": [
+        {
+          "name": "is-a",
+          "role": "primary"
+        },
+        {
+          "name": "cancellederror",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

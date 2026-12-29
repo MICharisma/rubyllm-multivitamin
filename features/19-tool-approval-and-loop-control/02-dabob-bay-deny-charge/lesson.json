@@ -1,0 +1,58 @@
+{
+  "title": "Dabob Bay deny the charge",
+  "source": "deny_charge.rb",
+  "steps": [
+    {
+      "label": "Make the range tool wait for a decision",
+      "api": "requires_approval",
+      "regions": [
+        {
+          "name": "requires-approval",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Capture the charge request before it can run",
+      "api": "pending_approvals",
+      "regions": [
+        {
+          "name": "pending-approvals",
+          "role": "primary"
+        },
+        {
+          "name": "requires-approval",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Refuse the call and complete the conversation",
+      "api": "deny",
+      "regions": [
+        {
+          "name": "deny",
+          "role": "primary"
+        },
+        {
+          "name": "pending-approvals",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the denial and the untouched simulation",
+      "api": "fired?",
+      "regions": [
+        {
+          "name": "fired",
+          "role": "primary"
+        },
+        {
+          "name": "deny",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

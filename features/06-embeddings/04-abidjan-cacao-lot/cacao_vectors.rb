@@ -35,16 +35,25 @@ module AbidjanCacaoLot
 
     def self.conduct
       configure
+      # region: rubyllm-embed
+      # focus: RubyLLM.embed
       args = Multivitamin::Models.embed(provider: :openai)
       archive = RubyLLM.embed(DEVIATION, **args)
+      # endregion: rubyllm-embed
+      # region: dimensions
+      # focus: dimensions
       pocket = RubyLLM.embed(DEVIATION, **args, dimensions: POCKET_WIDTH)
+      # endregion: dimensions
 
+      # region: length
+      # focus: length
       Result.new(
         archive_length: archive.vectors.length,
         pocket_length: pocket.vectors.length,
         archive_tokens: archive.tokens.input,
         pocket_tokens: pocket.tokens.input,
         model_id: pocket.model,
+      # endregion: length
         cost: archive.cost.total + pocket.cost.total
       )
     end

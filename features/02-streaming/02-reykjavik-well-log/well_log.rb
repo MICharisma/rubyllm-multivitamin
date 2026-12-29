@@ -46,17 +46,29 @@ module ReykjavikWellLog
 
       pieces = []
       thinking_chunks = 0
+      # region: ask
+      # focus: ask
       message = chat.ask(CARD_QUESTION) do |chunk|
         thinking_chunks += 1 if chunk.thinking&.text
+      # endregion: ask
+        # region: chunk-content
+        # focus: chunk.content
         piece = chunk.content.to_s
         next if piece.empty?
+        # endregion: chunk-content
 
+        # region: io-flush
+        # focus: flush
         pieces << piece
         well_log.write(piece)
         well_log.flush if well_log.respond_to?(:flush)
+        # endregion: io-flush
       end
 
+      # region: message-content
+      # focus: message.content
       Result.new(speech: message.content, pieces: pieces, thinking_chunks: thinking_chunks)
+      # endregion: message-content
     end
 
     def self.open_chat

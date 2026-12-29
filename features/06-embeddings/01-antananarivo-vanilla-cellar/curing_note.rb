@@ -13,6 +13,8 @@ module AntananarivoVanillaCellar
   # The Razafy household in Isotry embeds one posted curing note so later
   # harvests can search the desk without rereading the chalk.
   class CuringNote
+    # region: heredoc
+    # focus: BOARD_NOTE
     BOARD_NOTE = <<~TEXT.strip
       Antananarivo vanilla cellar, Wednesday 14 October 2026.
       Isotry curing shed, crate 4 of Bourbon beans.
@@ -20,6 +22,7 @@ module AntananarivoVanillaCellar
       Hery can take the first braid at 08:57.
       Lalao clears the sweating ledge at 10:46.
     TEXT
+    # endregion: heredoc
 
     Result = Struct.new(
       :vectors,
@@ -32,20 +35,29 @@ module AntananarivoVanillaCellar
 
     def self.conduct
       configure
+      # region: rubyllm-embed
+      # focus: RubyLLM.embed
       embedding = RubyLLM.embed(BOARD_NOTE, **embed_args)
+      # endregion: rubyllm-embed
 
       Result.new(
+        # region: vectors
+        # focus: vectors
         vectors: embedding.vectors,
         model_id: embedding.model,
         sparse_vectors: embedding.sparse_vectors,
         input_tokens: embedding.tokens.input,
         cost: embedding.cost.total
+        # endregion: vectors
       )
     end
 
+    # region: models-embed
+    # focus: Models.embed
     def self.embed_args
       Multivitamin::Models.embed(provider: :openai)
     end
+    # endregion: models-embed
 
     def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end

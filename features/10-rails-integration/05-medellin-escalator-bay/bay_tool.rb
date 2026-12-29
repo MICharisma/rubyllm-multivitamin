@@ -8,10 +8,7 @@
 # - The tool result is an application message with the tool role.
 # - 2.1.1 has no application acts_as_tool_call macro.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/active_record"
 
 module MedellinEscalatorBay
@@ -74,21 +71,33 @@ module MedellinEscalatorBay
       log.with_instructions(INSTRUCTIONS)
       log.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(log, provider: :openai)
+      # region: with-tool-options
+      # focus: with_tool_options
       log.with_tools(BayLength)
       log.with_tool_options(choice: BayLength)
       answer = log.ask(BAY_QUESTION)
+      # endregion: with-tool-options
 
-      tool_entry = log.bay_entries.find { |entry| entry.role.to_s == "tool" }
+      # region: find-by
+      # focus: find_by
+      tool_entry = log.bay_entries.find_by(role: :tool)
+      # endregion: find-by
+      # region: tool-call
+      # focus: tool_call?
       assistant_with_call = log.bay_entries.find(&:tool_call?)
       tool_call = assistant_with_call&.tool_calls&.values&.first
+      # endregion: tool-call
 
       Result.new(
         answer: answer.content,
         roles: log.bay_entries.map { |entry| entry.role.to_sym },
+        # region: toolcall-count
+        # focus: ToolCall.count
         tool_content: tool_entry&.content,
         tool_name: tool_call&.name,
         tool_call_count: RubyLLM::ActiveRecord::ToolCall.count,
         tool_call_class: RubyLLM::ActiveRecord::ToolCall.name,
+        # endregion: toolcall-count
         has_macro: ActiveRecord::Base.respond_to?(:acts_as_tool_call)
       )
     end
@@ -110,15 +119,7 @@ module MedellinEscalatorBay
       choice
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

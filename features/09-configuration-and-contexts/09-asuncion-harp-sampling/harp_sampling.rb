@@ -54,16 +54,24 @@ module AsuncionHarpSampling
     def self.conduct
       configure
 
+      # region: with-provider-options
+      # focus: top_p
       held = open_chat
       held.with_instructions(INSTRUCTIONS)
       held.with_temperature(HELD_TEMPERATURE)
       held.with_provider_options(top_p: HELD_TOP_P)
       held_reply = held.ask(BOARD_QUESTION)
+      # endregion: with-provider-options
 
+      # region: ask
+      # focus: ask
       unset = open_chat
       unset.with_instructions(INSTRUCTIONS)
       unset_reply = unset.ask(BOARD_QUESTION)
+      # endregion: ask
 
+      # region: provider-options
+      # focus: provider_options
       Result.new(
         held: held_reply.content,
         unset: unset_reply.content,
@@ -71,9 +79,13 @@ module AsuncionHarpSampling
         unset_temperature: unset.temperature,
         held_options: held.provider_options,
         unset_options: unset.provider_options,
+      # endregion: provider-options
+        # region: respond-to
+        # focus: respond_to?
         responds_to_params: held.respond_to?(:with_params),
         responds_to_provider_options: held.respond_to?(:with_provider_options)
       )
+        # endregion: respond-to
     end
 
     def self.open_chat

@@ -7,7 +7,9 @@ Sina and 08:10 still land in the answer.
 **What it teaches**
 
 - Screen a batch. Skip the flagged slip. Brief the clean one.
-- Outer `flagged?` is true. The chat still runs.
+- Outer `flagged?` is true. The chat receives the first slip marked
+  `false` by its individual verdict. If every slip is held, the desk
+  returns an empty transcript and makes no chat request.
 - The cassette is Moderations then Responses.
 
 **Files**

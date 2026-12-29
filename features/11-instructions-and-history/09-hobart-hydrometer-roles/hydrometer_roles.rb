@@ -7,10 +7,7 @@
 # - After one ask the roles are system, user, assistant.
 # - Each message still has its own content.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module HobartHydrometerRoles
   # The still-house clerk at a family whisky warehouse in Hobart reads
@@ -47,18 +44,31 @@ module HobartHydrometerRoles
       configure
 
       chat = open_chat
+      # region: ask
+      # focus: ask
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       round = chat.ask(GLASS_QUESTION)
+      # endregion: ask
 
+      # region: pattern-matching
+      # focus: =>
+      chat.messages => [system, user, assistant]
+      # endregion: pattern-matching
       Result.new(
         round: round.content,
+        # region: map
+        # focus: &:role
         roles: chat.messages.map(&:role),
-        system_content: chat.messages[0].content,
-        user_content: chat.messages[1].content,
-        assistant_content: chat.messages[2].content,
-        assistant_role: chat.messages[2].role
+        system_content: system.content,
+        user_content: user.content,
+        # endregion: map
+        # region: content
+        # focus: content
+        assistant_content: assistant.content,
+        assistant_role: assistant.role
       )
+        # endregion: content
     end
 
     def self.open_chat
@@ -67,15 +77,7 @@ module HobartHydrometerRoles
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

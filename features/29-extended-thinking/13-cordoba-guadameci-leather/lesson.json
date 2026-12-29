@@ -1,0 +1,58 @@
+{
+  "title": "Córdoba guadamecí leather",
+  "source": "guadameci.rb",
+  "steps": [
+    {
+      "label": "Request the Córdoba craft order and its summary",
+      "api": "with_thinking",
+      "regions": [
+        {
+          "name": "with-thinking",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask about the rule in the same chat",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-thinking",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the opening metadata beside both answers",
+      "api": "signature",
+      "regions": [
+        {
+          "name": "signature",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the two turn counts with the role history",
+      "api": "tokens",
+      "regions": [
+        {
+          "name": "tokens",
+          "role": "primary"
+        },
+        {
+          "name": "signature",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

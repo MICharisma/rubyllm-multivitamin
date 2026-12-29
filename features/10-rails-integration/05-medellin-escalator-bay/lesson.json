@@ -1,0 +1,58 @@
+{
+  "title": "Medellín escalator-bay tool",
+  "source": "bay_tool.rb",
+  "steps": [
+    {
+      "label": "Require a bay measurement on the saved chat",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Locate the returned measurement by role",
+      "api": "find_by",
+      "regions": [
+        {
+          "name": "find-by",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the call from the assistant entry",
+      "api": "tool_call?",
+      "regions": [
+        {
+          "name": "tool-call",
+          "role": "primary"
+        },
+        {
+          "name": "find-by",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the tool name and persisted call record",
+      "api": "ToolCall.count",
+      "regions": [
+        {
+          "name": "toolcall-count",
+          "role": "primary"
+        },
+        {
+          "name": "tool-call",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

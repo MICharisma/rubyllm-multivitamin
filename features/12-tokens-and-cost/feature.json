@@ -1,0 +1,31 @@
+{
+  "feature": "tokens-and-cost",
+  "title": "Tokens and cost",
+  "covers": [
+    "ask",
+    "tokens",
+    "cost",
+    "reported_cost",
+    "nil?",
+    "Chat#tokens",
+    "with_max_output_tokens",
+    "max_tokens?",
+    "cache_read",
+    "Tokens.new",
+    "Model.default",
+    "cost_for",
+    "Chunk#tokens",
+    "Message#tokens",
+    "with_usage_owner",
+    "Proc#call",
+    "Cost.aggregate",
+    "usage_entries",
+    "price",
+    "with_tool_options",
+    "cancel",
+    "CancelledError",
+    "line_for",
+    "find",
+    "WATCH_BUDGET"
+  ]
+}

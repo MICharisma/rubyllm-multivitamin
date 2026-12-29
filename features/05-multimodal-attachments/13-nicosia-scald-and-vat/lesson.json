@@ -1,0 +1,58 @@
+{
+  "title": "Nicosia scald and vat",
+  "source": "scald_and_vat.rb",
+  "steps": [
+    {
+      "label": "Gather the vat board and the scald procedure",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send the photograph and PDF in one turn",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find the turn that carried the pair",
+      "api": "Chat#messages",
+      "regions": [
+        {
+          "name": "chat-messages",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read both file types in transmission order",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "chat-messages",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

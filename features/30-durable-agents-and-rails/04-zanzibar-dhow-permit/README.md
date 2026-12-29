@@ -1,6 +1,8 @@
 # Durable agents and Rails · 04 · Zanzibar dhow permit
 
-requires_approval parks a job; another record approves by ID before CompleteJob.
+Mwangaza is waiting at the dhow steps for the 17:40 permit. The harbor job
+stops at the approval request. Another clerk reopens the watch and authorizes
+that call by ID.
 
 **What it teaches**
 

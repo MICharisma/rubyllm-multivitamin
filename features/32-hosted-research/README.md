@@ -79,7 +79,7 @@ fixtures. Lalibela additionally needs a real saved task receipt in that project.
 | Slot | Hosted research lesson | Ruby idiom |
 | --- | --- | --- |
 | 01 | Blocking research, sources, thinking, usage | Module functions and immutable `Data.define` |
-| 02 | Submit, bounded refresh, pending message | An owning instance, enumerator, endless reader |
+| 02 | Submit, bounded refresh, pending message | An owning instance, bounded times loop, endless reader |
 | 03 | Hosted Microsoft Learn MCP | `proc`, interpolated brief, context `research`, `then` |
 | 04 | Grouped citations with UTF-8 spans | Scoped refinement and `each_with_object` |
 | 05 | Inline PDF and file citation page | Customized Data record and `filter_map` |

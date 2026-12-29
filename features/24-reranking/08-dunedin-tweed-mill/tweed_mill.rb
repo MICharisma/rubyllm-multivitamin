@@ -28,16 +28,25 @@ module DunedinTweedMill
     def self.conduct
       configure
 
+      # region: rubyllm-embed
+      # focus: RubyLLM.embed
       embedding = RubyLLM.embed(QUERY, **Multivitamin::Models.embed(provider: :openai))
+      # endregion: rubyllm-embed
+      # region: rubyllm-rerank
+      # focus: RubyLLM.rerank
       ranked = RubyLLM.rerank(QUERY, LOOMS, **Multivitamin::Models.rerank)
       first = ranked.results.first
+      # endregion: rubyllm-rerank
 
       Result.new(
+        # region: vectors
+        # focus: vectors
         index: first.index,
         document: first.document,
         vector_size: Array(embedding.vectors).length,
         model: ranked.model
       )
+        # endregion: vectors
     end
 
     def self.configure

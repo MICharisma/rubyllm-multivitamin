@@ -1,0 +1,58 @@
+{
+  "title": "Nuuk ice-core procedure",
+  "source": "core_procedure.rb",
+  "steps": [
+    {
+      "label": "Locate the ice-core procedure",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pass the card on the prompt",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Recover the input from history",
+      "api": "attachments",
+      "regions": [
+        {
+          "name": "attachments",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the document size with the inline limit",
+      "api": "byte_size",
+      "regions": [
+        {
+          "name": "byte-size",
+          "role": "primary"
+        },
+        {
+          "name": "attachments",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

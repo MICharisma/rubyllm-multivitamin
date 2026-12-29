@@ -18,6 +18,8 @@ module UbudSubakBoard
     title "posted_subak_board"
     description "Times and heights copied from the Tegalalang weir board"
 
+    # region: number
+    # focus: low_height_cm
     string :station, description: "Subak name, copied from the board"
     string :low_clock, description: "Clock time of low water, 24-hour HH:MM"
     number :low_height_cm, description: "Low water at the weir in centimetres, as a number"
@@ -25,6 +27,7 @@ module UbudSubakBoard
     number :high_height_cm, description: "High water at the weir in centimetres, as a number"
     string :wayan_clears, description: "Clock time Wayan clears the offtake"
     string :ketut_offtake, description: "Clock time Ketut can take the terrace"
+    # endregion: number
   end
 
   class SubakHeights
@@ -52,13 +55,19 @@ module UbudSubakBoard
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-schema
+      # focus: with_schema
       chat.with_schema(PostedSubakBoard)
 
       answer = chat.ask(BOARD)
+      # endregion: with-schema
 
+      # region: parsed
+      # focus: parsed
       Result.new(
         content: answer.content,
         parsed: answer.parsed,
+      # endregion: parsed
         roles: chat.messages.map(&:role),
         finish: answer.finish_reason,
         input_tokens: answer.tokens.input,

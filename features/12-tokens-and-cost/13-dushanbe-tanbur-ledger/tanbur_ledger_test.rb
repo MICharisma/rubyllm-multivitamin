@@ -23,13 +23,13 @@ class DushanbeTanburLedgerCapstoneTest < Minitest::Test
     assert_equal 0, result.chat_cost
     result.lines.each { |line| assert_equal 0, line.cost_total }
 
-    assert_equal 0.4, result.mini_input_price
-    assert_equal 0.15, result.nano_input_price
-    assert_operator result.mini_total, :>, result.nano_total
-    assert_operator result.nano_total, :>, 0
+    assert_equal 0.4, result.mini_41_input_price
+    assert_equal 0.15, result.mini_4o_input_price
+    assert_operator result.mini_41_total, :>, result.mini_4o_total
+    assert_operator result.mini_4o_total, :>, 0
     assert_equal "gpt-4o-mini", result.cheaper_id
     assert_equal true, result.under_budget
-    assert_operator result.mini_total, :<, DushanbeTanburLedger::TanburLedger::WATCH_BUDGET
+    assert_operator result.mini_41_total, :<, DushanbeTanburLedger::TanburLedger::WATCH_BUDGET
   end
 
   def test_cassette_does_not_carry_a_live_key

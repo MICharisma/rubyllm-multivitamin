@@ -1,0 +1,44 @@
+{
+  "title": "Almaty Medeu models",
+  "source": "medeu_models.rb",
+  "steps": [
+    {
+      "label": "Run the skating-rink brief on the default model",
+      "api": "RubyLLM.paint",
+      "regions": [
+        {
+          "name": "rubyllm-paint",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Repeat the same brief with an explicit model",
+      "api": "image_paint",
+      "regions": [
+        {
+          "name": "image-paint",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-paint",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep both plates available for comparison",
+      "api": "Result.new",
+      "regions": [
+        {
+          "name": "result-new",
+          "role": "primary"
+        },
+        {
+          "name": "image-paint",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Penang cable check-in",
+  "source": "cable_check_in.rb",
+  "steps": [
+    {
+      "label": "Put the recording on the check-in turn",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask about voltage without resending the clip",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask-2",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Select the two user turns in order",
+      "api": "select",
+      "regions": [
+        {
+          "name": "select",
+          "role": "primary"
+        },
+        {
+          "name": "ask-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare attachment counts with the two readings",
+      "api": "attachments",
+      "regions": [
+        {
+          "name": "attachments",
+          "role": "primary"
+        },
+        {
+          "name": "select",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

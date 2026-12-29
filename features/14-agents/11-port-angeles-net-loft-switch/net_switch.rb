@@ -6,10 +6,7 @@
 # - with_model on an agent instance switches the slug mid-run.
 # - The earlier twine question stays on the transcript.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module PortAngelesNetLoftSwitch
   class TwineClerk < RubyLLM::Agent
@@ -47,21 +44,33 @@ module PortAngelesNetLoftSwitch
     def self.conduct
       configure
       agent = open_agent
+      # region: ask
+      # focus: ask
       opening = agent.ask(TICKET_QUESTION)
+      # endregion: ask
+      # region: with-model
+      # focus: with_model
       relief = switch_model
       agent.with_model(
         relief.fetch(:model),
         provider: relief.fetch(:provider),
-        assume_model_exists: relief[:assume_model_exists] || false
+        assume_model_exists: relief.fetch(:assume_model_exists, false)
       )
+      # endregion: with-model
+      # region: ask-3
+      # focus: ask
       follow_up = agent.ask(SPOOL_QUESTION)
+      # endregion: ask-3
 
       Result.new(
         opening: opening.content,
         follow_up: follow_up.content,
+        # region: model
+        # focus: model
         opening_model: opening.model,
         follow_up_model: follow_up.model,
         switched_chat_model: agent.model.id,
+        # endregion: model
         first_user_still_present: agent.messages.any? { |message|
           message.role == :user && message.content.include?("3-strand tarred nylon")
         },
@@ -91,15 +100,7 @@ module PortAngelesNetLoftSwitch
       agent
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

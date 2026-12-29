@@ -39,15 +39,27 @@ module ZanzibarDhowManifest
   module_function
 
   def conduct
+    # region: cargohold-new
+    # focus: CargoHold.new
     context = RubyLLM.context { |config| Multivitamin::Runtime.apply(config, provider: :anthropic) }
     cargo = CargoHold.new("ZNZ-H2" => 18)
+    # endregion: cargohold-new
+    # region: with-tools
+    # focus: with_tools
     chat = context.chat(model: Multivitamin::Models::ANTHROPIC_COUNT, provider: :anthropic)
       .with_instructions("You are Asha's loading clerk at Stone Town. Consult both ledgers before releasing a dhow.")
       .with_tools(BerthLedger, cargo)
       .with_tool_options(choice: :required)
+    # endregion: with-tools
+    # region: count-tokens
+    # focus: count_tokens
     estimate = chat.count_tokens("Can dhow Mwangaza load 16 spice crates into ZNZ-H2 before its berth window?")
+    # endregion: count-tokens
+    # region: each-with-object
+    # focus: each_with_object
     manifest = chat.tools.each_with_object({}) { |(name, tool), index| index[name] = tool.description }
     { estimate: estimate, manifest: manifest, reads: cargo.reads, roles: chat.messages.map(&:role) }
+    # endregion: each-with-object
   end
 end
 

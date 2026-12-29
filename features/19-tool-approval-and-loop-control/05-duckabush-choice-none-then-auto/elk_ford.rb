@@ -8,10 +8,7 @@
 # - choice: :auto opens the tools again. The second ask reads the staff.
 # - with_tools is not cleared. RubyLLM 2.1.1 has no with_params.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module DuckabushChoiceNoneThenAuto
   class ElkFordDepth < RubyLLM::Tool
@@ -68,20 +65,29 @@ module DuckabushChoiceNoneThenAuto
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tool-options
+      # focus: :none
       chat.with_tools(ElkFordDepth)
       chat.with_tool_options(choice: :none)
 
       closed = chat.ask(CLOSED_QUESTION)
       closed_roles = chat.messages.map(&:role)
+      # endregion: with-tool-options
 
+      # region: with-tool-options-2
+      # focus: :auto
       chat.with_tool_options(choice: :auto)
       opened = chat.ask(OPEN_QUESTION)
       tool_message = chat.messages.find { |message| message.role == :tool }
+      # endregion: with-tool-options-2
 
       Result.new(
+        # region: closed-roles
+        # focus: closed_roles
         closed_answer: closed.content,
         closed_roles: closed_roles,
         open_answer: opened.content,
+        # endregion: closed-roles
         tool_content: tool_message&.content,
         roles: chat.messages.map(&:role),
         tools_still_registered: chat.tools.keys.map(&:to_s)
@@ -92,15 +98,7 @@ module DuckabushChoiceNoneThenAuto
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

@@ -17,7 +17,10 @@ module NuukIceCoreProcedure
   # The procedure card is a one-page PDF on the lab desk. The clerk reads
   # core, temperature, and hold from the page.
   class CoreProcedure
+    # region: file-expand-path
+    # focus: File.expand_path
     CARD = File.expand_path("core-procedure.pdf", __dir__)
+    # endregion: file-expand-path
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the ice-core clerk at the Nuuk lab.
@@ -33,14 +36,23 @@ module NuukIceCoreProcedure
     def self.conduct
       configure
       chat = open_chat
+      # region: ask
+      # focus: ask
       chat.with_instructions(INSTRUCTIONS)
       card = chat.ask(CORE_QUESTION, with: CARD)
+      # endregion: ask
+      # region: attachments
+      # focus: attachments
       attachment = chat.messages.find { |message| message.role == :user }.attachments.first
+      # endregion: attachments
 
+      # region: byte-size
+      # focus: byte_size
       Result.new(
         card: card.content,
         byte_size: attachment.byte_size,
         inline_limit: RubyLLM::Protocols::Responses::Chat::OPENAI_INLINE_FILE_LIMIT,
+      # endregion: byte-size
         finish: card.finish_reason,
         input_tokens: card.tokens.input,
         cost: card.cost.total

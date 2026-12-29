@@ -7,10 +7,7 @@
 # - The press card names Ines and SLA-2026-1016-E2.
 # - Four HTTP calls: Files POST, GET metadata, Responses, GET content 400.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module SaltaEmpanadaPress
   class EmpanadaPress
@@ -29,37 +26,41 @@ module SaltaEmpanadaPress
     def self.conduct
       configure
 
+      # region: uploadedfile-find
+      # focus: UploadedFile.find
       file = RubyLLM.upload(CARD, provider: :openai, purpose: "user_data")
       found = RubyLLM::UploadedFile.find(file.id, provider: :openai)
+      # endregion: uploadedfile-find
+      # region: ask
+      # focus: ask
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
       brief = chat.ask(QUESTION, with: file)
+      # endregion: ask
+      # region: download
+      # focus: download
       download_error = nil
       begin
         RubyLLM.download(file.id, provider: :openai)
       rescue RubyLLM::Error => raised
         download_error = raised
       end
+      # endregion: download
 
       Result.new(
+        # region: download-error
+        # focus: download_error
         file_id: file.id,
         found_id: found.id,
         brief: brief.content,
         download_error: download_error
       )
+        # endregion: download-error
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

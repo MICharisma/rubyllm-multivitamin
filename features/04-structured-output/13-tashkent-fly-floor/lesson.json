@@ -1,0 +1,72 @@
+{
+  "title": "Tashkent fly-floor handover",
+  "source": "fly_handover.rb",
+  "steps": [
+    {
+      "label": "Separate curtain timing from the company list",
+      "api": "array",
+      "regions": [
+        {
+          "name": "array",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Require the latch reading and the handover schema",
+      "api": "with_tools",
+      "regions": [
+        {
+          "name": "with-tools",
+          "role": "primary"
+        },
+        {
+          "name": "array",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read two handovers and locate the tool result",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the second record into a timing judgment",
+      "api": "JSON.generate",
+      "regions": [
+        {
+          "name": "json-generate",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the deck decision with the company choice",
+      "api": "probabilities",
+      "regions": [
+        {
+          "name": "probabilities",
+          "role": "primary"
+        },
+        {
+          "name": "json-generate",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

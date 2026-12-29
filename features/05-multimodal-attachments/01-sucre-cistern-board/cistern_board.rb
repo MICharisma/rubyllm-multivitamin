@@ -7,16 +7,16 @@
 # - RubyLLM sends that file as an image part. The caller does not set a MIME type.
 # - The reply is still a RubyLLM::Message, with tokens and a finish reason.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module SucreCisternBoardPhoto
   # The Quispe courtyard reads the chalked cistern board from a photograph,
   # not from a typed copy of the heights.
   class CisternBoard
+    # region: file-expand-path
+    # focus: File.expand_path
     PHOTO = File.expand_path("cistern-board.png", __dir__)
+    # endregion: file-expand-path
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the household clerk in a Sucre courtyard.
@@ -35,15 +35,21 @@ module SucreCisternBoardPhoto
     def self.conduct
       configure
       chat = open_chat
+      # region: ask
+      # focus: with:
       chat.with_instructions(INSTRUCTIONS)
       brief = chat.ask(BOARD_QUESTION, with: PHOTO)
+      # endregion: ask
 
+      # region: message-tokens
+      # focus: brief.tokens
       Result.new(
         brief: brief.content,
         roles: chat.messages.map(&:role),
         finish: brief.finish_reason,
         input_tokens: brief.tokens.input,
         output_tokens: brief.tokens.output,
+      # endregion: message-tokens
         cost: brief.cost.total
       )
     end
@@ -55,15 +61,7 @@ module SucreCisternBoardPhoto
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

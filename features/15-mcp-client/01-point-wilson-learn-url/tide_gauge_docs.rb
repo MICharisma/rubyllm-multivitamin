@@ -7,16 +7,16 @@
 # - with_mcp gives the chat that server's tools.
 # - The model calls a server tool the way it calls a RubyLLM::Tool.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module PointWilsonLearnUrl
+  # region: rubyllm-mcp
+  # focus: RubyLLM::MCP
   class MicrosoftLearnDocs < RubyLLM::MCP
     url "https://learn.microsoft.com/api/mcp"
     only :microsoft_docs_search
   end
+  # endregion: rubyllm-mcp
 
   class TideGaugeDocs
     INSTRUCTIONS = <<~TEXT.strip
@@ -48,15 +48,24 @@ module PointWilsonLearnUrl
 
     def self.conduct
       configure
+      # region: new
+      # focus: new
       desk = MicrosoftLearnDocs.new
       chat = open_chat
+      # endregion: new
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-mcp
+      # focus: with_mcp
       chat.with_mcp(desk)
       chat.with_tool_options(choice: "microsoft_docs_search")
+      # endregion: with-mcp
 
+      # region: ask
+      # focus: ask
       answer = chat.ask(GAUGE_QUESTION)
+      # endregion: ask
       tool_messages = chat.messages.select { |message| message.role == :tool }
 
       Result.new(
@@ -67,23 +76,18 @@ module PointWilsonLearnUrl
         server_name: desk.name,
         connected: chat.mcp.microsoft_learn_docs.equal?(desk)
       )
+    # region: ensure
+    # focus: ensure
     ensure
       desk&.close
     end
+    # endregion: ensure
 
     def self.open_chat
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

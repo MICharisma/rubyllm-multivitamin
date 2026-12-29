@@ -1,0 +1,44 @@
+{
+  "title": "Doha falcon mews",
+  "source": "rejected_key.rb",
+  "steps": [
+    {
+      "label": "Name the mews provider and model",
+      "api": "RubyLLM.chat",
+      "regions": [
+        {
+          "name": "rubyllm-chat",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Catch the rejected ledger request",
+      "api": "RubyLLM::Error",
+      "regions": [
+        {
+          "name": "rubyllm-error",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-chat",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect status and request structure without printing the key",
+      "api": "request_shape",
+      "regions": [
+        {
+          "name": "request-shape",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-error",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

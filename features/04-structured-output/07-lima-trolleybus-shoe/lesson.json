@@ -1,0 +1,72 @@
+{
+  "title": "Lima trolleybus shoe ticket",
+  "source": "shoe_ticket.rb",
+  "steps": [
+    {
+      "label": "Keep the car identifier textual and the voltage numeric",
+      "api": "number",
+      "regions": [
+        {
+          "name": "number",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Allow a ticket without a replacement date",
+      "api": "required",
+      "regions": [
+        {
+          "name": "required",
+          "role": "primary"
+        },
+        {
+          "name": "number",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Let the depot omit its pencil note independently",
+      "api": "required",
+      "regions": [
+        {
+          "name": "required-3",
+          "role": "primary"
+        },
+        {
+          "name": "required",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Request only the fields present on the ticket",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        },
+        {
+          "name": "required-3",
+          "role": "setup"
+        },
+        {
+          "name": "parsed",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Check the returned depot record",
+      "api": "parsed",
+      "regions": [
+        {
+          "name": "parsed",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Kala Point speed instructions",
+  "source": "kala_speed.rb",
+  "steps": [
+    {
+      "label": "Separate delivery directions from the hail itself",
+      "api": "INSTRUCTIONS",
+      "regions": [
+        {
+          "name": "instructions",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pass the directions to the voice provider",
+      "api": "provider_options",
+      "regions": [
+        {
+          "name": "provider-options",
+          "role": "primary"
+        },
+        {
+          "name": "instructions",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Set the pace below normal",
+      "api": "speed",
+      "regions": [
+        {
+          "name": "speed",
+          "role": "primary"
+        },
+        {
+          "name": "provider-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the model, voice and file type",
+      "api": "format",
+      "regions": [
+        {
+          "name": "format",
+          "role": "primary"
+        },
+        {
+          "name": "speed",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

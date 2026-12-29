@@ -32,7 +32,8 @@ bundle exec ruby features/13-error-handling/11-gdansk-amber-lathe/amber_retries.
 bundle exec ruby features/13-error-handling/11-gdansk-amber-lathe/amber_retries_test.rb
 ```
 
-No API key is required. The sleeper is local. VCR ignores `127.0.0.1`.
+No API key is required. Only the temporary port of this
+[sleeper](../../../support/cassettes.rb) bypasses VCR during the request.
 
 **Model**
 

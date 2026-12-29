@@ -31,20 +31,35 @@ module ValenciaFallas
     def self.conduct
       configure
 
+      # region: chat-models
+      # focus: chat_models
       chat_models = RubyLLM.models.chat_models
+      # endregion: chat-models
+      # region: by-provider
+      # focus: by_provider
       openai_chats = chat_models.by_provider(:openai)
+      # endregion: by-provider
+      # region: filter-map
+      # focus: filter_map
       windows = openai_chats.filter_map(&:context_window)
+      # endregion: filter-map
+      # region: find
+      # focus: find
       long_board = RubyLLM.models.find("gpt-4.1-mini", provider: :openai)
+      # endregion: find
 
       Result.new(
         chat_count: chat_models.count,
         openai_chat_count: openai_chats.count,
         openai_windows: windows,
+        # region: context-window
+        # focus: context_window
         openai_nil_windows: openai_chats.count { |model| model.context_window.nil? },
         long_board_id: long_board.id,
         long_board_provider: long_board.provider,
         long_board_window: long_board.context_window,
         types: chat_models.map(&:type).uniq
+        # endregion: context-window
       )
     end
 

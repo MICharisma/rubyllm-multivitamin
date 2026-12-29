@@ -7,10 +7,7 @@
 # - Usage lives on the first image. The second image's tokens.output is nil.
 # - A count of 1 (the default) returns a single Image, not a one-element array.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module QuitoPendulumPair
   # The clerk at Ciudad Mitad del Mundo wants two plates of the Foucault
@@ -31,24 +28,25 @@ module QuitoPendulumPair
 
     def self.conduct
       configure
+      # region: rubyllm-paint
+      # focus: count:
       images = RubyLLM.paint(PROMPT, **Multivitamin::Models.image_paint(count: 2))
+      # endregion: rubyllm-paint
 
+      # region: fetch
+      # focus: fetch
       Result.new(
         images: images,
         first_output_tokens: images.fetch(0).tokens.output,
+      # endregion: fetch
+        # region: fetch-3
+        # focus: fetch
         second_output_tokens: images.fetch(1).tokens.output
       )
+        # endregion: fetch-3
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

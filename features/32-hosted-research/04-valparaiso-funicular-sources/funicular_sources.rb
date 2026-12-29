@@ -9,25 +9,34 @@
 require_relative "../../../support/research"
 
 module ValparaisoFunicularSources
+  # region: refine
+  # focus: refine
   module SourceLabels
     refine RubyLLM::Citation do
       def source_label = "#{title}: #{url}"
     end
   end
   using SourceLabels
+  # endregion: refine
 
   module_function
 
   def conduct
+    # region: research
+    # focus: research
     report = Multivitamin::Research.context.research(
       "Write a source-led conservation note on Valparaíso's historic funiculars. " \
       "Distinguish heritage significance from operating status; do not promise service today.",
       provider: :vertexai, agent: Multivitamin::Models::VERTEXAI_RESEARCH,
       provider_tools: [:web_search], timeout: 600, interval: Multivitamin::Research.interval
     )
+    # endregion: research
+    # region: each-with-object
+    # focus: each_with_object
     sources = report.citations.each_with_object({}) do |citation, ledger|
       (ledger[citation.url] ||= []) << citation.source_label
     end
+    # endregion: each-with-object
     { report: report, sources: sources }
   end
 end

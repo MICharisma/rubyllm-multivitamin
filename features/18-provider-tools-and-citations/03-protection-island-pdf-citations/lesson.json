@@ -1,0 +1,44 @@
+{
+  "title": "Protection Island PDF citations",
+  "source": "auklet_card.rb",
+  "steps": [
+    {
+      "label": "Locate the one-page auklet card",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request references while attaching the PDF",
+      "api": "with_citations",
+      "regions": [
+        {
+          "name": "with-citations",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the citation list and captured warning together",
+      "api": "citations",
+      "regions": [
+        {
+          "name": "citations",
+          "role": "primary"
+        },
+        {
+          "name": "with-citations",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

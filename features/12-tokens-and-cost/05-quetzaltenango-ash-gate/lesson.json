@@ -1,0 +1,44 @@
+{
+  "title": "Quetzaltenango ash-gate cap",
+  "source": "ash_gate.rb",
+  "steps": [
+    {
+      "label": "Give the ash table a fixed response budget",
+      "api": "with_max_output_tokens",
+      "regions": [
+        {
+          "name": "with-max-output-tokens",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check the finish reason even when little text arrives",
+      "api": "max_tokens?",
+      "regions": [
+        {
+          "name": "max-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "with-max-output-tokens",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare reasoning and visible output against the cap",
+      "api": "tokens",
+      "regions": [
+        {
+          "name": "tokens",
+          "role": "primary"
+        },
+        {
+          "name": "max-tokens",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

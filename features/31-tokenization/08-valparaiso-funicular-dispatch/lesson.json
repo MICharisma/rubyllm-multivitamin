@@ -1,0 +1,72 @@
+{
+  "title": "Valparaíso funicular dispatch",
+  "source": "funicular_dispatch.rb",
+  "steps": [
+    {
+      "label": "Clean the notices line by line within the dispatcher",
+      "api": "refine",
+      "regions": [
+        {
+          "name": "refine",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Prefix each nonempty line for the bulletin",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "refine",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Queue it with the standing orders",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send only the last message’s text to the tokenizer",
+      "api": "tokenize",
+      "regions": [
+        {
+          "name": "tokenize",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the plain-text count alongside the pending chat",
+      "api": "count",
+      "regions": [
+        {
+          "name": "count",
+          "role": "primary"
+        },
+        {
+          "name": "tokenize",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

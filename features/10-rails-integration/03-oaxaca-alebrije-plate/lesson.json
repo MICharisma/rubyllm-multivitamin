@@ -1,0 +1,58 @@
+{
+  "title": "Oaxaca alebrije-firing plate",
+  "source": "firing_plate.rb",
+  "steps": [
+    {
+      "label": "Give the plate its own message model",
+      "api": "acts_as_message",
+      "regions": [
+        {
+          "name": "acts-as-message",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send the firing board photograph through the log",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "acts-as-message",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Retrieve the user entry",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare stored user content with the reply and token count",
+      "api": "content",
+      "regions": [
+        {
+          "name": "content",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

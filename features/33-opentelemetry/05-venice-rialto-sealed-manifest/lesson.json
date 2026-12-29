@@ -1,0 +1,58 @@
+{
+  "title": "Venice Rialto sealed manifest",
+  "source": "sealed_manifest.rb",
+  "steps": [
+    {
+      "label": "Observe the event name and yield the work",
+      "api": "instrument",
+      "regions": [
+        {
+          "name": "instrument",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Install the observer for one receiving desk",
+      "api": "instrumenter",
+      "regions": [
+        {
+          "name": "instrumenter",
+          "role": "primary"
+        },
+        {
+          "name": "instrument",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Carry the test seal through headers, metadata and the manifest",
+      "api": "with_headers",
+      "regions": [
+        {
+          "name": "with-headers",
+          "role": "primary"
+        },
+        {
+          "name": "instrumenter",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that the exported spans omit the seal and cargo details",
+      "api": "refute_includes",
+      "regions": [
+        {
+          "name": "sealed_manifest_test.rb#refute-includes",
+          "role": "primary"
+        },
+        {
+          "name": "with-headers",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

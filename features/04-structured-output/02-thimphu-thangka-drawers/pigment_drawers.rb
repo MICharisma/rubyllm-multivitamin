@@ -16,6 +16,8 @@ module ThimphuThangkaDrawers
     title "pigment_cabinet"
     description "Drawer inventory for the mineral pigments at the Thimphu thangka atelier"
 
+    # region: array
+    # focus: array
     array :drawers, description: "One entry for each drawer named on the card" do
       object do
         string :drawer, description: "Drawer letter on the cabinet"
@@ -24,6 +26,7 @@ module ThimphuThangkaDrawers
       end
     end
   end
+    # endregion: array
 
   class DrawerInventory
     Drawer = Data.define(:letter, :contents, :spares)
@@ -51,9 +54,14 @@ module ThimphuThangkaDrawers
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-schema
+      # focus: with_schema
       chat.with_schema(PigmentCabinet)
 
       answer = chat.ask(CARD)
+      # endregion: with-schema
+      # region: case-in
+      # focus: transform_keys
       drawers = answer.parsed.fetch("drawers").map do |entry|
         case entry.transform_keys(&:to_sym)
         in { drawer: String => letter, contents: String => contents, spares: Integer => spares }
@@ -62,9 +70,13 @@ module ThimphuThangkaDrawers
           raise ArgumentError, "Incomplete pigment drawer: #{entry.inspect}"
         end
       end
+      # endregion: case-in
+      # region: find-pattern
+      # focus: Drawer[
       last_spare = case drawers
                    in [*, Drawer[spares: 1] => drawer, *]
                      drawer.letter
+      # endregion: find-pattern
                    else
                      nil
                    end

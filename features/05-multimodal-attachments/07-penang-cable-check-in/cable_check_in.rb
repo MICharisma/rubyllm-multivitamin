@@ -7,10 +7,7 @@
 # - The first user message keeps the attachment. The second user message
 #   has none. The wire still carries the audio on the first turn.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module PenangCableCheckIn
   # Mei Lin checks in from the landing station. The second question is
@@ -42,15 +39,27 @@ module PenangCableCheckIn
       configure
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
+      # region: ask
+      # focus: with:
       check_in = chat.ask(CHECK_IN, with: RECORDING)
+      # endregion: ask
+      # region: ask-2
+      # focus: ask
       voltage = chat.ask(VOLTAGE)
+      # endregion: ask-2
+      # region: select
+      # focus: select
       users = chat.messages.select { |message| message.role == :user }
+      # endregion: select
 
+      # region: attachments
+      # focus: attachments
       Result.new(
         check_in: check_in.content,
         voltage: voltage.content,
         roles: chat.messages.map(&:role),
         attachment_counts: users.map { |message| message.attachments.length },
+      # endregion: attachments
         finish: voltage.finish_reason,
         input_tokens: check_in.tokens.input,
         follow_up_input_tokens: voltage.tokens.input
@@ -64,15 +73,7 @@ module PenangCableCheckIn
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

@@ -15,9 +15,12 @@ require_relative "../../../support/models"
 module FridayHarborBerthFallbacks
   UNLISTED = "friday-harbor-berth-unlisted"
 
+  # region: model
+  # focus: model
   class BerthClerk < RubyLLM::Agent
     model UNLISTED, provider: :openrouter, assume_model_exists: true
     temperature 0.2
+  # endregion: model
 
     instructions <<~TEXT.strip
       You are the berth clerk at Friday Harbor.
@@ -47,11 +50,14 @@ module FridayHarborBerthFallbacks
     Attempt = Struct.new(:error, :message, :roles, keyword_init: true)
 
     def self.conduct
+      # region: badrequesterror
+      # focus: BadRequestError
       configure
       spare = RubyLLM.models.find(Multivitamin::Models::OPENAI_CHAT, provider: :openai)
 
       default_error = ask_with_fallbacks(spare)
       rescued = ask_with_fallbacks(spare, on: [RubyLLM::BadRequestError])
+      # endregion: badrequesterror
 
       Result.new(
         default_error: default_error.error,
@@ -62,14 +68,20 @@ module FridayHarborBerthFallbacks
       )
     end
 
+    # region: fallbacks
+    # focus: compact
     def self.ask_with_fallbacks(spare, on: nil)
-      BerthClerk.fallbacks(spare, **(on ? { on: on } : {}))
+      BerthClerk.fallbacks(spare, **{ on: }.compact)
       agent = BerthClerk.new
+    # endregion: fallbacks
+      # region: attempt-new
+      # focus: Attempt.new
       message = agent.ask(BERTH_QUESTION)
       Attempt.new(error: nil, message: message, roles: agent.messages.map(&:role))
     rescue RubyLLM::Error => error
       Attempt.new(error: error, message: nil, roles: agent.messages.map(&:role))
     end
+      # endregion: attempt-new
 
     def self.configure
       RubyLLM.configure do |config|

@@ -6,39 +6,37 @@
 # - language: sends an ISO 639-1 hint on the transcription request.
 # - whisper-1 reports the language it heard on the Transcription.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module SekiuSpanishHail
   # The Sekiu float hails Neah Bay in Spanish so the Makah pilot boat
   # hears the request for Alden in the language the skipper used.
   class SpanishHail
+    # region: file-expand-path
+    # focus: File.expand_path
     RECORDING = File.expand_path("sekiu-hail.mp3", __dir__)
+    # endregion: file-expand-path
 
     Result = Struct.new(:text, :language, :model, keyword_init: true)
 
     def self.conduct
       configure
+      # region: language
+      # focus: "es"
       tape = RubyLLM.transcribe(
         RECORDING,
         **Multivitamin::Models.transcribe(model: Multivitamin::Models::OPENAI_TRANSCRIBE_WHISPER),
         language: "es"
       )
+      # endregion: language
 
+      # region: language-3
+      # focus: language
       Result.new(text: tape.text, language: tape.language, model: tape.model)
+      # endregion: language-3
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

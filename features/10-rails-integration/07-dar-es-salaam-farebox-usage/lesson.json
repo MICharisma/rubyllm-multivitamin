@@ -1,0 +1,58 @@
+{
+  "title": "Dar es Salaam farebox usage",
+  "source": "farebox_usage.rb",
+  "steps": [
+    {
+      "label": "Post one farebox service request",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Locate its first usage record",
+      "api": "ruby_llm_usages",
+      "regions": [
+        {
+          "name": "ruby-llm-usages",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read usage status and both counters",
+      "api": "usage",
+      "regions": [
+        {
+          "name": "usage",
+          "role": "primary"
+        },
+        {
+          "name": "ruby-llm-usages",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reconcile the reply with the running chat total",
+      "api": "tokens",
+      "regions": [
+        {
+          "name": "tokens",
+          "role": "primary"
+        },
+        {
+          "name": "usage",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

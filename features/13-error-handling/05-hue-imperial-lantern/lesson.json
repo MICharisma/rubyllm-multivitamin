@@ -1,0 +1,58 @@
+{
+  "title": "Hue imperial lantern",
+  "source": "lantern_schema.rb",
+  "steps": [
+    {
+      "label": "Define a strict lantern count with three properties",
+      "api": "schema",
+      "regions": [
+        {
+          "name": "schema",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Notice which property the list leaves out",
+      "api": "required",
+      "regions": [
+        {
+          "name": "required",
+          "role": "primary"
+        },
+        {
+          "name": "schema",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Submit the broken shape and catch the error",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        },
+        {
+          "name": "required",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the provider message with the shape summary",
+      "api": "request_shape",
+      "regions": [
+        {
+          "name": "request-shape",
+          "role": "primary"
+        },
+        {
+          "name": "with-schema",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

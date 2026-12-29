@@ -8,20 +8,20 @@
 # - Both cases must pass for report.passed?.
 
 require "json"
-require "logger"
 require "tmpdir"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module SamarkandPaperVat
   Result = Struct.new(:report, :progress, :saved, :path, keyword_init: true)
 
+  # region: evaluation
+  # focus: evaluation
   class VatDesk < RubyLLM::Evaluation
     dataset File.expand_path("paper_vat.yml", __dir__)
     evaluator Multivitamin::Models::OPENAI_CHAT, provider: :openai
     evaluation :correctness
     evaluation :names_the_vat, "The answer names vat SK-7 or Dilshod from the paper-vat card."
+  # endregion: evaluation
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the vat clerk at the paper mill in Samarkand.
@@ -29,6 +29,8 @@ module SamarkandPaperVat
       Name vat SK-7, 27 sheets, 14:40, and Dilshod.
     TEXT
 
+    # region: fetch
+    # focus: fetch
     def perform(input)
       card = <<~TEXT.strip
         Samarkand paper-vat card, Friday 16 October 2026.
@@ -36,30 +38,32 @@ module SamarkandPaperVat
         Dilshod pulls the next mould and opens the kettle.
         #{input.fetch("question")}
       TEXT
+    # endregion: fetch
+      # region: ask
+      # focus: ask
       chat = self.class.open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       chat.ask(card)
     end
+      # endregion: ask
 
+    # region: run
+    # focus: run
     def self.conduct
       configure
       progress = []
       report = run { |trial| progress << trial.test_case.name }
+    # endregion: run
+      # region: save
+      # focus: save
       path = File.join(Dir.mktmpdir("samarkand-vat-"), "paper_vat.json")
       report.save(path)
       Result.new(report: report, progress: progress, saved: JSON.parse(File.read(path)), path: path)
     end
+      # endregion: save
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
 
     def self.open_chat
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))

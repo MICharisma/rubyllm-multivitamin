@@ -7,16 +7,18 @@
 # - instructions { } reads the retort name when the agent is built.
 # - The model block can read inputs too; it cannot read chat.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module AnacortesRetortInputs
+  # region: inputs
+  # focus: inputs
   Retort = Struct.new(:name, :basket, :temperature_f, keyword_init: true)
 
   class CookClerk < RubyLLM::Agent
     inputs :retort
+  # endregion: inputs
+    # region: model
+    # focus: model
     model do
       if retort.basket == "Basket 3"
         Multivitamin::Models.chat(provider: :openai).fetch(:model)
@@ -24,8 +26,11 @@ module AnacortesRetortInputs
         Multivitamin::Models::CHAT_FALLBACK
       end
     end
+    # endregion: model
     temperature 0.2
 
+    # region: instructions
+    # focus: instructions
     instructions do
       <<~TEXT.strip
         You are the retort clerk on #{retort.name} at the Anacortes cannery.
@@ -34,6 +39,7 @@ module AnacortesRetortInputs
         Do not invent a lot code.
       TEXT
     end
+    # endregion: instructions
   end
 
   class MorningCook
@@ -56,9 +62,12 @@ module AnacortesRetortInputs
 
     def self.conduct
       configure
+      # region: retort-new
+      # focus: Retort.new
       kettle = Retort.new(name: "Retort No. 2", basket: "Basket 3", temperature_f: 242)
       agent = open_agent(kettle)
       log_line = agent.ask(COOK_QUESTION)
+      # endregion: retort-new
 
       Result.new(
         log_line: log_line.content,
@@ -78,15 +87,7 @@ module AnacortesRetortInputs
       agent
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

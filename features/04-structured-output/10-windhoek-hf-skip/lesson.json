@@ -1,0 +1,58 @@
+{
+  "title": "Windhoek HF skip board",
+  "source": "skip_report.rb",
+  "steps": [
+    {
+      "label": "Type the direction and frequency readings",
+      "api": "integer",
+      "regions": [
+        {
+          "name": "integer",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Set the report shape before streaming",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        },
+        {
+          "name": "integer",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep pieces even though the JSON is incomplete",
+      "api": "Chunk#content",
+      "regions": [
+        {
+          "name": "chunk-content",
+          "role": "primary"
+        },
+        {
+          "name": "with-schema",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the parsed report only after the stream ends",
+      "api": "parsed",
+      "regions": [
+        {
+          "name": "parsed",
+          "role": "primary"
+        },
+        {
+          "name": "chunk-content",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

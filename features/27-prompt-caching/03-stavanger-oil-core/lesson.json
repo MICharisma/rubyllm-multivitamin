@@ -1,0 +1,58 @@
+{
+  "title": "Stavanger oil core",
+  "source": "oil_core.rb",
+  "steps": [
+    {
+      "label": "Enable caching on the oil desk",
+      "api": "with_caching",
+      "regions": [
+        {
+          "name": "with-caching",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Mark the end of the instructions",
+      "api": "cache_until_here",
+      "regions": [
+        {
+          "name": "cache-until-here",
+          "role": "primary"
+        },
+        {
+          "name": "with-caching",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Catch the model’s rejection of that boundary",
+      "api": "BadRequestError",
+      "regions": [
+        {
+          "name": "badrequesterror",
+          "role": "primary"
+        },
+        {
+          "name": "cache-until-here",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the error for inspection",
+      "api": "Result.new",
+      "regions": [
+        {
+          "name": "result-new",
+          "role": "primary"
+        },
+        {
+          "name": "badrequesterror",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

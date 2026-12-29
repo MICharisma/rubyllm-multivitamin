@@ -1,0 +1,58 @@
+{
+  "title": "Port Ludlow publish latch",
+  "source": "publish_latch.rb",
+  "steps": [
+    {
+      "label": "Put a latch on the simulated notice",
+      "api": "requires_approval",
+      "regions": [
+        {
+          "name": "requires-approval",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask for publication and find the waiting call",
+      "api": "pending_approvals",
+      "regions": [
+        {
+          "name": "pending-approvals",
+          "role": "primary"
+        },
+        {
+          "name": "requires-approval",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the notice is still unposted",
+      "api": "awaiting_approval?",
+      "regions": [
+        {
+          "name": "awaiting-approval",
+          "role": "primary"
+        },
+        {
+          "name": "pending-approvals",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Grant this request and resume the turn",
+      "api": "approve",
+      "regions": [
+        {
+          "name": "approve",
+          "role": "primary"
+        },
+        {
+          "name": "awaiting-approval",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -7,10 +7,7 @@
 # - delta? chunks carry text to append. done? is the final event.
 # - The call still returns the completed Transcription.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module MysteryBayStream
   # The oyster-float watch at Mystery Bay, on Marrowstone Island, streams
@@ -24,8 +21,13 @@ module MysteryBayStream
 
     def self.conduct
       configure
+      # region: rubyllm-transcribe
+      # focus: RubyLLM.transcribe
       chunks = []
       tape = RubyLLM.transcribe(RECORDING, **Multivitamin::Models.transcribe) do |chunk|
+      # endregion: rubyllm-transcribe
+        # region: delta
+        # focus: delta?
         chunks << Chunk.new(
           type: chunk.type,
           delta: chunk.delta,
@@ -33,24 +35,20 @@ module MysteryBayStream
           done_flag: chunk.done?
         )
       end
+        # endregion: delta
 
+      # region: filter-map
+      # focus: filter_map
       Result.new(
         text: tape.text,
         model: tape.model,
         chunks: chunks,
-        joined_deltas: chunks.select(&:delta_flag).map(&:delta).join
+        joined_deltas: chunks.filter_map { |chunk| chunk.delta if chunk.delta_flag }.join
       )
+      # endregion: filter-map
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

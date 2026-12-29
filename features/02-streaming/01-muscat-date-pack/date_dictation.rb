@@ -63,14 +63,22 @@ module MuscatDatePack
     def self.conduct
       configure
 
+      # region: with-instructions
+      # focus: with_instructions
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
+      # endregion: with-instructions
 
+      # region: ask
+      # focus: ask
       notes = []
       message = chat.ask(BOARD_QUESTION) do |chunk|
         notes << ChunkNote.new(
           content: chunk.content,
+      # endregion: ask
+          # region: chunk-tokens
+          # focus: chunk.tokens
           thinking: chunk.thinking&.text,
           model_id: chunk.model,
           input_tokens: chunk.tokens.input,
@@ -79,8 +87,11 @@ module MuscatDatePack
           finish_reason: chunk.finish_reason,
           chunk: chunk.is_a?(RubyLLM::Chunk)
         )
+          # endregion: chunk-tokens
       end
 
+      # region: message-content
+      # focus: message.content
       Result.new(
         speech: message.content,
         thinking: message.thinking&.text,
@@ -90,6 +101,7 @@ module MuscatDatePack
         output_tokens: message.tokens.output,
         thinking_tokens: message.tokens.thinking,
         roles: chat.messages.map(&:role),
+      # endregion: message-content
         notes: notes
       )
     end

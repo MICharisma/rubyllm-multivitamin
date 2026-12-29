@@ -1,0 +1,72 @@
+{
+  "title": "Double Bluff citations off",
+  "source": "citations_off.rb",
+  "steps": [
+    {
+      "label": "Enable citation requests",
+      "api": "with_citations",
+      "regions": [
+        {
+          "name": "with-citations",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Catch an attempt to clear the flag with nil",
+      "api": "ArgumentError",
+      "regions": [
+        {
+          "name": "argumenterror",
+          "role": "primary"
+        },
+        {
+          "name": "with-citations",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Turn it off explicitly",
+      "api": "with_citations",
+      "regions": [
+        {
+          "name": "with-citations-3",
+          "role": "primary"
+        },
+        {
+          "name": "argumenterror",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Run the web search anyway",
+      "api": "with_provider_tools",
+      "regions": [
+        {
+          "name": "with-provider-tools",
+          "role": "primary"
+        },
+        {
+          "name": "with-citations-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the flag with citations supplied by the provider",
+      "api": "citations",
+      "regions": [
+        {
+          "name": "citations",
+          "role": "primary"
+        },
+        {
+          "name": "with-provider-tools",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

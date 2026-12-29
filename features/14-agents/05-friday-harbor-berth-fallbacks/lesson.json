@@ -1,0 +1,58 @@
+{
+  "title": "Friday Harbor berth fallbacks",
+  "source": "berth_fallbacks.rb",
+  "steps": [
+    {
+      "label": "Give the berth clerk an unlisted first choice",
+      "api": "model",
+      "regions": [
+        {
+          "name": "model",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Compare default and expanded fallback rules",
+      "api": "BadRequestError",
+      "regions": [
+        {
+          "name": "badrequesterror",
+          "role": "primary"
+        },
+        {
+          "name": "model",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Drop the optional keyword when no exception list is given",
+      "api": "fallbacks",
+      "regions": [
+        {
+          "name": "fallbacks",
+          "role": "primary"
+        },
+        {
+          "name": "badrequesterror",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Preserve either a berth answer or the original failure",
+      "api": "Attempt.new",
+      "regions": [
+        {
+          "name": "attempt-new",
+          "role": "primary"
+        },
+        {
+          "name": "fallbacks",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

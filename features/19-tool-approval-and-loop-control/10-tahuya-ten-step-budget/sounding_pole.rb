@@ -8,10 +8,7 @@
 # - After ten steps the transcript is still valid. complete? is false.
 #   Calling step again resumes where the budget stopped.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module TahuyaTenStepBudget
   class SoundingPole < RubyLLM::Tool
@@ -71,26 +68,40 @@ module TahuyaTenStepBudget
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
       chat.with_tools(SoundingPole)
 
+      # region: lambda
+      # focus: lambda
+      advance = lambda do
+        chat.with_tool_options(choice: SoundingPole) unless chat.messages.last&.tool_call?
+        chat.step
+      end
+      # endregion: lambda
+      # region: times
+      # focus: times
       chat.ask_later(SPIT_QUESTION)
       steps = 0
       BUDGET.times do
         break if chat.complete? || chat.waiting?
 
-        chat.with_tool_options(choice: SoundingPole) unless chat.messages.last&.tool_call?
-        chat.step
+        advance.call
         steps += 1
       end
+      # endregion: times
 
+      # region: count
+      # focus: count
       marks = SoundingPole.mark
       settled = chat.complete?
       tool_count = chat.messages.count { |message| message.role == :tool }
+      # endregion: count
 
+      # region: proc-call
+      # focus: advance.call
       4.times do
         break if SoundingPole.mark > marks || chat.complete? || chat.waiting?
 
-        chat.with_tool_options(choice: SoundingPole) unless chat.messages.last&.tool_call?
-        chat.step
+        advance.call
       end
+      # endregion: proc-call
 
       Result.new(
         steps: steps,
@@ -106,15 +117,7 @@ module TahuyaTenStepBudget
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

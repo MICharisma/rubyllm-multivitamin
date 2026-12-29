@@ -9,6 +9,8 @@ class CanberraMintBlankExpiryTest < Minitest::Test
 
   def test_the_blank_is_not_expired_yet
     result = nil
+    # region: time-stub
+    # focus: Time.stub
     # The recorded upload expires at a fixed moment (2026-10-16 17:37 UTC).
     # Pin the clock to half an hour before that so the test keeps passing.
     recorded_open = Time.at(1_792_153_023 - 1800)
@@ -17,10 +19,14 @@ class CanberraMintBlankExpiryTest < Minitest::Test
         result = CanberraMintBlank::MintBlank.conduct
       end
     end
+    # endregion: time-stub
 
+    # region: refute
+    # focus: refute
     assert_match(/\Afile-/, result.file_id)
     refute result.expired
     assert_instance_of Time, result.expires_at
+    # endregion: refute
   end
 
   def test_cassette_does_not_carry_a_live_key

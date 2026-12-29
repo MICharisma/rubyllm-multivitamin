@@ -1,0 +1,58 @@
+{
+  "title": "Zanzibar dhow manifest",
+  "source": "dhow_manifest.rb",
+  "steps": [
+    {
+      "label": "Give the loading clerk an actual hold capacity",
+      "api": "CargoHold.new",
+      "regions": [
+        {
+          "name": "cargohold-new",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Register a ledger class beside the configured hold",
+      "api": "with_tools",
+      "regions": [
+        {
+          "name": "with-tools",
+          "role": "primary"
+        },
+        {
+          "name": "cargohold-new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Estimate the entire loading request with both tools",
+      "api": "count_tokens",
+      "regions": [
+        {
+          "name": "count-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "with-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the tool inventory and whether the estimate performed any reads",
+      "api": "each_with_object",
+      "regions": [
+        {
+          "name": "each-with-object",
+          "role": "primary"
+        },
+        {
+          "name": "count-tokens",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

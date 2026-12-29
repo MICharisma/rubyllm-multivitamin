@@ -1,0 +1,72 @@
+{
+  "title": "Machu Picchu terrace desk",
+  "source": "terrace_desk.rb",
+  "steps": [
+    {
+      "label": "Reserve one hundred tokens for output",
+      "api": "INPUT_CEILING",
+      "regions": [
+        {
+          "name": "input-ceiling",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Count each proposed dispatch against the growing chat",
+      "api": "count_tokens",
+      "regions": [
+        {
+          "name": "count-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "input-ceiling",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record the decision and stop at the first overflow",
+      "api": "break",
+      "regions": [
+        {
+          "name": "break",
+          "role": "primary"
+        },
+        {
+          "name": "count-tokens",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Stage and complete only the accepted turns",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        },
+        {
+          "name": "break",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that the rejected backlog never incurred usage",
+      "api": "usage_entries",
+      "regions": [
+        {
+          "name": "usage-entries",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

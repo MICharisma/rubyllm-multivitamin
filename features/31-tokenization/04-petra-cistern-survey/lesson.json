@@ -1,0 +1,44 @@
+{
+  "title": "Petra cistern survey",
+  "source": "cistern_survey.rb",
+  "steps": [
+    {
+      "label": "Restore Nadia’s measurement and the acknowledgement",
+      "api": "add_message",
+      "regions": [
+        {
+          "name": "add-message",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Form the next question from the survey record",
+      "api": "pattern matching",
+      "regions": [
+        {
+          "name": "pattern-matching",
+          "role": "primary"
+        },
+        {
+          "name": "add-message",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare history snapshots around the estimate",
+      "api": "count_tokens",
+      "regions": [
+        {
+          "name": "count-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "pattern-matching",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

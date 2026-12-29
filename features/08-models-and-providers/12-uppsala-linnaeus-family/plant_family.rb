@@ -33,11 +33,22 @@ module UppsalaLinnaeus
     def self.conduct
       configure
 
+      # region: by-family
+      # focus: by_family
       family = RubyLLM.models.by_family("claude-sonnet")
+      # endregion: by-family
+      # region: select
+      # focus: select
       substring = RubyLLM.models.all.select { |model| model.id.include?("sonnet") }
       outside = substring.reject { |model| model.family == "claude-sonnet" }
+      # endregion: select
+      # region: find
+      # focus: find
       anthropic = family.all.find { |model| model.provider == "anthropic" }
+      # endregion: find
 
+      # region: argumenterror
+      # focus: ArgumentError
       block_find_error = nil
       block_find_message = nil
       begin
@@ -45,6 +56,7 @@ module UppsalaLinnaeus
       rescue ArgumentError => error
         block_find_error = error.class.name
         block_find_message = error.message
+      # endregion: argumenterror
       end
 
       Result.new(

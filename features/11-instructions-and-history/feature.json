@@ -1,0 +1,23 @@
+{
+  "feature": "instructions-and-history",
+  "title": "Instructions and history",
+  "covers": [
+    "with_instructions",
+    "ask",
+    "messages",
+    "filter_map",
+    "map",
+    "reverse_each",
+    "any?",
+    "messages=",
+    "with_temperature",
+    "temperature",
+    "find",
+    "length",
+    "select",
+    "pattern matching",
+    "content",
+    "add_message",
+    "roles"
+  ]
+}

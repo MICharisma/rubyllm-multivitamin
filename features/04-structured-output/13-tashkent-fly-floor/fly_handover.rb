@@ -29,6 +29,8 @@ module TashkentFlyFloor
     title "fly_handover"
     description "Overnight handover for the Alisher Navoi fly floor"
 
+    # region: array
+    # focus: array
     object :curtain, description: "Low fly from the question" do
       string :low_clock, description: "Clock time of the low fly"
       number :low_height_m, description: "Metres of fly remaining"
@@ -40,6 +42,7 @@ module TashkentFlyFloor
         string :leaves, description: "Clock time that company can leave, or holding when it cannot"
       end
     end
+    # endregion: array
 
     object :fly_crew, description: "From the costume cabinet tool, not from guesswork" do
       string :cabinet, enum: %w[shut open]
@@ -98,27 +101,39 @@ module TashkentFlyFloor
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tools
+      # focus: with_tools
       chat.with_tools(CostumeCabinetLatch)
       chat.with_tool_options(choice: CostumeCabinetLatch)
       chat.with_schema(FlyHandover)
+      # endregion: with-tools
 
+      # region: ask
+      # focus: ask
       first = chat.ask(HANDOVER_QUESTION)
       second = chat.ask(STING_QUESTION)
       tool_message = chat.messages.find { |message| message.role == :tool }
+      # endregion: ask
 
+      # region: json-generate
+      # focus: JSON.generate
       judgment = DeckCall.judge(<<~TEXT.strip)
         Now is 07:10 at the Alisher Navoi Theatre. A company needs 6.0 m of fly to leave the deck.
         #{JSON.generate(second.parsed)}
       TEXT
+      # endregion: json-generate
 
       Result.new(
         first: first.parsed,
         second: second.parsed,
         roles: chat.messages.map(&:role),
         tool_content: tool_message&.content,
+        # region: probabilities
+        # focus: probabilities
         deck_clear: judgment.deck_clear.probability,
         company: judgment.company.choice,
         company_probabilities: judgment.company.probabilities
+        # endregion: probabilities
       )
     end
 

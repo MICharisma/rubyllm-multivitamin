@@ -40,12 +40,15 @@ module AlexandriaPapyrusReject
     title "papyrus_notice"
     description "One Alexandria papyrus correction"
 
+    # region: any-of
+    # focus: any_of
     string :shelfmark, description: "The papyrus the notice names"
     string :notice, description: "Notice number"
     any_of :findspot, description: "Findspot if the notice gives one, otherwise null" do
       string
       null
     end
+    # endregion: any-of
   end
 
   class NoticeDesk
@@ -72,12 +75,15 @@ module AlexandriaPapyrusReject
       keyword_init: true
     )
 
+    # region: missingshelfmark
+    # focus: MissingShelfmark
     def self.accept_notice(notice)
       shelfmark = notice["shelfmark"].to_s.strip
       raise MissingShelfmark, "The notice dropped the shelfmark" if shelfmark.empty?
 
       notice
     end
+    # endregion: missingshelfmark
 
     def self.conduct
       configure
@@ -88,21 +94,30 @@ module AlexandriaPapyrusReject
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
 
       rejection = nil
+      # region: rescue
+      # focus: rescue
       chat.with_schema(BROKEN_SCHEMA)
       begin
         chat.ask(BROKEN_QUESTION)
       rescue RubyLLM::Error => error
         rejection = error
       end
+      # endregion: rescue
 
+      # region: with-schema
+      # focus: with_schema
       chat.with_schema(PapyrusNotice)
       answer = chat.ask(NOTICE)
       accept_notice(answer.parsed)
+      # endregion: with-schema
 
+      # region: parsed
+      # focus: parsed
       Result.new(
         rejection_class: rejection&.class,
         rejection_message: rejection&.message,
         parsed: answer.parsed,
+      # endregion: parsed
         roles: chat.messages.map(&:role),
         finish: answer.finish_reason
       )

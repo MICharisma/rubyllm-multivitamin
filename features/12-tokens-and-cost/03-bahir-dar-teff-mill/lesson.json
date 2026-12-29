@@ -1,0 +1,44 @@
+{
+  "title": "Bahir Dar teff-mill totals",
+  "source": "teff_mill.rb",
+  "steps": [
+    {
+      "label": "Ask the mill count and gate questions in sequence",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Record input for each turn",
+      "api": "tokens",
+      "regions": [
+        {
+          "name": "tokens",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare with usage and cost for the whole chat",
+      "api": "Chat#tokens",
+      "regions": [
+        {
+          "name": "chat-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "tokens",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

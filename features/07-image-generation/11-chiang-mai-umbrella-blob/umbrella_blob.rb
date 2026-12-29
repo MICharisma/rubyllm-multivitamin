@@ -6,11 +6,8 @@
 # - Image#to_blob returns the same bytes save writes.
 # - Both decode inline Base64. Neither GETs a URL on this model.
 
-require "logger"
-require "ruby_llm"
 require "tmpdir"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module ChiangMaiUmbrellaBlob
   # The workshop clerk at Bo Sang writes the lotus-umbrella plate to a
@@ -27,27 +24,30 @@ module ChiangMaiUmbrellaBlob
 
     def self.conduct
       configure
+      # region: to-blob
+      # focus: to_blob
       image = RubyLLM.paint(PROMPT, **Multivitamin::Models.image_paint)
       blob = image.to_blob
-      path = File.join(Dir.mktmpdir("chiang-mai-umbrella-"), "lotus.png")
-      image.save(path)
+      # endregion: to-blob
+      # region: dir-mktmpdir
+      # focus: Dir.mktmpdir
+      Dir.mktmpdir("chiang-mai-umbrella-") do |dir|
+        path = File.join(dir, "lotus.png")
+        image.save(path)
+      # endregion: dir-mktmpdir
 
-      Result.new(
-        blob: blob,
-        file_bytes: File.binread(path),
-        magic: blob.byteslice(0, 8)
-      )
-    end
-
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
+        # region: file-binread
+        # focus: File.binread
+        Result.new(
+          blob: blob,
+          file_bytes: File.binread(path),
+          magic: blob.byteslice(0, 8)
+        )
+        # endregion: file-binread
       end
     end
+
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

@@ -7,16 +7,16 @@
 # - The model has to be one that accepts audio. gpt-4.1-mini does not.
 # - The recording stays on the user message as an Attachment.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module BamakoNgoniCall
   # Amadou phones the booth from Studio BKO. The clerk logs the call from
   # the recording, not from memory.
   class NgoniCall
+    # region: file-expand-path
+    # focus: File.expand_path
     RECORDING = File.expand_path("ngoni-call.mp3", __dir__)
+    # endregion: file-expand-path
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the booth clerk at Studio BKO in Bamako.
@@ -31,14 +31,23 @@ module BamakoNgoniCall
     def self.conduct
       configure
       chat = open_chat
+      # region: ask
+      # focus: with:
       chat.with_instructions(INSTRUCTIONS)
       log_line = chat.ask(CALL_QUESTION, with: RECORDING)
+      # endregion: ask
+      # region: chat-messages
+      # focus: chat.messages
       user = chat.messages.find { |message| message.role == :user }
+      # endregion: chat-messages
 
+      # region: attachments
+      # focus: attachments
       Result.new(
         log_line: log_line.content,
         roles: chat.messages.map(&:role),
         attachment_type: user.attachments.first&.type,
+      # endregion: attachments
         finish: log_line.finish_reason,
         input_tokens: log_line.tokens.input,
         cost: log_line.cost.total
@@ -52,15 +61,7 @@ module BamakoNgoniCall
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

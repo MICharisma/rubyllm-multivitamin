@@ -39,21 +39,29 @@ module ParamariboPantryKey
 
     Result = Struct.new(
       :assignment,
-      :spare_key,
-      :working_key,
-      :global_key,
+      :spare_uses_copy,
+      :working_inherited,
+      :global_unchanged,
       :spare_matches_global,
       keyword_init: true
     )
 
     def self.conduct
       configure
+      # region: rubyllm-config
+      # focus: RubyLLM.config
       global_key = RubyLLM.config.openrouter_api_key
+      # endregion: rubyllm-config
 
+      # region: rubyllm-context
+      # focus: RubyLLM.context
       spare = RubyLLM.context do |config|
         config.openrouter_api_key = SPARE_KEY
       end
+      # endregion: rubyllm-context
 
+      # region: rubyllm-context-3
+      # focus: RubyLLM.context
       working = RubyLLM.context do |config|
         config.openrouter_app_name = "Auntie Meena courtyard kitchen"
         config.openrouter_app_url = "https://www.paramaribo.gov.sr/"
@@ -62,14 +70,18 @@ module ParamariboPantryKey
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       assignment = chat.ask(BOARD_QUESTION)
+      # endregion: rubyllm-context-3
 
+      # region: expression
+      # focus: ==
       Result.new(
         assignment: assignment.content,
-        spare_key: spare.config.openrouter_api_key,
-        working_key: working.config.openrouter_api_key,
-        global_key: RubyLLM.config.openrouter_api_key,
+        spare_uses_copy: spare.config.openrouter_api_key == SPARE_KEY,
+        working_inherited: working.config.openrouter_api_key == global_key,
+        global_unchanged: RubyLLM.config.openrouter_api_key == global_key,
         spare_matches_global: spare.config.openrouter_api_key == global_key
       )
+      # endregion: expression
     end
 
     def self.open_chat(context)

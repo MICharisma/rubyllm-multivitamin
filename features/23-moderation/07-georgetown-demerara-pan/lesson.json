@@ -1,0 +1,44 @@
+{
+  "title": "Georgetown demerara pan",
+  "source": "demerara_pan.rb",
+  "steps": [
+    {
+      "label": "Read the boiling-pan caption",
+      "api": "heredoc",
+      "regions": [
+        {
+          "name": "heredoc",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Submit the caption and pan photograph together",
+      "api": "RubyLLM.moderate",
+      "regions": [
+        {
+          "name": "rubyllm-moderate",
+          "role": "primary"
+        },
+        {
+          "name": "heredoc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the combined verdict",
+      "api": "flagged_categories",
+      "regions": [
+        {
+          "name": "flagged-categories",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-moderate",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

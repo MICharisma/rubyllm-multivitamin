@@ -1,0 +1,58 @@
+{
+  "title": "Meteora icon price",
+  "source": "icon_price.rb",
+  "steps": [
+    {
+      "label": "Inspect input prices across the icon workshop",
+      "api": "image_models",
+      "regions": [
+        {
+          "name": "image-models",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pick one model for a price check",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "image-models",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Request an unknown price kind and catch the error",
+      "api": "price",
+      "regions": [
+        {
+          "name": "price",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep valid prices beside the refusal",
+      "api": "price",
+      "regions": [
+        {
+          "name": "price-4",
+          "role": "primary"
+        },
+        {
+          "name": "price",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -7,10 +7,7 @@
 # - Joining those deltas equals message.thinking.text.
 # - Spoken content still arrives on chunk.content.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module ShillongBambooSplit
   class BambooSplit
@@ -34,37 +31,41 @@ module ShillongBambooSplit
     def self.conduct
       configure
       chat = open_chat
+      # region: with-thinking
+      # focus: with_thinking
       chat.with_thinking(effort: :medium, display: :summarized)
       chat.with_instructions(INSTRUCTIONS)
+      # endregion: with-thinking
+      # region: ask
+      # focus: ask
       thinking_pieces = []
       spoken_pieces = []
       brief = chat.ask(BOARD) do |chunk|
         piece = chunk.thinking&.text.to_s
         thinking_pieces << piece unless piece.empty?
+      # endregion: ask
+        # region: content
+        # focus: content
         spoken = chunk.content.to_s
         spoken_pieces << spoken unless spoken.empty?
       end
+        # endregion: content
       Result.new(
+        # region: thinking
+        # focus: thinking
         brief: brief.content,
         thinking_text: brief.thinking&.text,
         thinking_pieces: thinking_pieces,
         spoken_pieces: spoken_pieces
       )
+        # endregion: thinking
     end
 
     def self.open_chat
       RubyLLM.chat(model: Multivitamin::Models::OPENAI_REASONING, provider: :openai)
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

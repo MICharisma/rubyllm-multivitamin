@@ -17,7 +17,10 @@ module CebuPinaInvoice
   # The embroidery shop asks twice about one invoice. The second question
   # does not attach the PDF again.
   class PinaInvoice
+    # region: file-expand-path
+    # focus: File.expand_path
     INVOICE = File.expand_path("pina-invoice.pdf", __dir__)
+    # endregion: file-expand-path
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the clerk at a Cebu piña embroidery shop.
@@ -40,18 +43,27 @@ module CebuPinaInvoice
     def self.conduct
       configure
       chat = open_chat
+      # region: ask
+      # focus: ask
       chat.with_instructions(INSTRUCTIONS)
       bolt = chat.ask(BOLT_QUESTION, with: INVOICE)
       metres = chat.ask(METRES_QUESTION)
+      # endregion: ask
+      # region: attachments
+      # focus: attachments
       users = chat.messages.select { |message| message.role == :user }
       invoice = users.first.attachments.first
+      # endregion: attachments
 
+      # region: byte-size
+      # focus: byte_size
       Result.new(
         bolt: bolt.content,
         metres: metres.content,
         attachment_counts: users.map { |message| message.attachments.length },
         byte_size: invoice.byte_size,
         finish: metres.finish_reason,
+      # endregion: byte-size
         cost: metres.cost.total
       )
     end

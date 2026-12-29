@@ -36,28 +36,43 @@ module WellingtonCableCarBatch
   end
 
   class CableJob < Multivitamin::DurableJob
+    # region: step
+    # focus: step
     def perform(watch_id)
       watch = CableKeeper.find(watch_id)
       watch.step
       self.class.perform_later(watch_id) unless watch.complete? || watch.waiting?
     end
+    # endregion: step
   end
 
   def self.conduct
     prepare!(provider: :openrouter, model: Multivitamin::Models::CHAT)
+    # region: zip
+    # focus: zip
     stops = ["Kelburn", "Lambton"]
     crews = ["Moana at 08:50", "Wiremu at 09:05"]
     ids = stops.zip(crews).lazy.map do |stop, crew|
       CableKeeper.create!.tap { _1.ask_later("Wellington card: #{stop} opens for #{crew}.") }.id
     end.take(2).to_a
+    # endregion: zip
+    # region: perform-later
+    # focus: perform_later
     ids.each { CableJob.perform_later(_1) }
     jobs = Multivitamin::Durable.drain
+    # endregion: perform-later
+    # region: filter-map
+    # focus: filter_map
     completed = ids.filter_map do |watch_id|
       watch = CableKeeper.find(watch_id)
       watch.watch_entries.last.content if watch.complete?
     end
+    # endregion: filter-map
+    # region: sum
+    # focus: sum
     { jobs: jobs, briefs: completed, assistant_count: ids.sum { WatchLog.find(_1).watch_entries.where(role: :assistant).count },
       provider: CableKeeper.find(ids.first).provider }
+    # endregion: sum
   end
 end
 

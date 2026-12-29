@@ -1,0 +1,72 @@
+{
+  "title": "Macau fuse-house shift reset",
+  "source": "shift_reset.rb",
+  "steps": [
+    {
+      "label": "Take the night shift’s fuse reading",
+      "api": "with_instructions",
+      "regions": [
+        {
+          "name": "with-instructions",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Reset the entire transcript",
+      "api": "messages=",
+      "regions": [
+        {
+          "name": "messages",
+          "role": "primary"
+        },
+        {
+          "name": "with-instructions",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Start again with morning orders alone",
+      "api": "with_instructions",
+      "regions": [
+        {
+          "name": "with-instructions-3",
+          "role": "primary"
+        },
+        {
+          "name": "messages",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask for the first morning reading",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-instructions-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare both finish reasons with the new transcript",
+      "api": "roles",
+      "regions": [
+        {
+          "name": "roles",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

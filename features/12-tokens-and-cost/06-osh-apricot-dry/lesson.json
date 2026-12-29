@@ -1,0 +1,44 @@
+{
+  "title": "Osh apricot-dry cache and thinking",
+  "source": "apricot_dry.rb",
+  "steps": [
+    {
+      "label": "Read the drying card",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Separate cache reads, writes and thinking tokens",
+      "api": "cache_read",
+      "regions": [
+        {
+          "name": "cache-read",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which counters the provider left unspecified",
+      "api": "nil?",
+      "regions": [
+        {
+          "name": "nil",
+          "role": "primary"
+        },
+        {
+          "name": "cache-read",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

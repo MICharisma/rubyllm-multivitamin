@@ -1,0 +1,44 @@
+{
+  "title": "Diamond Point web search hail",
+  "source": "diamond_search.rb",
+  "steps": [
+    {
+      "label": "Give the Diamond Point clerk web search",
+      "api": "with_provider_tools",
+      "regions": [
+        {
+          "name": "with-provider-tools",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Collect cited URLs and inspect the citation type",
+      "api": "citations",
+      "regions": [
+        {
+          "name": "citations",
+          "role": "primary"
+        },
+        {
+          "name": "with-provider-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the calls with the provider’s search counter",
+      "api": "server_tool_calls",
+      "regions": [
+        {
+          "name": "server-tool-calls",
+          "role": "primary"
+        },
+        {
+          "name": "citations",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

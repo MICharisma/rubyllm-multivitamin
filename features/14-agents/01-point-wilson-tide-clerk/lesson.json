@@ -1,0 +1,58 @@
+{
+  "title": "Point Wilson tide clerk",
+  "source": "tide_clerk.rb",
+  "steps": [
+    {
+      "label": "Give the tide clerk a declared model",
+      "api": "RubyLLM::Agent",
+      "regions": [
+        {
+          "name": "rubyllm-agent",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pass only model options into the new clerk",
+      "api": "slice",
+      "regions": [
+        {
+          "name": "slice",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-agent",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask about the board and then the lens on one agent",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "slice",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check both turns against the class declaration",
+      "api": "messages",
+      "regions": [
+        {
+          "name": "messages",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

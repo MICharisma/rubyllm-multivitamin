@@ -1,6 +1,8 @@
 # Durable agents and Rails · 09 · Venice tide gate
 
-Raw record find has history; Agent.find also restores the tools needed to execute it.
+A restoration barge is waiting at the Arsenale. The saved watch contains a
+call to read the tide staff. Open it twice and see which object knows how to
+carry out the call.
 
 **What it teaches**
 

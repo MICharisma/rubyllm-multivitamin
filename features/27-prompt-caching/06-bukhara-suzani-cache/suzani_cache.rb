@@ -7,10 +7,7 @@
 # - OpenAI answers RubyLLM::Error before any HTTP call.
 # - There is no cassette file. cache.renew is the same family.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module BukharaSuzaniCache
   class SuzaniCache
@@ -26,28 +23,29 @@ module BukharaSuzaniCache
 
       error = nil
       begin
+        # region: rubyllm-cache
+        # focus: RubyLLM.cache
         RubyLLM.cache(
           POLICY,
           model: Multivitamin::Models::OPENAI_CHAT,
           provider: :openai,
+        # endregion: rubyllm-cache
+          # region: ttl
+          # focus: ttl
           ttl: 3600
         )
+          # endregion: ttl
+      # region: rubyllm-error
+      # focus: RubyLLM::Error
       rescue RubyLLM::Error => raised
         error = raised
       end
 
       Result.new(error: error, message: error&.message)
+      # endregion: rubyllm-error
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

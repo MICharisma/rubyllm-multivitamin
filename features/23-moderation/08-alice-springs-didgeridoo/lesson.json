@@ -1,0 +1,44 @@
+{
+  "title": "Alice Springs didgeridoo",
+  "source": "didgeridoo_tape.rb",
+  "steps": [
+    {
+      "label": "Inspect the file before screening",
+      "api": "Attachment.new",
+      "regions": [
+        {
+          "name": "attachment-new",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Capture the unsupported tape error",
+      "api": "RubyLLM.moderate",
+      "regions": [
+        {
+          "name": "rubyllm-moderate",
+          "role": "primary"
+        },
+        {
+          "name": "attachment-new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Connect the input type to the exception",
+      "api": "mime_type",
+      "regions": [
+        {
+          "name": "mime-type",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-moderate",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

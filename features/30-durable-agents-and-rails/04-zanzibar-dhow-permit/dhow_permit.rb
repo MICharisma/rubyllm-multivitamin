@@ -52,22 +52,34 @@ module ZanzibarDhowPermit
 
   def self.conduct
     prepare!
+    # region: perform-later
+    # focus: perform_later
     watch = HarbourKeeper.create!.with_temperature(0.1)
     watch.ask_later("Mwangaza is ready at the dhow steps. Request the 17:40 permit.")
     CompleteJob.perform_later(watch.id)
     Multivitamin::Durable.drain
+    # endregion: perform-later
+    # region: pending-approvals
+    # focus: pending_approvals
     parked = HarbourKeeper.find(watch.id)
     pending = parked.pending_approvals.first
     before_roles = parked.watch_entries.map { _1.role.to_sym }
+    # endregion: pending-approvals
+    # region: approve
+    # focus: approve
     authorize = ->(watch_id, call_id) do
       WatchLog.find(watch_id).approve(call_id)
       CompleteJob.perform_later(watch_id)
     end
+    # endregion: approve
+    # region: reload
+    # focus: reload
     authorize.call(watch.id, pending.tool_call_id)
     Multivitamin::Durable.drain
     { parked: before_roles, approval: pending.reload.approval,
       brief: HarbourKeeper.find(watch.id).watch_entries.last.content,
       results: RubyLLM::ActiveRecord::ToolCall.where.not(result_id: nil).count }
+    # endregion: reload
   end
 end
 

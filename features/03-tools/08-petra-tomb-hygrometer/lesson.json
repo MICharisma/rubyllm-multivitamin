@@ -1,0 +1,58 @@
+{
+  "title": "Petra tomb hygrometer",
+  "source": "tomb_glass.rb",
+  "steps": [
+    {
+      "label": "Interrupt a reading when the glass comes loose",
+      "api": "raise",
+      "regions": [
+        {
+          "name": "raise",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Require the hygrometer",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "raise",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Catch the broken gauge outside the chat",
+      "api": "rescue",
+      "regions": [
+        {
+          "name": "rescue",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Look for the request even when execution failed",
+      "api": "tool_call?",
+      "regions": [
+        {
+          "name": "tool-call",
+          "role": "primary"
+        },
+        {
+          "name": "rescue",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

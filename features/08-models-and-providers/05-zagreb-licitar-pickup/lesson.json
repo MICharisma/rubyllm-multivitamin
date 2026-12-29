@@ -1,0 +1,58 @@
+{
+  "title": "Zagreb licitar pickup switch",
+  "source": "pickup_switch.rb",
+  "steps": [
+    {
+      "label": "Let the opening clerk handle pickup",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Change the clerk on the same conversation",
+      "api": "with_model",
+      "regions": [
+        {
+          "name": "with-model",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask the relief about coffee",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask-3",
+          "role": "primary"
+        },
+        {
+          "name": "with-model",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare both response IDs with the current chat",
+      "api": "Message#model",
+      "regions": [
+        {
+          "name": "message-model",
+          "role": "primary"
+        },
+        {
+          "name": "ask-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

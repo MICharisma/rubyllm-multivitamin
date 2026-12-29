@@ -1,0 +1,72 @@
+{
+  "title": "Valencia Fallas commission board",
+  "source": "commission_board.rb",
+  "steps": [
+    {
+      "label": "Start with all chat models",
+      "api": "chat_models",
+      "regions": [
+        {
+          "name": "chat-models",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Narrow the Fallas shortlist to one provider",
+      "api": "by_provider",
+      "regions": [
+        {
+          "name": "by-provider",
+          "role": "primary"
+        },
+        {
+          "name": "chat-models",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep known context lengths",
+      "api": "filter_map",
+      "regions": [
+        {
+          "name": "filter-map",
+          "role": "primary"
+        },
+        {
+          "name": "by-provider",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Resolve a particular clerk by provider",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "filter-map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare that window with the missing-window count",
+      "api": "context_window",
+      "regions": [
+        {
+          "name": "context-window",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -39,8 +39,11 @@ module UlaanbaatarCashmereChant
     def self.conduct(tape)
       configure
 
+      # region: to-a
+      # focus: to_a
       board = new
       pieces = board.each_bid(tape).to_a
+      # endregion: to-a
       Result.new(
         speech: board.chant.content,
         pieces: pieces,
@@ -49,21 +52,30 @@ module UlaanbaatarCashmereChant
       )
     end
 
+    # region: enum-for
+    # focus: enum_for
     def each_bid(tape)
       return enum_for(:each_bid, tape) unless block_given?
+    # endregion: enum-for
 
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
 
+      # region: ask
+      # focus: ask
       @chant = chat.ask(SHEET_QUESTION) do |chunk|
         piece = chunk.content.to_s
         next if piece.empty?
+      # endregion: ask
 
+        # region: yield
+        # focus: yield
         tape.write(piece)
         yield piece
       end
+        # endregion: yield
     end
 
     def open_chat

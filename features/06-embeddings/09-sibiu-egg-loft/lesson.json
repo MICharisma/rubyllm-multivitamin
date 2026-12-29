@@ -1,0 +1,58 @@
+{
+  "title": "Sibiu painted-egg loft",
+  "source": "egg_humidity.rb",
+  "steps": [
+    {
+      "label": "Split out the query, paraphrase and crane note",
+      "api": "vectors",
+      "regions": [
+        {
+          "name": "vectors",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Bind the query to the cosine method",
+      "api": "curry",
+      "regions": [
+        {
+          "name": "curry",
+          "role": "primary"
+        },
+        {
+          "name": "vectors",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Score both candidates with that bound function",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "curry",
+          "role": "setup"
+        },
+        {
+          "name": "result-new",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Compare the scores in their original order",
+      "api": "Result.new",
+      "regions": [
+        {
+          "name": "result-new",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

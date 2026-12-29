@@ -1,0 +1,72 @@
+{
+  "title": "Hotan jade pebble",
+  "source": "jade.rb",
+  "steps": [
+    {
+      "label": "Set one allowance for both jade clerks",
+      "api": "BUDGET",
+      "regions": [
+        {
+          "name": "budget",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Try that budget with the OpenAI model",
+      "api": "with_thinking",
+      "regions": [
+        {
+          "name": "with-thinking",
+          "role": "primary"
+        },
+        {
+          "name": "budget",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask through OpenRouter with the same limit",
+      "api": "with_thinking",
+      "regions": [
+        {
+          "name": "with-thinking-3",
+          "role": "primary"
+        },
+        {
+          "name": "budget",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pair each answer with its own setting",
+      "api": "openai_ask",
+      "regions": [
+        {
+          "name": "openai-ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-thinking-3",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the local budgets with the two recorded requests",
+      "api": "assert_includes",
+      "regions": [
+        {
+          "name": "jade_test.rb#assert-includes",
+          "role": "primary"
+        },
+        {
+          "name": "openai-ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

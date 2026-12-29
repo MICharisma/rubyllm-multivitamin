@@ -1,0 +1,72 @@
+{
+  "title": "Ibadan school-farm log",
+  "source": "farm_log.rb",
+  "steps": [
+    {
+      "label": "Point the farm log at plot entries",
+      "api": "acts_as_chat",
+      "regions": [
+        {
+          "name": "acts-as-chat",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Link each plot entry back through the same key",
+      "api": "acts_as_message",
+      "regions": [
+        {
+          "name": "acts-as-message",
+          "role": "primary"
+        },
+        {
+          "name": "acts-as-chat",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Open a log with the selected model",
+      "api": "create!",
+      "regions": [
+        {
+          "name": "create",
+          "role": "primary"
+        },
+        {
+          "name": "acts-as-message",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask about the board on the saved record",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "create",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the written roles and model association",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

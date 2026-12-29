@@ -8,10 +8,7 @@
 #   value, total, and fraction.
 # - before_tool_call and after_tool_result still fire around execute.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module DewattoProgressReports
   class LogBoomCount < RubyLLM::Tool
@@ -33,12 +30,15 @@ module DewattoProgressReports
       Four booms: 12-A alder, 12-B cedar, 12-C fir, 12-D hemlock. Stick count 186.
     TEXT
 
+    # region: progress
+    # focus: progress
     def execute
       BOOMS.each_with_index do |boom, index|
         progress "Counting #{boom} on the Dewatto reach", value: index + 1, total: BOOMS.size
       end
       CARD
     end
+    # endregion: progress
   end
 
   class BoomClerk
@@ -80,31 +80,35 @@ module DewattoProgressReports
 
       tool_arguments = nil
       callback_result = nil
-      progress_notes = []
-      fractions = []
-      values = []
-      totals = []
+      # region: before-tool-call
+      # focus: before_tool_call
+      updates = []
       chat.before_tool_call { |tool_call| tool_arguments = tool_call.arguments }
       chat.after_tool_result { |result| callback_result = result }
-      chat.after_tool_progress do |_tool_call, progress|
-        progress_notes << progress.message
-        fractions << progress.fraction
-        values << progress.value
-        totals << progress.total
-      end
+      # endregion: before-tool-call
+      # region: after-tool-progress
+      # focus: after_tool_progress
+      chat.after_tool_progress { |_tool_call, progress| updates << progress }
+      # endregion: after-tool-progress
 
+      # region: ask
+      # focus: ask
       answer = chat.ask(COUNT_QUESTION)
       tool_message = chat.messages.find { |message| message.role == :tool }
+      # endregion: ask
 
       Result.new(
         answer: answer.content,
         tool_arguments: tool_arguments,
         callback_result: callback_result,
-        progress_notes: progress_notes,
-        fractions: fractions,
-        values: values,
-        totals: totals,
+        # region: map
+        # focus: map
+        progress_notes: updates.map(&:message),
+        fractions: updates.map(&:fraction),
+        values: updates.map(&:value),
+        totals: updates.map(&:total),
         tool_content: tool_message&.content,
+        # endregion: map
         roles: chat.messages.map(&:role)
       )
     end
@@ -113,15 +117,7 @@ module DewattoProgressReports
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

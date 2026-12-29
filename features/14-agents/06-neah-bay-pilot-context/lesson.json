@@ -1,0 +1,58 @@
+{
+  "title": "Neah Bay pilot context",
+  "source": "pilot_context.rb",
+  "steps": [
+    {
+      "label": "Defer context creation until the pilot chat opens",
+      "api": "context",
+      "regions": [
+        {
+          "name": "context",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Set Alden’s attribution and timeout on a copy",
+      "api": "RubyLLM.context",
+      "regions": [
+        {
+          "name": "rubyllm-context",
+          "role": "primary"
+        },
+        {
+          "name": "context",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask the pilot for the ladder brief",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-context",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that the global timeout stayed put",
+      "api": "request_timeout",
+      "regions": [
+        {
+          "name": "request-timeout",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -8,10 +8,7 @@
 # - CancelledError inherits StandardError, not RubyLLM::Error.
 # - The assistant turn is not appended.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module NapierArtDeco
   # The facade clerk in Napier starts a spoken conservation brief and
@@ -47,34 +44,38 @@ module NapierArtDeco
       spoken = []
       error = nil
       begin
+        # region: ask
+        # focus: ask
         chat.ask(CARD_QUESTION) do |chunk|
           piece = chunk.content.to_s
           next if piece.empty?
+        # endregion: ask
 
+          # region: cancel
+          # focus: cancel
           spoken << piece
           chat.cancel if spoken.size == 2
         end
+          # endregion: cancel
+      # region: cancellederror
+      # focus: CancelledError
       rescue RubyLLM::CancelledError => raised
         error = raised
       end
+      # endregion: cancellederror
 
       Result.new(
+        # region: is-a
+        # focus: is_a?
         spoken: spoken,
         error: error,
         roles: chat.messages.map(&:role),
         is_llm_error: error.is_a?(RubyLLM::Error)
+        # endregion: is-a
       )
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 90
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 90)
   end
 end
 

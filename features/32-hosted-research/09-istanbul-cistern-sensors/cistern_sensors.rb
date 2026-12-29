@@ -9,25 +9,37 @@
 require_relative "../../../support/research"
 
 module IstanbulCisternSensors
+  # region: allowed-tools
+  # focus: allowed_tools
   ACCESS = [
     { alias: :web_search, options: {} },
     { alias: :mcp, options: { name: "learn", url: "https://learn.microsoft.com/api/mcp",
                              allowed_tools: ["microsoft_docs_search"] } }
   ].freeze
+  # endregion: allowed-tools
 
   module_function
 
   def conduct
+    # region: to-h
+    # focus: to_h
     tools = ACCESS.to_h { |entry| [entry.fetch(:alias), entry.fetch(:options)] }
+    # endregion: to-h
+    # region: provider-tools
+    # focus: provider_tools
     Multivitamin::Research.context.research_later(
       "Design a humidity-sensor archive for Istanbul's Basilica Cistern using Azure IoT. " \
       "Use Microsoft Learn for retry and retention semantics; distinguish proposed sensor placement " \
       "from heritage authority guidance. Cite both kinds of sources.",
       provider: :vertexai, agent: Multivitamin::Models::VERTEXAI_RESEARCH, provider_tools: tools
     ).wait(timeout: 600, interval: Multivitamin::Research.interval).then do |job|
+    # endregion: provider-tools
+      # region: server-tool-calls
+      # focus: server_tool_calls
       calls = job.message.server_tool_calls.filter_map { |call| call.name if call.type.end_with?("_call") }
       { report: job.message.content, calls: calls,
         agent: job.agent, sources: job.message.citations.map(&:url) }
+      # endregion: server-tool-calls
     end
   end
 end

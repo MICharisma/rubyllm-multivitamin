@@ -1,0 +1,58 @@
+{
+  "title": "Antananarivo vanilla cellar",
+  "source": "curing_note.rb",
+  "steps": [
+    {
+      "label": "Take a single note from the vanilla cellar",
+      "api": "heredoc",
+      "regions": [
+        {
+          "name": "heredoc",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Choose embedding options for the cellar",
+      "api": "Models.embed",
+      "regions": [
+        {
+          "name": "models-embed",
+          "role": "primary"
+        },
+        {
+          "name": "heredoc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the note as one string",
+      "api": "RubyLLM.embed",
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "role": "primary"
+        },
+        {
+          "name": "models-embed",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read its dense vector alongside the usage counters",
+      "api": "vectors",
+      "regions": [
+        {
+          "name": "vectors",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-embed",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

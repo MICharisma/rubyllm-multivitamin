@@ -1,0 +1,58 @@
+{
+  "title": "Ediz Hook buoy chat model",
+  "source": "buoy_chat_model.rb",
+  "steps": [
+    {
+      "label": "Route the buoy clerk through BuoyLog",
+      "api": "chat_model",
+      "regions": [
+        {
+          "name": "chat-model",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Persist a new watch log with the chosen model",
+      "api": "create!",
+      "regions": [
+        {
+          "name": "create",
+          "role": "primary"
+        },
+        {
+          "name": "chat-model",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask for the buoy card on that record",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "create",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the saved roles, model and record class",
+      "api": "persisted?",
+      "regions": [
+        {
+          "name": "persisted",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -7,10 +7,7 @@
 #   it and raises ArgumentError: gpt-4.1-mini has no off control.
 # - There is no cassette file.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module AgadezSilverCross
   class SilverCross
@@ -19,25 +16,26 @@ module AgadezSilverCross
     def self.conduct
       configure
       error = nil
+      # region: with-thinking
+      # focus: with_thinking
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
       begin
         chat.with_thinking(false)
+      # endregion: with-thinking
+        # region: thinking
+        # focus: chat.thinking
         chat.thinking
+        # endregion: thinking
+      # region: argumenterror
+      # focus: ArgumentError
       rescue ArgumentError => raised
         error = raised
       end
       Result.new(error: error, message: error&.message)
+      # endregion: argumenterror
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

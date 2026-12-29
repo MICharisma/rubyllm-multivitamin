@@ -1,0 +1,44 @@
+{
+  "title": "Ouarzazate kasbah flicker zero",
+  "source": "flicker_cost.rb",
+  "steps": [
+    {
+      "label": "Request the flicker card",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Compare the reported amount with the computed total",
+      "api": "reported_cost",
+      "regions": [
+        {
+          "name": "reported-cost",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish a zero charge from a missing charge",
+      "api": "nil?",
+      "regions": [
+        {
+          "name": "nil",
+          "role": "primary"
+        },
+        {
+          "name": "reported-cost",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

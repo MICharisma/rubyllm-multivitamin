@@ -7,10 +7,7 @@
 # - tokens.output already includes that work; do not add them.
 # - cost.thinking is nil when the registry has no separate reasoning price.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module GondarParchmentFolio
   class ParchmentFolio
@@ -35,31 +32,32 @@ module GondarParchmentFolio
     def self.conduct
       configure
       chat = open_chat
+      # region: with-thinking
+      # focus: with_thinking
       chat.with_thinking(effort: :low, display: :summarized)
       chat.with_instructions(INSTRUCTIONS)
       brief = chat.ask(BOARD)
+      # endregion: with-thinking
       Result.new(
+        # region: tokens
+        # focus: tokens
         brief: brief.content,
         thinking_tokens: brief.tokens.thinking,
         output_tokens: brief.tokens.output,
+        # endregion: tokens
+        # region: cost
+        # focus: cost
         thinking_cost: brief.cost.thinking,
         total_cost: brief.cost.total
       )
+        # endregion: cost
     end
 
     def self.open_chat
       RubyLLM.chat(model: Multivitamin::Models::OPENAI_REASONING, provider: :openai)
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

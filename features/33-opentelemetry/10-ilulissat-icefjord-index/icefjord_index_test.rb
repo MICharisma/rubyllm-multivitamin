@@ -11,12 +11,15 @@ class IlulissatIcefjordIndexTest < Minitest::Test
 
     assert_equal 3, capture.value.fetch(:vectors).size
     assert capture.value.fetch(:vectors).all? { |vector| vector.size == 3 }
+    # region: assert-empty
+    # focus: assert_empty
     assert_equal({ "embeddings" => 1 }, capture.value.fetch(:counts))
     assert_equal 0, capture.value.fetch(:after_reset)
     assert_empty capture.spans
     snapshot = capture.value.fetch(:snapshot)
     assert snapshot.frozen?
     assert_equal 1, snapshot.size
+    # endregion: assert-empty
     span = snapshot.first
     assert_equal "embeddings text-embedding-3-small", span.name
     assert_equal :client, span.kind

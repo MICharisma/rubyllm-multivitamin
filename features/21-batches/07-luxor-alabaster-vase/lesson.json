@@ -1,0 +1,44 @@
+{
+  "title": "Luxor alabaster-vase cost until complete",
+  "source": "alabaster_vase.rb",
+  "steps": [
+    {
+      "label": "Submit the alabaster card",
+      "api": "RubyLLM.batch",
+      "regions": [
+        {
+          "name": "rubyllm-batch",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Poll the job once",
+      "api": "refresh",
+      "regions": [
+        {
+          "name": "refresh",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-batch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which costs and counts are available at this stage",
+      "api": "tokens",
+      "regions": [
+        {
+          "name": "tokens",
+          "role": "primary"
+        },
+        {
+          "name": "refresh",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

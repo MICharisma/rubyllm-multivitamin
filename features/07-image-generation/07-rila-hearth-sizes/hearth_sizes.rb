@@ -7,45 +7,51 @@
 # - 1024x1024 is square. 1536x1024 is the landscape size this model lists.
 # - Each call is its own images/generations interaction.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module RilaHearthSizes
   # The kitchen at Rila Monastery wants a square plate of the hearth and
   # a landscape plate of the same hearth against the courtyard colonnade.
   class HearthSizes
+    # region: heredoc
+    # focus: SQUARE
     SQUARE = <<~TEXT.strip
       Square plate of the kitchen hearth at Rila Monastery, hanging chain and copper cauldron,
       one bay west of the courtyard well.
       Six links above the grate, andirons taut, documentary.
     TEXT
+    # endregion: heredoc
 
+    # region: heredoc-2
+    # focus: LANDSCAPE
     LANDSCAPE = <<~TEXT.strip
       Landscape plate of the same Rila kitchen hearth against the courtyard colonnade,
       Rila Monastery, Rilska valley, afternoon light from the west.
       The hearth and the colonnade in one frame. Documentary.
     TEXT
+    # endregion: heredoc-2
 
     Result = Struct.new(:square, :landscape, keyword_init: true)
 
     def self.conduct
       configure
-      square = RubyLLM.paint(SQUARE, **Multivitamin::Models.image_paint(size: "1024x1024"))
-      landscape = RubyLLM.paint(LANDSCAPE, **Multivitamin::Models.image_paint(size: "1536x1024"))
-      Result.new(square: square, landscape: landscape)
+      # region: hash
+      # focus: views
+      views = { square: [SQUARE, "1024x1024"], landscape: [LANDSCAPE, "1536x1024"] }
+      # endregion: hash
+      # region: transform-values
+      # focus: transform_values
+      plates = views.transform_values do |prompt, size|
+        RubyLLM.paint(prompt, **Multivitamin::Models.image_paint(size:))
+      end
+      # endregion: transform-values
+      # region: keyword-splat
+      # focus: **plates
+      Result.new(**plates)
+      # endregion: keyword-splat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

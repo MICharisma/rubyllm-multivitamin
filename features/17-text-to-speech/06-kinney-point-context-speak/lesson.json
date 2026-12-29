@@ -1,0 +1,58 @@
+{
+  "title": "Kinney Point context speak",
+  "source": "kinney_context.rb",
+  "steps": [
+    {
+      "label": "Give the Kinney Point desk a local speech model",
+      "api": "RubyLLM.context",
+      "regions": [
+        {
+          "name": "rubyllm-context",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Let that context choose the model",
+      "api": "speak",
+      "regions": [
+        {
+          "name": "speak",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-context",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read back the voice and type",
+      "api": "voice",
+      "regions": [
+        {
+          "name": "voice",
+          "role": "primary"
+        },
+        {
+          "name": "speak",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the local and global defaults",
+      "api": "default_speech_model",
+      "regions": [
+        {
+          "name": "default-speech-model",
+          "role": "primary"
+        },
+        {
+          "name": "voice",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

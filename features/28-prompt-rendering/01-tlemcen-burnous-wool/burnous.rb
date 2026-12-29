@@ -7,10 +7,7 @@
 # - That string is a normal with_instructions argument.
 # - Rendering is local; the cassette is the ask that uses it.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/prompts"
 
 module TlemcenBurnousWool
@@ -21,17 +18,29 @@ module TlemcenBurnousWool
 
     def self.conduct
       configure
+      # region: in-root
+      # focus: in_root
       Multivitamin::Prompts.in_root(__dir__) do
+      # endregion: in-root
+        # region: render-prompt
+        # focus: render_prompt
         rendered = RubyLLM.render_prompt(
           "burnous/instructions",
           weaver: "Yasmina",
           lot: "TLM-2026-1016-B4"
         )
+        # endregion: render-prompt
+        # region: with-instructions
+        # focus: with_instructions
         chat = open_chat
         chat.with_instructions(rendered)
         chat.with_temperature(0.2)
         brief = chat.ask(BOARD)
+        # endregion: with-instructions
+        # region: result-new
+        # focus: Result.new
         Result.new(rendered: rendered, brief: brief.content, roles: chat.messages.map(&:role))
+        # endregion: result-new
       end
     end
 
@@ -41,15 +50,7 @@ module TlemcenBurnousWool
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
 
   end
 end

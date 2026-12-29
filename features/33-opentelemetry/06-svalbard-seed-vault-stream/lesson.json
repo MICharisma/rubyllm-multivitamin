@@ -1,0 +1,72 @@
+{
+  "title": "Svalbard seed vault stream",
+  "source": "vault_stream.rb",
+  "steps": [
+    {
+      "label": "Open a stream log and a span log",
+      "api": "Tracing.capture",
+      "regions": [
+        {
+          "name": "tracing-capture",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request only the seed transfer briefing",
+      "api": "with_thinking",
+      "regions": [
+        {
+          "name": "with-thinking",
+          "role": "primary"
+        },
+        {
+          "name": "tracing-capture",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the current span during each chunk",
+      "api": "finished_spans",
+      "regions": [
+        {
+          "name": "finished-spans",
+          "role": "primary"
+        },
+        {
+          "name": "with-thinking",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reassemble Ingrid’s spoken handover",
+      "api": "filter_map",
+      "regions": [
+        {
+          "name": "filter-map",
+          "role": "primary"
+        },
+        {
+          "name": "finished-spans",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify one span finishes after the last chunk",
+      "api": "gen_ai.request.stream",
+      "regions": [
+        {
+          "name": "vault_stream_test.rb#gen-ai-request-stream",
+          "role": "primary"
+        },
+        {
+          "name": "finished-spans",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

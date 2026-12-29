@@ -14,8 +14,12 @@ module MachuPicchuTerraceDesk
   Admission = Data.define(:crew, :estimate, :accepted)
 
   class TerraceDesk
+    # region: input-ceiling
+    # focus: INPUT_CEILING
     CONTEXT_ALLOWANCE = 400
     OUTPUT_RESERVE = 100
+    INPUT_CEILING = CONTEXT_ALLOWANCE - OUTPUT_RESERVE
+    # endregion: input-ceiling
     DISPATCHES = [
       Dispatch.new(crew: "Quispe", question: "Machu Picchu board: Quispe checks drain MP-4 at 08:20. Which drain is assigned?"),
       Dispatch.new(crew: "Huamán", question: "Huamán waits below terrace MP-7 until Quispe clears MP-4 at 08:20. Who must wait?"),
@@ -31,20 +35,30 @@ module MachuPicchuTerraceDesk
         .with_max_output_tokens(OUTPUT_RESERVE)
       admissions = []
       briefs = []
+      # region: count-tokens
+      # focus: count_tokens
       DISPATCHES.each do |dispatch|
-        case dispatch
-        in Dispatch[crew:, question:]
-          estimate = chat.count_tokens(question)
-          accepted = estimate <= CONTEXT_ALLOWANCE - OUTPUT_RESERVE
-          admissions << Admission.new(crew: crew, estimate: estimate, accepted: accepted)
-          break unless accepted
+        dispatch => Dispatch[crew:, question:]
+        estimate = chat.count_tokens(question)
+      # endregion: count-tokens
+        # region: break
+        # focus: break
+        accepted = estimate <= INPUT_CEILING
+        admissions << Admission.new(crew: crew, estimate: estimate, accepted: accepted)
+        break unless accepted
+        # endregion: break
 
-          chat.ask_later(question)
-          briefs << chat.complete.content
-        end
+        # region: ask-later
+        # focus: ask_later
+        chat.ask_later(question)
+        briefs << chat.complete.content
       end
+        # endregion: ask-later
+      # region: usage-entries
+      # focus: usage_entries
       { admissions: admissions, briefs: briefs, roles: chat.messages.map(&:role),
-        input_ceiling: CONTEXT_ALLOWANCE - OUTPUT_RESERVE, usage_entries: chat.usage_entries.length }
+        input_ceiling: INPUT_CEILING, usage_entries: chat.usage_entries.length }
+      # endregion: usage-entries
     end
   end
 end

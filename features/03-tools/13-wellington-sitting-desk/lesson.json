@@ -1,0 +1,72 @@
+{
+  "title": "Wellington sitting desk",
+  "source": "sitting_desk.rb",
+  "steps": [
+    {
+      "label": "Trace which boards the clerk consults",
+      "api": "before_tool_call",
+      "regions": [
+        {
+          "name": "before-tool-call",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Require a lookup for both sitting and bell",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "before-tool-call",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Queue Aroha’s handover with a new tool",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Generate the call and run it explicitly",
+      "api": "run_tools",
+      "regions": [
+        {
+          "name": "run-tools",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the latest chit and check whether the turn is complete",
+      "api": "reverse_each",
+      "regions": [
+        {
+          "name": "reverse-each",
+          "role": "primary"
+        },
+        {
+          "name": "run-tools",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

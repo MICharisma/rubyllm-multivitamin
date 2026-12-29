@@ -7,10 +7,7 @@
 # - ask_later appends the user turn and returns the wrapped Chat.
 # - step generates once. complete? is then true. A second step is nil.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module SmithIslandWeatherLoop
   class WeatherClerk < RubyLLM::Agent
@@ -46,24 +43,39 @@ module SmithIslandWeatherLoop
 
     def self.conduct
       configure
+      # region: complete
+      # focus: complete?
       agent = open_agent
       complete_before_later = agent.complete?
+      # endregion: complete
+      # region: ask-later
+      # focus: ask_later
       later = agent.ask_later(CARD_QUESTION)
       complete_after_later = agent.complete?
+      # endregion: ask-later
+      # region: step
+      # focus: step
       step_message = agent.step
       complete_after_step = agent.complete?
+      # endregion: step
+      # region: step-4
+      # focus: step
       second_step = agent.step
+      # endregion: step-4
 
       Result.new(
         brief: step_message&.content,
         complete_before_later: complete_before_later,
         complete_after_later: complete_after_later,
         later_class: later.class.name,
+        # region: complete-5
+        # focus: complete_after_step
         step_role: step_message&.role,
         complete_after_step: complete_after_step,
         second_step: second_step,
         roles: agent.messages.map(&:role)
       )
+        # endregion: complete-5
     end
 
     def self.open_agent
@@ -75,15 +87,7 @@ module SmithIslandWeatherLoop
       agent
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

@@ -7,10 +7,7 @@
 # - Cost.aggregate sums two messages.
 # - Two tenants keep separate chat.cost totals.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module CochabambaMarketTenants
   Tenant = Struct.new(:name, keyword_init: true)
@@ -69,50 +66,51 @@ module CochabambaMarketTenants
     def self.conduct
       configure
 
-      mill_chat = nil
-      mill_message = nil
-      RubyLLM.with_usage_owner(MILL) do
-        mill_chat = open_chat
-        mill_chat.with_instructions(MILL_INSTRUCTIONS)
-        mill_chat.with_temperature(0.2)
-        mill_message = mill_chat.ask(MILL_QUESTION)
+      # region: with-usage-owner
+      # focus: with_usage_owner
+      brief = lambda do |owner, instructions, question|
+        RubyLLM.with_usage_owner(owner) do
+          chat = open_chat
+          chat.with_instructions(instructions)
+      # endregion: with-usage-owner
+          # region: ask
+          # focus: ask
+          chat.with_temperature(0.2)
+          [chat, chat.ask(question)]
+        end
       end
+          # endregion: ask
 
-      oven_chat = nil
-      oven_message = nil
-      RubyLLM.with_usage_owner(OVEN) do
-        oven_chat = open_chat
-        oven_chat.with_instructions(OVEN_INSTRUCTIONS)
-        oven_chat.with_temperature(0.2)
-        oven_message = oven_chat.ask(OVEN_QUESTION)
-      end
+      # region: proc-call
+      # focus: brief.call
+      mill_chat, mill_message = brief.call(MILL, MILL_INSTRUCTIONS, MILL_QUESTION)
+      oven_chat, oven_message = brief.call(OVEN, OVEN_INSTRUCTIONS, OVEN_QUESTION)
+      # endregion: proc-call
 
       Result.new(
         mill_brief: mill_message.content,
         oven_brief: oven_message.content,
+        # region: cost-aggregate
+        # focus: Cost.aggregate
         mill_cost: mill_chat.cost.total,
         oven_cost: oven_chat.cost.total,
         aggregated_cost: RubyLLM::Cost.aggregate([mill_message.cost, oven_message.cost]).total,
+        # endregion: cost-aggregate
         mill_input: mill_chat.tokens.input,
         oven_input: oven_chat.tokens.input,
+        # region: usage-entries
+        # focus: usage_entries
         mill_owner: mill_chat.usage_entries.map(&:owner).uniq,
         oven_owner: oven_chat.usage_entries.map(&:owner).uniq
       )
+        # endregion: usage-entries
     end
 
     def self.open_chat
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openrouter))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter)
   end
 end
 

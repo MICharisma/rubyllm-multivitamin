@@ -7,10 +7,7 @@
 # - The user message carries the long folder sheet.
 # - The answer still names the one assigned folder.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module ViennaPitSheet
   # The pit librarian at the Vienna State Opera keeps a two-line
@@ -56,18 +53,27 @@ module ViennaPitSheet
       configure
 
       chat = open_chat
+      # region: ask
+      # focus: ask
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       assignment = chat.ask(SHEET_QUESTION)
+      # endregion: ask
+      # region: find
+      # focus: find
       system_message = chat.messages.find { |message| message.role == :system }
       user_message = chat.messages.find { |message| message.role == :user }
+      # endregion: find
 
+      # region: length
+      # focus: length
       Result.new(
         assignment: assignment.content,
         system_length: system_message.content.length,
         user_length: user_message.content.length,
         roles: chat.messages.map(&:role),
         finish: assignment.finish_reason
+      # endregion: length
       )
     end
 
@@ -77,15 +83,7 @@ module ViennaPitSheet
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

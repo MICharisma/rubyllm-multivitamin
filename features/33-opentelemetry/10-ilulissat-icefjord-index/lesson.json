@@ -1,0 +1,68 @@
+{
+  "title": "Ilulissat icefjord index",
+  "source": "icefjord_index.rb",
+  "steps": [
+    {
+      "label": "Give span names a local operation label",
+      "api": "refine",
+      "regions": [
+        {
+          "name": "refine",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Batch the cleaned Icefjord notices",
+      "api": "RubyLLM.embed",
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Count operations in the exported snapshot",
+      "api": "group_by",
+      "regions": [
+        {
+          "name": "group-by",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-embed",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Empty the exporter after taking the copy",
+      "api": "reset",
+      "regions": [
+        {
+          "name": "reset",
+          "role": "primary"
+        },
+        {
+          "name": "group-by",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the saved count outlives the reset",
+      "api": "assert_empty",
+      "regions": [
+        {
+          "name": "icefjord_index_test.rb#assert-empty",
+          "role": "primary"
+        },
+        {
+          "name": "reset",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

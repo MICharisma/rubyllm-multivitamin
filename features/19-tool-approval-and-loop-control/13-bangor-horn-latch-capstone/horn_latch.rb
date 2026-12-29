@@ -9,10 +9,7 @@
 # - approve then complete sounds the horn. execute receives the ToolCall.
 # - A follow-up ask on the finished chat sends both tool results back.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module BangorHornLatchCapstone
   class PostedRangeCard < RubyLLM::Tool
@@ -48,7 +45,10 @@ module BangorHornLatchCapstone
       "sound_the_horn"
     end
 
+    # region: requires-approval
+    # focus: requires_approval
     requires_approval
+    # endregion: requires-approval
 
     def self.reset!
       @sounded = false
@@ -125,6 +125,8 @@ module BangorHornLatchCapstone
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: pending-approvals
+      # focus: pending_approvals
       chat.with_tools(PostedRangeCard, SoundTheHorn, RestrictedGateLog)
       chat.with_tool_options(choice: :required, calls: :many)
 
@@ -133,19 +135,32 @@ module BangorHornLatchCapstone
       horn_sounded_while_waiting = SoundTheHorn.sounded?
       awaiting = chat.awaiting_approval?
       pending_names = chat.pending_approvals.map(&:name)
+      # endregion: pending-approvals
 
+      # region: pendingtoolcallserror
+      # focus: PendingToolCallsError
       pending_error = nil
       begin
         chat.ask(FOLLOW_QUESTION)
       rescue RubyLLM::PendingToolCallsError => error
         pending_error = error.message
       end
+      # endregion: pendingtoolcallserror
 
-      chat.pending_approvals.each { |tool_call| chat.approve(tool_call) }
+      # region: approve
+      # focus: approve
+      chat.pending_approvals => [horn]
+      raise "Unexpected approval request" unless horn.name.to_s == SoundTheHorn.tool_name
+
+      chat.approve(horn)
       answer = chat.complete
+      # endregion: approve
 
+      # region: with-tool-options
+      # focus: :none
       chat.with_tool_options(choice: :none)
       follow = chat.ask(FOLLOW_QUESTION)
+      # endregion: with-tool-options
 
       Result.new(
         card_read_while_waiting: card_read_while_waiting,
@@ -166,15 +181,7 @@ module BangorHornLatchCapstone
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

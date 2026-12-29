@@ -8,10 +8,7 @@
 #   and the summary.
 # - The next request drops the middle notices.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module KanazawaGoldCompact
   # The loft clerk in Higashi Chaya logs three overnight notices, asks
@@ -66,22 +63,32 @@ module KanazawaGoldCompact
       configure
 
       chat = open_chat
+      # region: ask
+      # focus: ask
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       dh = chat.ask(DH_NOTICE)
       humidity = chat.ask(HUMIDITY_NOTICE)
       bench = chat.ask(BENCH_NOTICE)
+      # endregion: ask
+      # region: ask-2
+      # focus: ask
       summary = chat.ask(SUMMARY_QUESTION)
       roles_before_compact = chat.messages.map(&:role)
+      # endregion: ask-2
 
-      system = chat.messages.first
-      opening_user = chat.messages[1]
-      summary_user = chat.messages[-2]
-      summary_assistant = chat.messages[-1]
-      chat.messages = [system, opening_user, summary_user, summary_assistant]
+      # region: messages
+      # focus: messages =
+      opening = chat.messages.first(2)
+      summary_turn = chat.messages.last(2)
+      chat.messages = opening + summary_turn
+      # endregion: messages
+      # region: length
+      # focus: length
       roles_after_compact = chat.messages.map(&:role)
       kept_count = chat.messages.length
       relief = chat.ask(RELIEF_QUESTION)
+      # endregion: length
 
       Result.new(
         dh: dh.content,
@@ -89,10 +96,13 @@ module KanazawaGoldCompact
         bench: bench.content,
         summary: summary.content,
         relief: relief.content,
+        # region: map
+        # focus: map
         roles_before_compact: roles_before_compact,
         roles_after_compact: roles_after_compact,
         roles: chat.messages.map(&:role),
         kept_count: kept_count
+        # endregion: map
       )
     end
 
@@ -102,15 +112,7 @@ module KanazawaGoldCompact
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

@@ -1,0 +1,44 @@
+{
+  "title": "Tromsø aurora proxy",
+  "source": "aurora_proxy.rb",
+  "steps": [
+    {
+      "label": "Point the observatory at the model proxy",
+      "api": "RubyLLM.context",
+      "regions": [
+        {
+          "name": "rubyllm-context",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request the lens notice’s token IDs",
+      "api": "tokenize",
+      "regions": [
+        {
+          "name": "tokenize",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-context",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect neighboring pairs without losing order",
+      "api": "each_cons",
+      "regions": [
+        {
+          "name": "each-cons",
+          "role": "primary"
+        },
+        {
+          "name": "tokenize",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

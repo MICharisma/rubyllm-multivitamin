@@ -1,0 +1,58 @@
+{
+  "title": "Addis Ababa coffee-auction chalkboard",
+  "source": "auction_board.rb",
+  "steps": [
+    {
+      "label": "Read the posted coffee lots",
+      "api": "heredoc",
+      "regions": [
+        {
+          "name": "heredoc",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Return the board without arguments",
+      "api": "execute",
+      "regions": [
+        {
+          "name": "execute",
+          "role": "primary"
+        },
+        {
+          "name": "heredoc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give the auction window one required lookup",
+      "api": "with_tools",
+      "regions": [
+        {
+          "name": "with-tools",
+          "role": "primary"
+        },
+        {
+          "name": "execute",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find the board’s reply separately from the auctioneer’s answer",
+      "api": "Message#role",
+      "regions": [
+        {
+          "name": "message-role",
+          "role": "primary"
+        },
+        {
+          "name": "with-tools",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

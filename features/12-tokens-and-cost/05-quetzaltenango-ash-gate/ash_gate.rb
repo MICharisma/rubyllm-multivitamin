@@ -7,10 +7,7 @@
 # - A tight cap can finish with max_tokens? true.
 # - tokens.output still reports the tokens that were used under that cap.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module QuetzaltenangoAshGate
   # The ash clerk in Quetzaltenango tries to post a Santa María gate
@@ -55,19 +52,28 @@ module QuetzaltenangoAshGate
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
+      # region: with-max-output-tokens
+      # focus: with_max_output_tokens
       chat.with_max_output_tokens(OUTPUT_BUDGET)
       note = chat.ask(TABLE_QUESTION)
+      # endregion: with-max-output-tokens
 
+      # region: max-tokens
+      # focus: max_tokens?
       Result.new(
         content: note.content,
         thinking: note.thinking&.text,
         finish: note.finish_reason,
         max_tokens: note.max_tokens?,
+      # endregion: max-tokens
+        # region: tokens
+        # focus: thinking
         output_tokens: note.tokens.output,
         thinking_tokens: note.tokens.thinking,
         input_tokens: note.tokens.input,
         output_cap: chat.max_output_tokens,
         raw_status: note.raw.status
+        # endregion: tokens
       )
     end
 
@@ -75,15 +81,7 @@ module QuetzaltenangoAshGate
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openrouter))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter)
   end
 end
 

@@ -18,12 +18,18 @@ module AalsmeerGreenhousePar
       "bench_par"
     end
 
+    # region: parameter
+    # focus: parameter
     parameter :bench, type: :string, description: "east or west bench", required: true
+    # endregion: parameter
 
+    # region: hash
+    # focus: READINGS
     READINGS = {
       "east" => { "bench" => "east", "micromoles" => 18, "peak" => 27 },
       "west" => { "bench" => "west", "micromoles" => 22, "peak" => 31 }
     }.freeze
+    # endregion: hash
 
     def execute(bench:)
       READINGS.fetch(bench.to_s.downcase) { { "error" => "No PAR sensor named #{bench}." } }
@@ -54,17 +60,26 @@ module AalsmeerGreenhousePar
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tool-options
+      # focus: :many
       chat.with_tools(BenchPar)
       chat.with_tool_options(choice: :auto, calls: :many)
+      # endregion: with-tool-options
 
+      # region: tool-call
+      # focus: tool_call?
       answer = chat.ask(PAR_QUESTION)
       tool_turn = chat.messages.find(&:tool_call?)
+      # endregion: tool-call
 
       Result.new(
         answer: answer.content,
         roles: chat.messages.map(&:role),
         tool_contents: chat.messages.select { |message| message.role == :tool }.map(&:content),
+        # region: tool-calls
+        # focus: tool_calls
         call_count: tool_turn&.tool_calls&.size
+        # endregion: tool-calls
       )
     end
 

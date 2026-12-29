@@ -8,26 +8,29 @@
 #   association. ask persists the user and assistant turns.
 # - messages.count and chat.model are read off the record.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/active_record"
 
 module IbadanSchoolFarmLog
+  # region: acts-as-chat
+  # focus: acts_as_chat
   class FarmLog < ActiveRecord::Base
     self.table_name = "ibadan_farm_logs"
     acts_as_chat messages: :plot_entries,
                  message_class: "IbadanSchoolFarmLog::PlotEntry",
                  messages_foreign_key: :ibadan_farm_log_id
   end
+  # endregion: acts-as-chat
 
+  # region: acts-as-message
+  # focus: acts_as_message
   class PlotEntry < ActiveRecord::Base
     self.table_name = "ibadan_plot_entries"
     acts_as_message chat: :farm_log,
                     chat_class: "IbadanSchoolFarmLog::FarmLog",
                     chat_foreign_key: :ibadan_farm_log_id
   end
+  # endregion: acts-as-message
 
   class FarmClerk
     INSTRUCTIONS = <<~TEXT.strip
@@ -57,11 +60,16 @@ module IbadanSchoolFarmLog
 
     def self.conduct
       log = open_log
+      # region: ask
+      # focus: ask
       log.with_instructions(INSTRUCTIONS)
       log.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(log, provider: :openai)
       brief = log.ask(BOARD_QUESTION)
+      # endregion: ask
 
+      # region: map
+      # focus: map
       Result.new(
         brief: brief.content,
         entry_count: log.plot_entries.count,
@@ -69,14 +77,18 @@ module IbadanSchoolFarmLog
         model_id: log.model_id,
         provider: log.provider,
         model_class: log.model.class.name,
+      # endregion: map
         persisted: log.persisted?
       )
     end
 
+    # region: create
+    # focus: create!
     def self.open_log
       choice = boot
       FarmLog.create!(**choice)
     end
+    # endregion: create
 
     def self.boot
       Multivitamin::ActiveRecordBoot.prepare!(
@@ -90,15 +102,7 @@ module IbadanSchoolFarmLog
       choice
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

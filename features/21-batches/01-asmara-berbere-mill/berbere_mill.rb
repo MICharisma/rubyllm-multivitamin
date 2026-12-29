@@ -7,10 +7,7 @@
 # - RubyLLM.batch submits the staged chats and returns a Batch with an id.
 # - status is :pending until the provider finishes.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module AsmaraBerbereMill
   class MillBatch
@@ -36,28 +33,29 @@ module AsmaraBerbereMill
 
     def self.conduct
       configure
+      # region: ask-later
+      # focus: ask_later
       chats = [
         open_chat.with_instructions(INSTRUCTIONS).with_temperature(0.2).ask_later(SACK_QUESTION),
         open_chat.with_instructions(INSTRUCTIONS).with_temperature(0.2).ask_later(STONE_QUESTION)
       ]
+      # endregion: ask-later
+      # region: rubyllm-batch
+      # focus: RubyLLM.batch
       batch = RubyLLM.batch(chats)
+      # endregion: rubyllm-batch
       Result.new(
+        # region: complete
+        # focus: complete?
         batch_id: batch.id,
         status: batch.status,
         complete: batch.complete?,
         chat_count: batch.chats.size
+        # endregion: complete
       )
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
 
     def self.open_chat(model: nil)
       kwargs = Multivitamin::Models.chat(provider: :openai)

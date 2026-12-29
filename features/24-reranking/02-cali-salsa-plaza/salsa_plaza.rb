@@ -6,16 +6,15 @@
 # - top_n: shrinks the response, not the work.
 # - Eight flyers still go on the wire. Five come back.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module CaliSalsaPlaza
   # The plaza clerk in Cali has eight salsa flyers and wants the five
   # that match tonight's sonoridad rehearsal. Voyage scores all eight
   # and returns five.
   class SalsaPlaza
+    # region: array
+    # focus: FLYERS
     QUERY = "Which flyers are for tonight's sonoridad rehearsal on Calle Quinta?"
 
     FLYERS = [
@@ -28,30 +27,29 @@ module CaliSalsaPlaza
       "Vallenato night in Granada, not salsa.",
       "Calle Quinta sonoridad: mute the brass after 21:00."
     ].freeze
+    # endregion: array
 
     Result = Struct.new(:count, :documents, :model, keyword_init: true)
 
     def self.conduct
       configure
 
+      # region: top-n
+      # focus: top_n
       ranked = RubyLLM.rerank(QUERY, FLYERS, **Multivitamin::Models.rerank, top_n: 5)
+      # endregion: top-n
 
       Result.new(
+        # region: map
+        # focus: map
         count: ranked.results.length,
         documents: ranked.results.map(&:document),
         model: ranked.model
       )
+        # endregion: map
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter, timeout: 60)
   end
 end
 

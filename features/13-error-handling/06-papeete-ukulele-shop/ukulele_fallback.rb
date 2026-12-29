@@ -47,17 +47,23 @@ module PapeeteUkuleleShop
 
     def self.conduct
       configure
+      # region: badrequesterror
+      # focus: BadRequestError
       spare = RubyLLM.models.find(Multivitamin::Models::OPENAI_CHAT, provider: :openai)
 
       default_error = ask_with_fallbacks(spare)
       rescued = ask_with_fallbacks(spare, on: [RubyLLM::BadRequestError])
+      # endregion: badrequesterror
 
       Result.new(
+        # region: message-model
+        # focus: .model
         default_error: default_error.error,
         default_status: default_error.error&.response&.status,
         rescued: rescued.message&.content,
         roles: rescued.roles,
         fallback_model: rescued.message&.model
+        # endregion: message-model
       )
     end
 
@@ -71,17 +77,23 @@ module PapeeteUkuleleShop
       )
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
+      # region: with-fallbacks
+      # focus: with_fallbacks
       if on
         chat.with_fallbacks(spare, on: on)
       else
         chat.with_fallbacks(spare)
       end
+      # endregion: with-fallbacks
 
+      # region: attempt-new
+      # focus: Attempt.new
       message = chat.ask(CAST_QUESTION)
       Attempt.new(error: nil, message: message, roles: chat.messages.map(&:role))
     rescue RubyLLM::Error => error
       Attempt.new(error: error, message: nil, roles: chat.messages.map(&:role))
     end
+      # endregion: attempt-new
 
     def self.configure
       RubyLLM.configure do |config|

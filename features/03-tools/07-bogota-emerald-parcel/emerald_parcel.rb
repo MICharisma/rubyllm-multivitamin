@@ -24,12 +24,18 @@ module BogotaEmeraldParcel
       "CO-4" => "CO-4 parcel 12.6 ct at the Muzo desk, read Thursday 15 October 2026."
     }.freeze
 
+    # region: execute
+    # focus: execute
     def execute(parcel:)
       card = CARDS[parcel.to_s.upcase]
       return card if card
+    # endregion: execute
 
+      # region: hash
+      # focus: error
       { error: "#{parcel} is not on the Muzo desk. Call emerald_parcel again with parcel CO-4." }
     end
+      # endregion: hash
   end
 
   class ParcelRound
@@ -56,16 +62,22 @@ module BogotaEmeraldParcel
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tool-options
+      # focus: with_tool_options
       chat.with_tools(EmeraldParcel)
       chat.with_tool_options(choice: :required)
 
       answer = chat.ask(PARCEL_QUESTION)
+      # endregion: with-tool-options
 
+      # region: chat-messages
+      # focus: chat.messages
       Result.new(
         answer: answer.content,
         roles: chat.messages.map(&:role),
         tool_contents: chat.messages.select { |message| message.role == :tool }.map(&:content)
       )
+      # endregion: chat-messages
     end
 
     def self.open_chat

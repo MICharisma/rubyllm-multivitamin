@@ -32,11 +32,19 @@ module AlulaInscription
       configure
       clear_local_list
 
+      # region: size
+      # focus: size
       before_count = RubyLLM.models.all.size
+      # endregion: size
+      # region: refresh
+      # focus: refresh
       begin
         RubyLLM.models.refresh(remote_only: true)
         mini = RubyLLM.models.find("gpt-4.1-mini")
+      # endregion: refresh
 
+        # region: file-file
+        # focus: File.file?
         Result.new(
           before_count: before_count,
           after_count: RubyLLM.models.all.size,
@@ -44,9 +52,13 @@ module AlulaInscription
           mini_provider: mini.provider,
           wrote_registry: File.file?(REGISTRY_FILE)
         )
+        # endregion: file-file
+      # region: load-from-json
+      # focus: load_from_json
       ensure
         RubyLLM.models.load_from_json(RubyLLM::Models.bundled_registry_file)
       end
+      # endregion: load-from-json
     end
 
     def self.clear_local_list

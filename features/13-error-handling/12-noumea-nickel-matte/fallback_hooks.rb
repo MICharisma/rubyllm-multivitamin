@@ -10,8 +10,6 @@
 
 require "logger"
 require "ruby_llm"
-require "socket"
-require "uri"
 require_relative "../../../support/cassettes"
 require_relative "../../../support/models"
 
@@ -46,25 +44,6 @@ module NoumeaNickelMatte
     )
 
     def self.conduct
-      hits = 0
-      mutex = Mutex.new
-      server = TCPServer.new("127.0.0.1", 0)
-      port = server.addr[1]
-      acceptor = Thread.new do
-        loop do
-          client = server.accept
-          Thread.new do
-            mutex.synchronize { hits += 1 }
-            sleep 6
-            client.close
-          rescue IOError
-            nil
-          end
-        end
-      rescue IOError
-        nil
-      end
-
       configure
       spare = RubyLLM.models.find(Multivitamin::Models::OPENAI_CHAT, provider: :openai)
       before = []
@@ -73,12 +52,15 @@ module NoumeaNickelMatte
       roles = nil
       model = nil
 
-      begin
+      # region: request-timeout
+      # focus: request_timeout
+      hits = Multivitamin::Cassettes.with_timeout_server do |port|
         circuit = RubyLLM.context do |config|
           config.openrouter_api_base = "http://127.0.0.1:#{port}/api/v1"
           config.max_retries = 0
           config.request_timeout = 2
         end
+      # endregion: request-timeout
         chat = circuit.chat(
           model: Multivitamin::Models::CHAT,
           provider: :openrouter,
@@ -86,7 +68,12 @@ module NoumeaNickelMatte
         )
         chat.with_instructions(INSTRUCTIONS)
         chat.with_temperature(0.2)
+        # region: with-fallbacks
+        # focus: with_fallbacks
         chat.with_fallbacks(spare)
+        # endregion: with-fallbacks
+        # region: before-fallback
+        # focus: before_fallback
         chat.before_fallback do |fallback|
           before << {
             from: fallback.from.id,
@@ -95,6 +82,9 @@ module NoumeaNickelMatte
             attempt: fallback.attempt
           }
         end
+        # endregion: before-fallback
+        # region: after-fallback
+        # focus: after_fallback
         chat.after_fallback do |fallback|
           after << {
             succeeded: fallback.succeeded?,
@@ -102,15 +92,16 @@ module NoumeaNickelMatte
             fallback_error: fallback.fallback_error&.class&.name
           }
         end
+        # endregion: after-fallback
 
+        # region: message-model
+        # focus: message.model
         message = chat.ask(CARD_QUESTION)
         brief = message.content
         roles = chat.messages.map(&:role)
         model = message.model
-      ensure
-        server.close
-        acceptor.kill
       end
+        # endregion: message-model
 
       Result.new(
         brief: brief,
@@ -135,19 +126,12 @@ module NoumeaNickelMatte
         config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
       end
     end
-
-    def self.ignore_loopback!
-      VCR.configure do |config|
-        config.ignore_request { |request| URI(request.uri).host == "127.0.0.1" }
-      end
-    end
   end
 end
 
 if $PROGRAM_NAME == __FILE__
   result = nil
   Multivitamin::Cassettes.play(__dir__, "fallback_hooks") do
-    NoumeaNickelMatte::FallbackHooks.ignore_loopback!
     result = NoumeaNickelMatte::FallbackHooks.conduct
   end
 

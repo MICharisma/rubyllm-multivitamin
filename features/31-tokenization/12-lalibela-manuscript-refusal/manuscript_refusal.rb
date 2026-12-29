@@ -16,6 +16,8 @@ module LalibelaManuscriptRefusal
   def conduct
     Multivitamin::Runtime.configure(provider: :openai)
     Multivitamin::Runtime.configure(provider: :openrouter)
+    # region: lambda
+    # focus: ->
     attempts = {
       inscription_ids: -> { RubyLLM.tokenize(QUESTION, model: Multivitamin::Models::OPENAI_CHAT, provider: :openai) },
       request_count: -> {
@@ -23,10 +25,16 @@ module LalibelaManuscriptRefusal
           .count_tokens(QUESTION)
       }
     }
+    # endregion: lambda
+    # region: each-with-object
+    # focus: each_with_object
     attempts.each_with_object({}) do |(operation, attempt), refusals|
       begin
         attempt.call
         raise "Manuscript desk expected an unsupported operation: #{operation}"
+    # endregion: each-with-object
+      # region: case-in
+      # focus: case
       rescue RubyLLM::Error => refusal
         capability = case refusal.message
         in /text tokenization/
@@ -34,9 +42,13 @@ module LalibelaManuscriptRefusal
         in /token counting/
           :request_count
         end
+      # endregion: case-in
+        # region: refusals
+        # focus: refusals
         refusals[operation] = { error: refusal, message: refusal.message, capability: capability }
       end
     end
+        # endregion: refusals
   end
 end
 

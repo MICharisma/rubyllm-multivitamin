@@ -1,0 +1,58 @@
+{
+  "title": "Lviv linotype label",
+  "source": "magazine_label.rb",
+  "steps": [
+    {
+      "label": "Locate the Lviv magazine label",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request high detail for the small type",
+      "api": "Attachment.new",
+      "regions": [
+        {
+          "name": "attachment-new",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Supply the configured attachment",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "attachment-new",
+          "role": "setup"
+        },
+        {
+          "name": "resolution",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Keep the requested detail beside the reading",
+      "api": "resolution",
+      "regions": [
+        {
+          "name": "resolution",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

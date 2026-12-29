@@ -33,10 +33,18 @@ module MeteoraIcon
     def self.conduct
       configure
 
+      # region: image-models
+      # focus: image_models
       images = RubyLLM.models.image_models
       input_kinds = images.map { |model| model.price(:input) }
+      # endregion: image-models
+      # region: find
+      # focus: find
       flash = RubyLLM.models.find("gemini-2.5-flash-image")
+      # endregion: find
 
+      # region: price
+      # focus: :egg_tempera
       unknown_error = nil
       unknown_message = nil
       begin
@@ -45,6 +53,7 @@ module MeteoraIcon
         unknown_error = error.class.name
         unknown_message = error.message
       end
+      # endregion: price
 
       Result.new(
         image_count: images.count,
@@ -53,11 +62,14 @@ module MeteoraIcon
         flash_provider: flash.provider,
         flash_family: flash.family,
         flash_type: flash.type,
+        # region: price-4
+        # focus: price
         flash_input: flash.price(:input),
         flash_output: flash.price(:output),
         unknown_kind_error: unknown_error,
         unknown_kind_message: unknown_message
       )
+        # endregion: price-4
     end
 
     def self.configure

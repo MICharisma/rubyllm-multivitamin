@@ -1,0 +1,58 @@
+{
+  "title": "Termination Point search desk capstone",
+  "source": "search_desk.rb",
+  "steps": [
+    {
+      "label": "Give the watch desk search and computation",
+      "api": "provider_tools",
+      "regions": [
+        {
+          "name": "provider-tools",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Assign a tool and reporting rule to each question",
+      "api": "instructions",
+      "regions": [
+        {
+          "name": "instructions",
+          "role": "primary"
+        },
+        {
+          "name": "provider-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask for the hail and then the interpolated height",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "instructions",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the actual tools on each answer with the declaration",
+      "api": "server_tool_calls",
+      "regions": [
+        {
+          "name": "server-tool-calls",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

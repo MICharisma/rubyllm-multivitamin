@@ -1,0 +1,58 @@
+{
+  "title": "Fez tannery pit halt",
+  "source": "tannery_halt.rb",
+  "steps": [
+    {
+      "label": "Start the tannery call and ignore silent chunks",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Cut the stream after two spoken pieces",
+      "api": "cancel",
+      "regions": [
+        {
+          "name": "cancel",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Catch the specific interruption",
+      "api": "CancelledError",
+      "regions": [
+        {
+          "name": "cancellederror",
+          "role": "primary"
+        },
+        {
+          "name": "cancel",
+          "role": "setup"
+        },
+        {
+          "name": "chat-messages",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Look for a partial reply in the history",
+      "api": "Chat#messages",
+      "regions": [
+        {
+          "name": "chat-messages",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

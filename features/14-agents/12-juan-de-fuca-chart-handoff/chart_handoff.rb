@@ -7,10 +7,7 @@
 # - The buoy clerk sees the chart correction without repeating the notice.
 # - New instructions from the second agent go on the same transcript.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module JuanDeFucaChartHandoff
   class ChartClerk < RubyLLM::Agent
@@ -59,17 +56,29 @@ module JuanDeFucaChartHandoff
     def self.conduct
       configure
       chart = open_agent(ChartClerk)
+      # region: ask
+      # focus: ask
       correction = chart.ask(CORRECTION_QUESTION)
+      # endregion: ask
+      # region: new
+      # focus: chat:
       buoy = BuoyClerk.new(chat: chart.chat)
+      # endregion: new
+      # region: ask-3
+      # focus: ask
       ticket = buoy.ask(TICKET_QUESTION)
+      # endregion: ask-3
 
       Result.new(
         correction: correction.content,
         ticket: ticket.content,
+        # region: equal
+        # focus: equal?
         same_object: buoy.chat.equal?(chart.chat),
         roles: buoy.messages.map(&:role),
         second_instructions: buoy.messages.select { |message| message.role == :system }.map(&:content)
       )
+        # endregion: equal
     end
 
     def self.open_agent(klass)
@@ -81,15 +90,7 @@ module JuanDeFucaChartHandoff
       agent
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

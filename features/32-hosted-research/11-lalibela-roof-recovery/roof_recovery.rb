@@ -15,13 +15,25 @@ module LalibelaRoofRecovery
 
   module_function
 
+  # region: json-parse
+  # focus: JSON.parse
   def conduct(receipt_path: RECEIPT)
     receipt = JSON.parse(File.read(receipt_path), symbolize_names: true)
     receipt => { job_id:, provider: "vertexai" }
+  # endregion: json-parse
+    # region: researchjob-find
+    # focus: ResearchJob.find
     job = RubyLLM::ResearchJob.find(job_id, provider: :vertexai, context: Multivitamin::Research.context)
+    # endregion: researchjob-find
+    # region: job-wait
+    # focus: job.wait
     job.wait(timeout: 600, interval: Multivitamin::Research.interval)
+    # endregion: job-wait
+    # region: lazy
+    # focus: lazy
     sources = job.message.citations.lazy.map(&:url).reject(&:nil?).uniq.take(3).force
     { id: job.id, report: job.message.content, sources: sources, status: job.status }
+    # endregion: lazy
   end
 end
 

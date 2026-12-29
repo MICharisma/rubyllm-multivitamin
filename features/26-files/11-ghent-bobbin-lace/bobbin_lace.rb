@@ -7,10 +7,7 @@
 # - DownloadedFile is a String. to_blob is the same bytes.
 # - The mill copy survives the round-trip.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module GhentBobbinLace
   class BobbinLace
@@ -21,26 +18,27 @@ module GhentBobbinLace
     def self.conduct
       configure
 
+      # region: rubyllm-upload
+      # focus: RubyLLM.upload
       file = RubyLLM.upload(LOT, provider: :openai, purpose: "batch")
+      # endregion: rubyllm-upload
+      # region: download
+      # focus: download
       downloaded = RubyLLM.download(file.id, provider: :openai)
+      # endregion: download
 
+      # region: to-blob
+      # focus: to_blob
       Result.new(
         file_id: file.id,
         blob: downloaded.to_blob,
         byte_size: downloaded.bytesize,
         purpose: file.purpose
       )
+      # endregion: to-blob
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

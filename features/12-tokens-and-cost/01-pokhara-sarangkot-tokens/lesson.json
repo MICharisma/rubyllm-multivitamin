@@ -1,0 +1,44 @@
+{
+  "title": "Pokhara Sarangkot launch tokens",
+  "source": "launch_tokens.rb",
+  "steps": [
+    {
+      "label": "Read the Sarangkot board once",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Separate prompt, output and thinking counts",
+      "api": "tokens",
+      "regions": [
+        {
+          "name": "tokens",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check cost alongside the finish reason and roles",
+      "api": "cost",
+      "regions": [
+        {
+          "name": "cost",
+          "role": "primary"
+        },
+        {
+          "name": "tokens",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

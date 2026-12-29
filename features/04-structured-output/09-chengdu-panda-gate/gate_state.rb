@@ -16,7 +16,10 @@ module ChengduPandaGate
     title "gate_state"
     description "Panda enclosure gate at the Chengdu Research Base"
 
+    # region: enum
+    # focus: enum
     string :gate, enum: %w[open shut], description: "Whether the gate is open or shut"
+    # endregion: enum
     number :moat_cm, description: "Water in the moat in centimetres"
   end
 
@@ -24,8 +27,11 @@ module ChengduPandaGate
     title "crew_note"
     description "Note for the keepers after the prose turn"
 
+    # region: enum-2
+    # focus: enum
     string :watch, enum: %w[morning afternoon], description: "Which watch the note is for"
     string :note, description: "One sentence. Say whether the gate is shut."
+    # endregion: enum-2
   end
 
   class GateLog
@@ -56,17 +62,23 @@ module ChengduPandaGate
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
 
+      # region: with-schema
+      # focus: nil
       gate, prose, note = [
         [GateState, GATE_QUESTION],
         [nil, PROSE_QUESTION],
         [CrewNote, NOTE_QUESTION]
       ].map { |schema, question| chat.with_schema(schema).ask(question) }
+      # endregion: with-schema
 
+      # region: parsed
+      # focus: parsed
       Result.new(
         gate: gate.parsed,
         prose: prose.content,
         note: note.parsed,
         roles: chat.messages.map(&:role),
+      # endregion: parsed
         finish: note.finish_reason
       )
     end

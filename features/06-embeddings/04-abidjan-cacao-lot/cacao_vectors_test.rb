@@ -3,6 +3,7 @@
 require "minitest/autorun"
 require "yaml"
 require_relative "cacao_vectors"
+require_relative "../../../support/vectors"
 
 class CacaoDimensionTest < Minitest::Test
   CASSETTE = File.expand_path("cassettes/cacao_vectors.yml", __dir__)
@@ -23,6 +24,15 @@ class CacaoDimensionTest < Minitest::Test
     refute_includes archive_request, '"dimensions"'
     assert_includes pocket_request, '"dimensions":512'
     assert_equal 2, YAML.load_file(CASSETTE).fetch("http_interactions").length
+  end
+
+  def test_ranking_cannot_compare_archives_and_pocket_entries
+    archive = Array.new(1536, 1.0)
+    pocket = archive.take(512)
+    assert_raises(ArgumentError) { Multivitamin::Vectors.cosine(pocket, archive) }
+    assert_raises(ArgumentError) { Multivitamin::Vectors.cosine(archive, pocket) }
+    assert_raises(ArgumentError) { Multivitamin::Vectors.cosine(pocket, Array.new(512, 0.0)) }
+    assert_in_delta 1.0, Multivitamin::Vectors.cosine(pocket, pocket), 1e-10
   end
 
   def test_cassette_does_not_carry_a_live_key

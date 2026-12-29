@@ -15,19 +15,31 @@ module IsfahanBridgeInspection
 
   def conduct
     Multivitamin::Runtime.configure(provider: :openai)
+    # region: proc
+    # focus: proc
     hook_calls = []
     annotate = proc do |payload|
       hook_calls << :inspection
       payload[:metadata] = { inspection: "ISF-11" }
     end
+    # endregion: proc
     chat = RubyLLM.chat(model: Multivitamin::Models::OPENAI_CHAT, provider: :openai)
       .with_instructions("You are the Isfahan bridge inspection clerk. Keep arch references verbatim.")
+    # region: count-tokens
+    # focus: count_tokens
     baseline = chat.count_tokens(QUESTION)
+    # endregion: count-tokens
+    # region: before-request
+    # focus: before_request
     chat.with_provider_tools(:web_search)
       .with_provider_options(metadata: { shift: "Si-o-se-pol dawn" })
       .before_request(&annotate)
+    # endregion: before-request
+    # region: count-tokens-4
+    # focus: count_tokens
     decorated = chat.count_tokens(QUESTION)
     { baseline: baseline, decorated: decorated, hook_calls: hook_calls, roles: chat.messages.map(&:role) }
+    # endregion: count-tokens-4
   end
 end
 

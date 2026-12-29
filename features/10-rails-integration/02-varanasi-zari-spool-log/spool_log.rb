@@ -7,10 +7,7 @@
 # - add_message appends a weaver note without a provider call.
 # - Reloading the log from the database keeps the same roles and rack.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/active_record"
 
 module VaranasiZariSpoolLog
@@ -53,20 +50,32 @@ module VaranasiZariSpoolLog
     )
 
     def self.conduct
+      # region: add-message
+      # focus: add_message
       log = open_log
       log.with_instructions(INSTRUCTIONS)
       log.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(log, provider: :openai)
       log.add_message(role: :user, content: KEEPER_NOTE)
+      # endregion: add-message
+      # region: ask
+      # focus: ask
       brief = log.ask(RACK_QUESTION)
+      # endregion: ask
 
+      # region: find
+      # focus: find
       reloaded = SpoolLog.find(log.id)
+      # endregion: find
       Result.new(
         brief: brief.content,
+        # region: pluck
+        # focus: pluck
         roles: log.spool_entries.map { |entry| entry.role.to_sym },
-        reloaded_roles: reloaded.spool_entries.map { |entry| entry.role.to_sym },
-        reloaded_rack: reloaded.spool_entries.find { |entry| entry.role.to_s == "assistant" }&.content,
+        reloaded_roles: reloaded.spool_entries.order(:id).pluck(:role).map(&:to_sym),
+        reloaded_rack: reloaded.spool_entries.find_by(role: :assistant)&.content,
         assistant_content: log.spool_entries.find { |entry| entry.role.to_s == "assistant" }&.content
+        # endregion: pluck
       )
     end
 
@@ -87,15 +96,7 @@ module VaranasiZariSpoolLog
       choice
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

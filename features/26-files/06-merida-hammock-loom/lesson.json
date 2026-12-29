@@ -1,0 +1,44 @@
+{
+  "title": "Mérida hammock loom",
+  "source": "hammock_loom.rb",
+  "steps": [
+    {
+      "label": "Disable automatic uploads for this loom only",
+      "api": "RubyLLM.context",
+      "regions": [
+        {
+          "name": "rubyllm-context",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send the hammock card on the local chat",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-context",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the reply and verify the loom’s own setting",
+      "api": "auto_upload_large_files",
+      "regions": [
+        {
+          "name": "auto-upload-large-files",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

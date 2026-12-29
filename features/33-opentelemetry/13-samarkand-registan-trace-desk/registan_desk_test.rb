@@ -10,14 +10,19 @@ class SamarkandRegistanTraceDeskTest < Minitest::Test
     end
 
     first, revised = capture.value.fetch(:cards)
+    # region: assert-equal
+    # focus: assert_equal
     assert_equal "Dilshod", first.fetch("keeper")
     assert_equal 8, first.fetch("tile_crates")
     assert_equal "08:25", first.fetch("unload")
     assert_equal first.slice("keeper", "tile_crates"), revised.slice("keeper", "tile_crates")
     assert_equal "08:50", revised.fetch("unload")
+    # endregion: assert-equal
     assert_equal %i[system user assistant tool assistant user assistant], capture.value.fetch(:roles)
     assert_equal 7, capture.spans.size
     assert_equal 1, capture.spans.map(&:trace_id).uniq.size
+    # region: parent-span-id
+    # focus: parent_span_id
     chats = capture.spans.select { |span| span.kind == :client }
     assert_equal 3, chats.size
     assert chats.all? { |span| span.attributes.fetch("gen_ai.output.type") == "json" }
@@ -25,6 +30,7 @@ class SamarkandRegistanTraceDeskTest < Minitest::Test
     tool = capture.spans.find { |span| span.name == "execute_tool tile_cart" }
     step = capture.spans.find { |span| span.name == "ruby_llm.workflow_step Read tile cart" }
     assert_equal step.span_id, tool.parent_span_id
+    # endregion: parent-span-id
   end
 
   def test_cassette_has_only_filtered_credentials

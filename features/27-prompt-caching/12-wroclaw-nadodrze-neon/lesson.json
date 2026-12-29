@@ -1,0 +1,58 @@
+{
+  "title": "Wrocław Nadodrze neon",
+  "source": "nadodrze_neon.rb",
+  "steps": [
+    {
+      "label": "Enable caching on the neon workshop",
+      "api": "with_caching",
+      "regions": [
+        {
+          "name": "with-caching",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Submit the board",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-caching",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect both directions of cache traffic",
+      "api": "cache_read",
+      "regions": [
+        {
+          "name": "cache-read",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Look for a per-lifetime breakdown",
+      "api": "cache_write_by_ttl",
+      "regions": [
+        {
+          "name": "cache-write-by-ttl",
+          "role": "primary"
+        },
+        {
+          "name": "cache-read",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

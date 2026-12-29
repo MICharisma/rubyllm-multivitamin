@@ -39,13 +39,22 @@ module DublinPromptCopy
 
     def self.conduct
       configure
+      # region: rubyllm-embed
+      # focus: RubyLLM.embed
       embedding = RubyLLM.embed(NOTES, **Multivitamin::Models.embed(provider: :openai))
+      # endregion: rubyllm-embed
+      # region: vectors
+      # focus: vectors
       first, copy, current = embedding.vectors
+      # endregion: vectors
 
+      # region: cosine
+      # focus: cosine
       Result.new(
         self_score: cosine(first, copy),
         current_score: cosine(first, current),
         model_id: embedding.model,
+      # endregion: cosine
         input_tokens: embedding.tokens.input,
         cost: embedding.cost.total
       )

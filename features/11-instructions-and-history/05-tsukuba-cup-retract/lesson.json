@@ -1,0 +1,58 @@
+{
+  "title": "Tsukuba Faraday-cup retraction",
+  "source": "retracted_current.rb",
+  "steps": [
+    {
+      "label": "Record the fouled current and the turn order",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Retain just the original system message",
+      "api": "messages=",
+      "regions": [
+        {
+          "name": "messages",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Submit the corrected reading",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask-3",
+          "role": "primary"
+        },
+        {
+          "name": "messages",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that the retracted value has gone",
+      "api": "any?",
+      "regions": [
+        {
+          "name": "any",
+          "role": "primary"
+        },
+        {
+          "name": "ask-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

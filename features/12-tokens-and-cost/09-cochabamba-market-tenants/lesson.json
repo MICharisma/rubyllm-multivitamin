@@ -1,0 +1,72 @@
+{
+  "title": "Cochabamba market tenant tallies",
+  "source": "market_tenants.rb",
+  "steps": [
+    {
+      "label": "Give each stall a chat inside its own accounting block",
+      "api": "with_usage_owner",
+      "regions": [
+        {
+          "name": "with-usage-owner",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Return the chat and its reply together",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-usage-owner",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Run the mill and oven through the same procedure",
+      "api": "Proc#call",
+      "regions": [
+        {
+          "name": "proc-call",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Combine costs while keeping the two subtotals",
+      "api": "Cost.aggregate",
+      "regions": [
+        {
+          "name": "cost-aggregate",
+          "role": "primary"
+        },
+        {
+          "name": "proc-call",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that each ledger names only its own tenant",
+      "api": "usage_entries",
+      "regions": [
+        {
+          "name": "usage-entries",
+          "role": "primary"
+        },
+        {
+          "name": "cost-aggregate",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

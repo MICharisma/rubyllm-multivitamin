@@ -8,10 +8,7 @@
 # - Without Active Storage, the blob is not a message association;
 #   the file still goes out on that first ask.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/active_record"
 
 module OaxacaAlebrijePlate
@@ -22,12 +19,15 @@ module OaxacaAlebrijePlate
                  messages_foreign_key: :oaxaca_firing_log_id
   end
 
+  # region: acts-as-message
+  # focus: acts_as_message
   class PlateEntry < ActiveRecord::Base
     self.table_name = "oaxaca_plate_entries"
     acts_as_message chat: :firing_log,
                     chat_class: "OaxacaAlebrijePlate::FiringLog",
                     chat_foreign_key: :oaxaca_firing_log_id
   end
+  # endregion: acts-as-message
 
   class FiringPlate
     PHOTO = File.expand_path("kiln-card.png", __dir__)
@@ -47,19 +47,28 @@ module OaxacaAlebrijePlate
     Result = Struct.new(:brief, :roles, :user_content, :finish, :input_tokens, keyword_init: true)
 
     def self.conduct
+      # region: ask
+      # focus: with:
       log = open_log
       log.with_instructions(INSTRUCTIONS)
       log.with_temperature(0)
       Multivitamin::Models.quiet_thinking(log, provider: :openai)
       brief = log.ask(BOARD_QUESTION, with: PHOTO)
+      # endregion: ask
+      # region: find
+      # focus: find
       user = log.plate_entries.find { |entry| entry.role.to_s == "user" }
+      # endregion: find
 
+      # region: content
+      # focus: content
       Result.new(
         brief: brief.content,
         roles: log.plate_entries.map { |entry| entry.role.to_sym },
         user_content: user&.content,
         finish: brief.finish_reason,
         input_tokens: brief.tokens.input
+      # endregion: content
       )
     end
 
@@ -80,15 +89,7 @@ module OaxacaAlebrijePlate
       choice
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

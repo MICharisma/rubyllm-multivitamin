@@ -7,10 +7,7 @@
 # - mp3 is audio/mpeg. wav is audio/wav.
 # - Both clips stay on tts-1.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module RatIslandMimeType
   # The channel watch between Rat Island and Indian Island files the same
@@ -22,28 +19,32 @@ module RatIslandMimeType
 
     def self.conduct
       configure
+      # region: rubyllm-speak
+      # focus: RubyLLM.speak
       mp3 = RubyLLM.speak(HAIL, **Multivitamin::Models.speech)
+      # endregion: rubyllm-speak
+      # region: format
+      # focus: format
       wav = RubyLLM.speak(HAIL, **Multivitamin::Models.speech(format: "wav"))
+      # endregion: format
 
+      # region: mime-type
+      # focus: mime_type
       Result.new(
         mp3_mime: mp3.mime_type,
         wav_mime: wav.mime_type,
         mp3_format: mp3.format,
         wav_format: wav.format,
+      # endregion: mime-type
+        # region: getbyte
+        # focus: getbyte
         mp3_magic: mp3.to_blob.getbyte(0),
         wav_magic: wav.to_blob.byteslice(0, 4)
+        # endregion: getbyte
       )
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

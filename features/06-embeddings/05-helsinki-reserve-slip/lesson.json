@@ -1,0 +1,44 @@
+{
+  "title": "Helsinki reserve slip",
+  "source": "reserve_slip.rb",
+  "steps": [
+    {
+      "label": "Label the reserve slip as a question",
+      "api": "task_type",
+      "regions": [
+        {
+          "name": "task-type",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Label the same text as a document",
+      "api": "task_type",
+      "regions": [
+        {
+          "name": "task-type-2",
+          "role": "primary"
+        },
+        {
+          "name": "task-type",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Test whether this provider made the two vectors different",
+      "api": "cosine",
+      "regions": [
+        {
+          "name": "cosine",
+          "role": "primary"
+        },
+        {
+          "name": "task-type-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -6,6 +6,8 @@ require_relative "banco_brick"
 
 class MoptiBancoBrickTest < Minitest::Test
   def test_the_eval_desk_writes_a_json_report
+    previous_directory = ENV.slice("EVAL_OUTPUT")
+    previous_output = $stdout
     result = nil
     Multivitamin::Cassettes.play(__dir__, "banco_brick") do
       result = MoptiBancoBrick::BrickDesk.conduct
@@ -15,6 +17,9 @@ class MoptiBancoBrickTest < Minitest::Test
     assert_match(/64/, result.report.trials.first.output.to_s)
     assert_match(/Aissata/, result.report.trials.first.output.to_s)
     assert_path_exists result.path
+    assert_includes result.printed, result.path
+    assert_same previous_output, $stdout
+    assert_equal previous_directory, ENV.slice("EVAL_OUTPUT")
     saved = JSON.parse(File.read(result.path))
     assert_equal "MoptiBrickEvaluation", saved.fetch("name")
     assert_equal 1, saved.dig("counts", "passed")

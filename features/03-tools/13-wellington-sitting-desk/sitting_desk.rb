@@ -107,30 +107,45 @@ module WellingtonSittingDesk
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: before-tool-call
+      # focus: before_tool_call
       chat.with_tools(PostedSittingBoard, PostedBellCard, GalleryLatch)
       called_boards = []
       chat.before_tool_call { |call| called_boards << call.name }
+      # endregion: before-tool-call
 
+      # region: with-tool-options
+      # focus: with_tool_options
       chat.with_tool_options(choice: :required)
       sitting = chat.ask(SITTING_QUESTION)
 
       chat.with_tool_options(choice: :required)
       bell = chat.ask(BELL_QUESTION)
+      # endregion: with-tool-options
 
+      # region: ask-later
+      # focus: ask_later
       chat.with_tools(ReliefHandoff)
       chat.with_tool_options(choice: ReliefHandoff)
       chat.ask_later(HANDOFF_QUESTION)
+      # endregion: ask-later
+      # region: run-tools
+      # focus: run_tools
       chat.generate
       chat.run_tools
+      # endregion: run-tools
 
       Result.new(
         sitting_answer: sitting.content,
         bell_answer: bell.content,
-        chit: chat.messages.reverse.find { |message| message.role == :tool }&.content,
+        # region: reverse-each
+        # focus: reverse_each
+        chit: chat.messages.reverse_each.find { |message| message.role == :tool }&.content,
         roles: chat.messages.map(&:role),
         tool_contents: chat.messages.select { |message| message.role == :tool }.map(&:content),
         settled: chat.complete?,
         called_boards: called_boards
+        # endregion: reverse-each
       )
     end
 

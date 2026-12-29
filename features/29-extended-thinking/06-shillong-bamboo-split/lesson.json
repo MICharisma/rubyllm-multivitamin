@@ -1,0 +1,58 @@
+{
+  "title": "Shillong bamboo split",
+  "source": "bamboo.rb",
+  "steps": [
+    {
+      "label": "Request a summarized stream",
+      "api": "with_thinking",
+      "regions": [
+        {
+          "name": "with-thinking",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Collect nonempty summary pieces in order",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-thinking",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep spoken words on a separate channel",
+      "api": "content",
+      "regions": [
+        {
+          "name": "content",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare both collections with the completed message",
+      "api": "thinking",
+      "regions": [
+        {
+          "name": "thinking",
+          "role": "primary"
+        },
+        {
+          "name": "content",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

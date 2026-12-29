@@ -1,0 +1,68 @@
+{
+  "title": "Iznik glaze ticket",
+  "source": "glaze_ticket.rb",
+  "steps": [
+    {
+      "label": "Collect the kiln, glaze and recipient",
+      "api": "string",
+      "regions": [
+        {
+          "name": "string",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Define the Friday deadline question",
+      "api": "probability",
+      "regions": [
+        {
+          "name": "probability",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Transcribe the handwritten ticket",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        },
+        {
+          "name": "string",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Estimate the deadline independently",
+      "api": "judge",
+      "regions": [
+        {
+          "name": "judge",
+          "role": "primary"
+        },
+        {
+          "name": "probability",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the estimate beside the structured ticket",
+      "api": "probability",
+      "regions": [
+        {
+          "name": "probability-5",
+          "role": "primary"
+        },
+        {
+          "name": "judge",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

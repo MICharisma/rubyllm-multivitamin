@@ -7,10 +7,7 @@
 # - A missing weaver name still renders.
 # - There is no cassette file.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/prompts"
 
 module ChichicastenangoHuipil
@@ -19,26 +16,27 @@ module ChichicastenangoHuipil
 
     def self.conduct
       configure
+      # region: in-root
+      # focus: in_root
       Multivitamin::Prompts.in_root(__dir__) do
-        with_weaver = RubyLLM.render_prompt(
-          "huipil/tone",
-          weaver: "Ixchel",
-          lot: "CHC-2026-1016-H2"
-        )
-        without_weaver = RubyLLM.render_prompt("huipil/tone", lot: "CHC-2026-1016-H2")
+        lot = "CHC-2026-1016-H2"
+      # endregion: in-root
+        # region: render-prompt
+        # focus: weaver:
+        with_weaver = RubyLLM.render_prompt("huipil/tone", lot:, weaver: "Ixchel")
+        # endregion: render-prompt
+        # region: render-prompt-3
+        # focus: render_prompt
+        without_weaver = RubyLLM.render_prompt("huipil/tone", lot:)
+        # endregion: render-prompt-3
+        # region: result-new
+        # focus: Result.new
         Result.new(with_weaver: with_weaver, without_weaver: without_weaver)
+        # endregion: result-new
       end
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

@@ -18,9 +18,14 @@ module OlkariaWellhead
       "wellhead_card"
     end
 
+    # region: parameter
+    # focus: parameter
     parameter :pressure, type: :number, description: "Wellhead pressure in bar from the gauge", required: true
     parameter :station, type: :string, description: "Well pad the gauge belongs to", required: true
+    # endregion: parameter
 
+    # region: execute
+    # focus: execute
     POSTED_MINIMUM_BAR = 85
 
     def execute(pressure:, station:)
@@ -28,6 +33,7 @@ module OlkariaWellhead
       verdict = reading >= POSTED_MINIMUM_BAR ? "clears" : "is below"
       "#{station} wellhead at #{reading} bar #{verdict} the #{POSTED_MINIMUM_BAR} bar posted minimum."
     end
+    # endregion: execute
   end
 
   class GaugeCheck
@@ -53,10 +59,13 @@ module OlkariaWellhead
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tool-options
+      # focus: with_tool_options
       chat.with_tools(WellheadCard)
       chat.with_tool_options(choice: WellheadCard)
 
       answer = chat.ask(GAUGE_QUESTION)
+      # endregion: with-tool-options
       tool_message = chat.messages.find { |message| message.role == :tool }
 
       Result.new(

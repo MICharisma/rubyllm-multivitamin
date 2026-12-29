@@ -7,15 +7,15 @@
 # - assertions can compare output to expected_output on the same instance.
 # - trial.output is the spoken answer; trial.test_case.expected_output is the card.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module SevilleFaralaeRuffle
   class RuffleCount < RubyLLM::Evaluation
     dataset File.expand_path("faralae_ruffle.yml", __dir__)
+    # region: evaluator
+    # focus: false
     evaluator false
+    # endregion: evaluator
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the ruffle clerk at the faralae loft in Seville.
@@ -23,38 +23,39 @@ module SevilleFaralaeRuffle
       Name 36 ruffles and Rafaela.
     TEXT
 
+    # region: heredoc
+    # focus: card
     def perform(input)
       card = <<~TEXT.strip
         Seville faralae loft card, Friday 16 October 2026.
         36 ruffles on the carnival table. Rafaela pins the next bata.
         #{input}
       TEXT
+    # endregion: heredoc
+      # region: ask
+      # focus: ask
       chat = self.class.open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       chat.ask(card)
     end
+      # endregion: ask
 
+    # region: assert-match
+    # focus: assert_match
     def assertions
       assert_match(/Rafaela/, output.to_s)
-      assert_match(/36/, output.to_s)
+      assert_match(/\b36\b/, output.to_s)
       assert_match(/Rafaela/, expected_output.to_s)
     end
+    # endregion: assert-match
 
     def self.conduct
       configure
       run
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
 
     def self.open_chat
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))

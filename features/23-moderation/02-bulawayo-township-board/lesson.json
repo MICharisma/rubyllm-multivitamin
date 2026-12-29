@@ -1,0 +1,44 @@
+{
+  "title": "Bulawayo township board",
+  "source": "township_board.rb",
+  "steps": [
+    {
+      "label": "Screen the board slip",
+      "api": "RubyLLM.moderate",
+      "regions": [
+        {
+          "name": "rubyllm-moderate",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Locate the categories that triggered the flag",
+      "api": "flagged_categories",
+      "regions": [
+        {
+          "name": "flagged-categories",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-moderate",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the named score beside the model",
+      "api": "category_scores",
+      "regions": [
+        {
+          "name": "category-scores",
+          "role": "primary"
+        },
+        {
+          "name": "flagged-categories",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

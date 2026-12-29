@@ -1,0 +1,58 @@
+{
+  "title": "Mutiny Bay remote MCP",
+  "source": "learn_mcp.rb",
+  "steps": [
+    {
+      "label": "Name the remote documentation server",
+      "api": "with_provider_tools",
+      "regions": [
+        {
+          "name": "with-provider-tools",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Restrict automatic calls to document search",
+      "api": "allowed_tools",
+      "regions": [
+        {
+          "name": "allowed-tools",
+          "role": "primary"
+        },
+        {
+          "name": "with-provider-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask the Mutiny Bay question",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "allowed-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the recorded call types and names",
+      "api": "server_tool_calls",
+      "regions": [
+        {
+          "name": "server-tool-calls",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -7,10 +7,7 @@
 # - tokens.cache_read can be 0. A miss is not an error.
 # - Do not pad the standing order just to force a hit. ttl: is slot 02.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module BaselFasnachtLantern
   class FasnachtLantern
@@ -28,28 +25,29 @@ module BaselFasnachtLantern
       configure
 
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
+      # region: with-caching
+      # focus: with_caching
       chat.with_caching
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
+      # endregion: with-caching
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: ask
+      # focus: ask
       brief = chat.ask(BOARD)
+      # endregion: ask
 
       Result.new(
         brief: brief.content,
+        # region: cache-read
+        # focus: cache_read
         cache_read: brief.tokens.cache_read,
         input_tokens: brief.tokens.input
       )
+        # endregion: cache-read
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

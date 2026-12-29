@@ -1,0 +1,44 @@
+{
+  "title": "Iguazú walkway brief",
+  "source": "walkway_brief.rb",
+  "steps": [
+    {
+      "label": "Turn a walkway and instruction into one line",
+      "api": "format_notice",
+      "regions": [
+        {
+          "name": "format-notice",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Format all notices into one dispatch",
+      "api": "Method#to_proc",
+      "regions": [
+        {
+          "name": "method-to-proc",
+          "role": "primary"
+        },
+        {
+          "name": "format-notice",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Estimate the cost in tokens before asking",
+      "api": "count_tokens",
+      "regions": [
+        {
+          "name": "count-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "method-to-proc",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

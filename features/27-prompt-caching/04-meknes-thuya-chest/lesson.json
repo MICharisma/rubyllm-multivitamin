@@ -1,0 +1,58 @@
+{
+  "title": "Meknes thuya chest",
+  "source": "thuya_chest.rb",
+  "steps": [
+    {
+      "label": "Try to turn caching off with nil",
+      "api": "ArgumentError",
+      "regions": [
+        {
+          "name": "argumenterror",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Disable it with an explicit boolean",
+      "api": "with_caching",
+      "regions": [
+        {
+          "name": "with-caching",
+          "role": "primary"
+        },
+        {
+          "name": "argumenterror",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Submit the thuya board without caching",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-caching",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the answer beside the earlier configuration error",
+      "api": "Result.new",
+      "regions": [
+        {
+          "name": "result-new",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

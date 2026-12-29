@@ -19,13 +19,21 @@ module PortoLodgeCask
       "lodge_cask_card"
     end
 
+    # region: parameter
+    # focus: parameter
     parameter :cask, type: :integer, description: "Cask number on the morning lodge round", required: true
+    # endregion: parameter
 
+    # region: initialize
+    # focus: initialize
     def initialize(lodge_book:)
       super()
       @lodge_book = lodge_book
     end
+    # endregion: initialize
 
+    # region: case-in
+    # focus: case
     def execute(cask:)
       case @lodge_book[cask.to_i]
       in { variety:, humidity_pct:, months:, lot: }
@@ -36,6 +44,7 @@ module PortoLodgeCask
         raise KeyError, "Incomplete lodge card for cask #{cask}."
       end
     end
+    # endregion: case-in
   end
 
   class MorningLodge
@@ -64,10 +73,13 @@ module PortoLodgeCask
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tools
+      # focus: with_tools
       chat.with_tools(LodgeCaskCard.new(lodge_book: TODAY))
       chat.with_tool_options(choice: LodgeCaskCard)
 
       answer = chat.ask(CASK_QUESTION)
+      # endregion: with-tools
       tool_message = chat.messages.find { |message| message.role == :tool }
 
       Result.new(

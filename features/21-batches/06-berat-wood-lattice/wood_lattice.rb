@@ -6,10 +6,7 @@
 # - A batch takes chats or embedding requests, not both.
 # - Mixing them raises ArgumentError before any HTTP call.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module BeratWoodLattice
   class LatticeMix
@@ -19,28 +16,29 @@ module BeratWoodLattice
 
     def self.conduct
       configure
+      # region: ask-later
+      # focus: ask_later
       chat = open_chat
       chat.with_instructions("Name 13 screens and Liri.")
       chat.ask_later("Berat lattice card. How many screens on the east rack?")
+      # endregion: ask-later
+      # region: embed-later
+      # focus: embed_later
       embedding = RubyLLM.embed_later(
         LATTICE,
         model: Multivitamin::Models::OPENAI_EMBEDDING,
         provider: :openai
       )
+      # endregion: embed-later
+      # region: argumenterror
+      # focus: ArgumentError
       RubyLLM.batch([chat, embedding])
     rescue ArgumentError => error
       Result.new(error_class: error.class.name, message: error.message)
     end
+      # endregion: argumenterror
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
 
     def self.open_chat(model: nil)
       kwargs = Multivitamin::Models.chat(provider: :openai)

@@ -289,7 +289,7 @@ if HTTP_MODE
   require "webrick"
 
   logger = WEBrick::Log.new(File::NULL)
-  server = WEBrick::HTTPServer.new(Port: HTTP_PORT, Logger: logger, AccessLog: [])
+  server = WEBrick::HTTPServer.new(BindAddress: "127.0.0.1", Port: HTTP_PORT, Logger: logger, AccessLog: [])
   trap("INT") { server.shutdown }
   trap("TERM") { server.shutdown }
 

@@ -1,0 +1,44 @@
+{
+  "title": "Cape Disappointment blast card",
+  "source": "blast_card.rb",
+  "steps": [
+    {
+      "label": "Declare one station and three integer readings",
+      "api": "schema",
+      "regions": [
+        {
+          "name": "schema",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Transcribe the blast card",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "schema",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the parsed pressures and intervals beside the raw text",
+      "api": "parsed",
+      "regions": [
+        {
+          "name": "parsed",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

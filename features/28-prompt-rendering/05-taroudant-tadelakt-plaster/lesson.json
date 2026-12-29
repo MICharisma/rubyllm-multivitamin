@@ -1,0 +1,44 @@
+{
+  "title": "Taroudant tadelakt plaster",
+  "source": "tadelakt.rb",
+  "steps": [
+    {
+      "label": "Pass the plasterer and lot into the template",
+      "api": "render_prompt",
+      "regions": [
+        {
+          "name": "render-prompt",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Render its tone partial separately",
+      "api": "render_prompt",
+      "regions": [
+        {
+          "name": "render-prompt-2",
+          "role": "primary"
+        },
+        {
+          "name": "render-prompt",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the partial with the assembled card",
+      "api": "Result.new",
+      "regions": [
+        {
+          "name": "result-new",
+          "role": "primary"
+        },
+        {
+          "name": "render-prompt-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

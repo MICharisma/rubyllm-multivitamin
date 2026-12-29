@@ -1,0 +1,58 @@
+{
+  "title": "Anacortes retort inputs",
+  "source": "retort_inputs.rb",
+  "steps": [
+    {
+      "label": "Declare the retort supplied by the caller",
+      "api": "inputs",
+      "regions": [
+        {
+          "name": "inputs",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Choose the model from the basket at runtime",
+      "api": "model",
+      "regions": [
+        {
+          "name": "model",
+          "role": "primary"
+        },
+        {
+          "name": "inputs",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Build the cook’s orders from the same input",
+      "api": "instructions",
+      "regions": [
+        {
+          "name": "instructions",
+          "role": "primary"
+        },
+        {
+          "name": "inputs",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Supply basket three and request a log line",
+      "api": "Retort.new",
+      "regions": [
+        {
+          "name": "retort-new",
+          "role": "primary"
+        },
+        {
+          "name": "instructions",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

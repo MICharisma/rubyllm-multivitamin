@@ -1,0 +1,58 @@
+{
+  "title": "Samarkand courtyard queue",
+  "source": "courtyard_queue.rb",
+  "steps": [
+    {
+      "label": "Queue the roster and the courtyard request together",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Observe each available tool result",
+      "api": "after_tool_result",
+      "regions": [
+        {
+          "name": "after-tool-result",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Stop dispatch while the courtyard key needs approval",
+      "api": "waiting?",
+      "regions": [
+        {
+          "name": "waiting",
+          "role": "primary"
+        },
+        {
+          "name": "after-tool-result",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count the saved roles and name the pending call",
+      "api": "each_with_object",
+      "regions": [
+        {
+          "name": "each-with-object",
+          "role": "primary"
+        },
+        {
+          "name": "waiting",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

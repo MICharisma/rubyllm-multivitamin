@@ -9,6 +9,8 @@
 require_relative "../../../support/research"
 
 module IguazuTrailResearchDesk
+  # region: study-new
+  # focus: Study.new
   Study = Data.define(:bank, :question)
   Handover = Data.define(:reports, :sources, :tokens, :jobs)
   STUDIES = [
@@ -17,28 +19,41 @@ module IguazuTrailResearchDesk
     Study.new(:brazil, "Research accessible viewing routes at Iguaçu National Park in Brazil. " \
                       "Distinguish published accessibility guidance from current closure notices; cite official sources.")
   ].freeze
+  # endregion: study-new
 
   class TrailDesk
     attr_reader :jobs
 
     def conduct
+      # region: research-later
+      # focus: research_later
       @context = Multivitamin::Research.context
       @jobs = STUDIES.map do |study|
         @context.research_later(study.question, provider: :vertexai,
                                agent: Multivitamin::Models::VERTEXAI_RESEARCH, provider_tools: [:web_search])
       end
+      # endregion: research-later
+      # region: zip
+      # focus: zip
       reports = STUDIES.map(&:bank).zip(jobs.map(&method(:collect))).to_h
+      # endregion: zip
+      # region: group-by
+      # focus: group_by
       sources = reports.values.flat_map(&:citations).group_by(&:url).transform_values { |citations| citations.map(&:title).uniq }
       tokens = jobs.sum { |job| job.tokens.input.to_i + job.tokens.output.to_i }
       Handover.new(reports, sources, tokens, jobs.map(&:id))
+      # endregion: group-by
     end
 
+    # region: job-wait
+    # focus: job.wait
     def collect(job)
       job.wait(timeout: 600, interval: Multivitamin::Research.interval).message
     rescue RubyLLM::ResearchJob::Error => failure
       raise "Trail research #{failure.job.id} ended #{failure.job.status}: #{failure.job.error}; " \
             "recover jobs: #{jobs.map(&:id).join(', ')}"
     end
+    # endregion: job-wait
 
     def self.search_performed?(report)
       case report.server_tool_calls.map(&:type)

@@ -15,7 +15,8 @@ then takes the 2.8-percent nickel card to `gpt-4.1-mini`.
   `error`, and `attempt`.
 - `after_fallback` sees `succeeded?` and a nil `fallback_error` when
   the spare model answers.
-- The loopback timeouts are not in the cassette. The OpenAI brief is.
+- The [timeout helper](../../../support/cassettes.rb) holds one local
+  connection open. VCR replays the OpenAI brief from the cassette.
 
 **Files**
 

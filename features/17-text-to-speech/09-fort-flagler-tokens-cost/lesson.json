@@ -1,0 +1,44 @@
+{
+  "title": "Fort Flagler tokens and cost",
+  "source": "flagler_cost.rb",
+  "steps": [
+    {
+      "label": "Send one hail from Fort Flagler",
+      "api": "RubyLLM.speak",
+      "regions": [
+        {
+          "name": "rubyllm-speak",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Inspect input and output token counts",
+      "api": "tokens",
+      "regions": [
+        {
+          "name": "tokens",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-speak",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare total cost with its components",
+      "api": "cost",
+      "regions": [
+        {
+          "name": "cost",
+          "role": "primary"
+        },
+        {
+          "name": "tokens",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

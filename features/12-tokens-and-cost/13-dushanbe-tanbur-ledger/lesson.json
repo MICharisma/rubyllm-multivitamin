@@ -1,0 +1,72 @@
+{
+  "title": "Dushanbe tanbur ledger",
+  "source": "tanbur_ledger.rb",
+  "steps": [
+    {
+      "label": "Make one ledger line for glue and one for the player",
+      "api": "line_for",
+      "regions": [
+        {
+          "name": "line-for",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Take the combined work independent of its price",
+      "api": "Tokens.new",
+      "regions": [
+        {
+          "name": "tokens-new",
+          "role": "primary"
+        },
+        {
+          "name": "line-for",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Look up both miniature models for the same provider",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "tokens-new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Price the same work twice and compare",
+      "api": "cost_for",
+      "regions": [
+        {
+          "name": "cost-for",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the shift budget separately from the cheaper choice",
+      "api": "WATCH_BUDGET",
+      "regions": [
+        {
+          "name": "watch-budget",
+          "role": "primary"
+        },
+        {
+          "name": "cost-for",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

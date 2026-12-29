@@ -1,0 +1,58 @@
+{
+  "title": "Trondheim seeded bellows card",
+  "source": "seeded_bellows.rb",
+  "steps": [
+    {
+      "label": "Seed the question and earlier bellows answer locally",
+      "api": "add_message",
+      "regions": [
+        {
+          "name": "add-message",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check the history before making a request",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "add-message",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send just the correction as the new turn",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the original answer remains",
+      "api": "messages",
+      "regions": [
+        {
+          "name": "messages",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

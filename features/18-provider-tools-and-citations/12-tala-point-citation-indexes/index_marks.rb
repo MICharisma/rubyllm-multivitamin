@@ -7,10 +7,7 @@
 # - content[start_index...end_index] equals citation.text.
 # - to_h omits nil fields. url and title stay.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module TalaPointCitationIndexes
   # The clerk at Tala Point, on the west shore of Hood Canal, posts
@@ -47,20 +44,32 @@ module TalaPointCitationIndexes
       configure
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
+      # region: with-provider-tools
+      # focus: with_provider_tools
       chat.with_provider_tools(:web_search)
       brief = chat.ask(QUESTION)
+      # endregion: with-provider-tools
 
+      # region: start-index
+      # focus: start_index
       spans = brief.citations.map do |citation|
         next unless citation.start_index && citation.end_index
+      # endregion: start-index
 
+        # region: range
+        # focus: ...
         brief.content[citation.start_index...citation.end_index]
       end
+        # endregion: range
 
+      # region: to-h
+      # focus: to_h
       Result.new(
         brief: brief.content,
         citations: brief.citations,
         spans: spans,
         hashes: brief.citations.map(&:to_h),
+      # endregion: to-h
         call_types: brief.server_tool_calls.map(&:type),
         cost: brief.cost.total
       )
@@ -73,15 +82,7 @@ module TalaPointCitationIndexes
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

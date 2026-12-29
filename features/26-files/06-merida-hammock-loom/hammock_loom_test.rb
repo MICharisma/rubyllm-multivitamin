@@ -8,12 +8,14 @@ class MeridaHammockLoomNoUploadTest < Minitest::Test
   CASSETTE = File.expand_path("cassettes/hammock_loom.yml", __dir__)
 
   def test_the_flag_keeps_the_card_inline
+    previous = RubyLLM.config.auto_upload_large_files
     result = nil
     Multivitamin::Cassettes.play(__dir__, "hammock_loom") do
       result = MeridaHammockLoom::HammockLoom.conduct
     end
 
     refute result.auto_upload
+    assert_equal previous, RubyLLM.config.auto_upload_large_files
     assert_includes result.brief, "Itzel"
     assert_includes result.brief, "MER-2026-1016-H7"
     assert_equal 1, interactions.length

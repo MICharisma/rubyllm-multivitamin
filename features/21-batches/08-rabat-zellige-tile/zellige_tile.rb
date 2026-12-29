@@ -6,10 +6,7 @@
 # - batch.cancel asks the provider to stop an unfinished batch.
 # - raw_status shows cancelling or cancelled. Already-finished requests still return.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module RabatZelligeTile
   class TileBatch
@@ -32,26 +29,27 @@ module RabatZelligeTile
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
+      # region: rubyllm-batch
+      # focus: RubyLLM.batch
       chat.ask_later(CARD)
       batch = RubyLLM.batch([chat])
+      # endregion: rubyllm-batch
+      # region: cancel
+      # focus: cancel
       batch.cancel
+      # endregion: cancel
       Result.new(
+        # region: cancelled
+        # focus: cancelled?
         raw_status: batch.raw_status,
         status: batch.status,
         cancelled: batch.cancelled?,
         succeeded: batch.succeeded?
+        # endregion: cancelled
       )
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
 
     def self.open_chat(model: nil)
       kwargs = Multivitamin::Models.chat(provider: :openai)

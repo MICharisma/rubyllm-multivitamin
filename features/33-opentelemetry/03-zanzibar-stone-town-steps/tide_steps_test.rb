@@ -16,11 +16,14 @@ class ZanzibarStoneTownStepsTest < Minitest::Test
     chat = capture.spans.find { |span| span.name == "chat gpt-4.1-mini" }
     refute_nil step
     refute_nil tool
+    # region: parent-span-id
+    # focus: parent_span_id
     assert_equal :internal, tool.kind
     assert_equal step.span_id, tool.parent_span_id
     assert_equal step.span_id, chat.parent_span_id
     assert_equal "function", tool.attributes.fetch("gen_ai.tool.type")
     refute_empty tool.attributes.fetch("gen_ai.tool.call.id")
+    # endregion: parent-span-id
     assert_equal 1, capture.spans.count { |span| span.name.start_with?("chat ") }
     refute capture.spans.any? { |span| span.name.include?("step_rope") }
   end

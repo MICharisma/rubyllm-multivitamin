@@ -35,10 +35,18 @@ module MindeloMorna
     def self.conduct
       configure
 
+      # region: find
+      # focus: find
       bare = RubyLLM.models.find(ALIAS)
+      # endregion: find
+      # region: find-2
+      # focus: provider:
       anthropic = RubyLLM.models.find(ALIAS, provider: :anthropic)
       bedrock = RubyLLM.models.find(ALIAS, provider: :bedrock)
+      # endregion: find-2
 
+      # region: provider
+      # focus: provider
       Result.new(
         bare_id: bare.id,
         bare_provider: bare.provider,
@@ -48,6 +56,7 @@ module MindeloMorna
         anthropic_window: anthropic.context_window,
         bedrock_id: bedrock.id,
         bedrock_provider: bedrock.provider,
+      # endregion: provider
         bedrock_family: bedrock.family,
         bedrock_window: bedrock.context_window
       )

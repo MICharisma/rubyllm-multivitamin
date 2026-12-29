@@ -6,10 +6,7 @@
 # - A second ask on the same chat sends the earlier drying card back.
 # - The follow-up does not repeat the card, and the answer still uses it.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module KuchingPepperFollowUp
   # The loft clerk at a Kuching pepper house logs which drying rack was
@@ -49,19 +46,31 @@ module KuchingPepperFollowUp
       configure
 
       chat = open_chat
+      # region: ask
+      # focus: ask
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       late_rack = chat.ask(DRYING_QUESTION)
+      # endregion: ask
+      # region: ask-2
+      # focus: ask
       come_up = chat.ask(FOLLOW_UP)
+      # endregion: ask-2
 
       Result.new(
         late_rack: late_rack.content,
         come_up: come_up.content,
+        # region: reverse-each
+        # focus: reverse_each
         roles: chat.messages.map(&:role),
-        follow_up_text: chat.messages.select { |message| message.role == :user }.last.content,
+        follow_up_text: chat.messages.reverse_each.find { |message| message.role == :user }.content,
+        # endregion: reverse-each
+        # region: any
+        # focus: any?
         card_still_present: chat.messages.any? { |message|
           message.role == :user && message.content.include?("Rack 7")
         }
+        # endregion: any
       )
     end
 
@@ -71,15 +80,7 @@ module KuchingPepperFollowUp
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

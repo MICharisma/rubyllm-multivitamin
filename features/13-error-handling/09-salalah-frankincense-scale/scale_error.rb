@@ -9,10 +9,7 @@
 #   application, not for the model.
 
 require "json"
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module SalalahFrankincenseScale
   class ScaleHouseDark < StandardError
@@ -29,9 +26,12 @@ module SalalahFrankincenseScale
       "salalah_beam_scale"
     end
 
+    # region: execute
+    # focus: execute
     def execute
       { error: "Salalah beam-scale offline since 04:10. Weigh the Hojari lot on the hand-beam." }
     end
+    # endregion: execute
   end
 
   class ScaleHouseLamp < RubyLLM::Tool
@@ -41,9 +41,12 @@ module SalalahFrankincenseScale
       "scale_house_lamp"
     end
 
+    # region: raise
+    # focus: raise
     def execute
       raise ScaleHouseDark, "The scale-house lamp is out; the clerk will not read a dark board."
     end
+    # endregion: raise
   end
 
   class ScaleError
@@ -79,12 +82,17 @@ module SalalahFrankincenseScale
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tools
+      # focus: with_tools
       chat.with_tools(SalalahBeamScale)
       chat.with_tool_options(choice: SalalahBeamScale)
       brief = chat.ask(GAUGE_QUESTION)
       tool_message = chat.messages.find { |message| message.role == :tool }
+      # endregion: with-tools
 
       lamp_error = nil
+      # region: rescue
+      # focus: rescue
       lamp = open_chat
       lamp.with_tools(ScaleHouseLamp)
       lamp.with_tool_options(choice: ScaleHouseLamp)
@@ -93,13 +101,17 @@ module SalalahFrankincenseScale
       rescue ScaleHouseDark => raised
         lamp_error = raised
       end
+      # endregion: rescue
 
       Result.new(
+        # region: is-a
+        # focus: is_a?
         brief: brief.content,
         tool_content: tool_message&.content,
         roles: chat.messages.map(&:role),
         lamp_error: lamp_error,
         lamp_is_llm_error: lamp_error.is_a?(RubyLLM::Error)
+        # endregion: is-a
       )
     end
 
@@ -107,15 +119,7 @@ module SalalahFrankincenseScale
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 90
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 90)
   end
 end
 

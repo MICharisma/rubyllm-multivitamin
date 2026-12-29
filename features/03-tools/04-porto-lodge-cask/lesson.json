@@ -1,0 +1,58 @@
+{
+  "title": "Porto lodge cask book",
+  "source": "cask_card.rb",
+  "steps": [
+    {
+      "label": "Require a cask number",
+      "api": "parameter",
+      "regions": [
+        {
+          "name": "parameter",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Put the lodge book on this instance",
+      "api": "initialize",
+      "regions": [
+        {
+          "name": "initialize",
+          "role": "primary"
+        },
+        {
+          "name": "parameter",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Destructure a card and distinguish missing from incomplete",
+      "api": "case/in",
+      "regions": [
+        {
+          "name": "case-in",
+          "role": "primary"
+        },
+        {
+          "name": "initialize",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Register the instance but choose it by class",
+      "api": "with_tools",
+      "regions": [
+        {
+          "name": "with-tools",
+          "role": "primary"
+        },
+        {
+          "name": "initialize",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

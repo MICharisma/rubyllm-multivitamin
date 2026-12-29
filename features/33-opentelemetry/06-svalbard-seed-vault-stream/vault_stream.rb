@@ -13,17 +13,29 @@ require_relative "../../../support/tracing"
 module SvalbardSeedVaultStream
   def self.conduct
     Multivitamin::Runtime.configure(provider: :openrouter)
+    # region: tracing-capture
+    # focus: Tracing.capture
     Multivitamin::Tracing.capture do |exporter|
       pieces = []
       observations = []
+    # endregion: tracing-capture
+      # region: with-thinking
+      # focus: with_thinking
       chat = RubyLLM.chat(model: Multivitamin::Models::CHAT, provider: :openrouter, assume_model_exists: true)
       chat.with_thinking(false)
       chat.with_instructions("Brief the Svalbard seed-vault transfer from the card only. Name Ingrid, chamber 2, and 10:10.")
+      # endregion: with-thinking
+      # region: finished-spans
+      # focus: finished_spans
       message = chat.ask("Transfer card: Ingrid moves the sealed barley tray to chamber 2 at 10:10. Give the spoken handover.") do |chunk|
         pieces << chunk.content
         observations << [exporter.finished_spans.size, OpenTelemetry::Trace.current_span.context.valid?]
       end
+      # endregion: finished-spans
+      # region: filter-map
+      # focus: filter_map
       { message: message, speech: pieces.filter_map { |piece| piece unless piece.to_s.empty? }.join, observations: observations }
+      # endregion: filter-map
     end
   end
 end

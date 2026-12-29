@@ -1,0 +1,44 @@
+{
+  "title": "Berat wood-lattice mix raises",
+  "source": "wood_lattice.rb",
+  "steps": [
+    {
+      "label": "Prepare one lattice question",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Prepare a vector for the same workshop",
+      "api": "embed_later",
+      "regions": [
+        {
+          "name": "embed-later",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Catch the mixed-request rejection",
+      "api": "ArgumentError",
+      "regions": [
+        {
+          "name": "argumenterror",
+          "role": "primary"
+        },
+        {
+          "name": "embed-later",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

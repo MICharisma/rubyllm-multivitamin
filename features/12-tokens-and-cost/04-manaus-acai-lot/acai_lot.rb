@@ -7,10 +7,7 @@
 # - The longer lot card reports more input tokens than the one-line hail.
 # - Output caps are left unset. The comparison is the prompt size.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module ManausAcaiLot
   # The lot clerk at the Manaus açaí shed reads a full lot card, then a
@@ -52,23 +49,32 @@ module ManausAcaiLot
     def self.conduct
       configure
 
+      # region: ask
+      # focus: ask
       lot_chat = open_chat
       lot_chat.with_instructions(INSTRUCTIONS)
       lot_chat.with_temperature(0.2)
       lot = lot_chat.ask(LOT_CARD)
+      # endregion: ask
 
+      # region: ask-2
+      # focus: ask
       hail_chat = open_chat
       hail_chat.with_instructions(INSTRUCTIONS)
       hail_chat.with_temperature(0.2)
       hail = hail_chat.ask(HAIL)
+      # endregion: ask-2
 
       Result.new(
         lot_brief: lot.content,
         hail_brief: hail.content,
+        # region: tokens
+        # focus: tokens
         lot_input: lot.tokens.input,
         hail_input: hail.tokens.input,
         lot_output: lot.tokens.output,
         hail_output: hail.tokens.output
+        # endregion: tokens
       )
     end
 
@@ -76,15 +82,7 @@ module ManausAcaiLot
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openrouter))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter)
   end
 end
 

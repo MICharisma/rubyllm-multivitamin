@@ -1,0 +1,58 @@
+{
+  "title": "Harare mbira-key clerk",
+  "source": "key_clerk.rb",
+  "steps": [
+    {
+      "label": "Add the wax rule to the standing workshop rule",
+      "api": "with_instructions",
+      "regions": [
+        {
+          "name": "with-instructions",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask about the mbira key",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-instructions",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find system rows and reload the key log",
+      "api": "where",
+      "regions": [
+        {
+          "name": "where",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the rules in order and compare counts after reload",
+      "api": "order",
+      "regions": [
+        {
+          "name": "order",
+          "role": "primary"
+        },
+        {
+          "name": "where",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

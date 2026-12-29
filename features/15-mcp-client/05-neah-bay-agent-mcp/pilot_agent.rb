@@ -7,19 +7,19 @@
 # - A block runs when the chat is built.
 # - Agent.chat.ask uses those servers without a separate with_mcp.
 
-require "logger"
 require "rbconfig"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module NeahBayAgentMcp
   SERVER = File.expand_path("../stdio_server.rb", __dir__)
   PROFILE = File.expand_path("desk.json", __dir__)
 
+  # region: command
+  # focus: command
   class NeahBayPilotDesk < RubyLLM::MCP
     command RbConfig.ruby, SERVER, PROFILE
   end
+  # endregion: command
 
   class PilotBoardingClerk < RubyLLM::Agent
     model Multivitamin::Models::OPENAI_CHAT, provider: :openai
@@ -30,9 +30,12 @@ module NeahBayAgentMcp
       Answer in one sentence. Include the boarding time the desk returns.
       Name the cutter Makah.
     TEXT
+    # region: mcp
+    # focus: mcp
     mcp { NeahBayPilotDesk.new }
     tool_options choice: "pilot_ladder"
   end
+    # endregion: mcp
 
   class PilotAgent
     LADDER_QUESTION = <<~TEXT.strip
@@ -45,11 +48,17 @@ module NeahBayAgentMcp
 
     def self.conduct
       configure
+      # region: chat
+      # focus: chat
       chat = PilotBoardingClerk.chat
+      desk = chat.mcp.neah_bay_pilot_desk
+      # endregion: chat
+      # region: ask
+      # focus: ask
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
       answer = chat.ask(LADDER_QUESTION)
       tool_message = chat.messages.find { |message| message.role == :tool }
-      desk = chat.mcp.neah_bay_pilot_desk
+      # endregion: ask
 
       Result.new(
         answer: answer.content,
@@ -57,19 +66,14 @@ module NeahBayAgentMcp
         tool_content: tool_message&.content,
         server_names: chat.mcp.to_a.map(&:name)
       )
+    # region: ensure
+    # focus: ensure
     ensure
       desk&.close
     end
+    # endregion: ensure
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

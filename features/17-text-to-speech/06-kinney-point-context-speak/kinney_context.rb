@@ -7,10 +7,7 @@
 # - The global default_speech_model is left as it was.
 # - ctx.speak returns the same Speech shape as RubyLLM.speak.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module KinneyPointContextSpeak
   # The flood watch at Kinney Point on Marrowstone Island speaks through
@@ -30,31 +27,35 @@ module KinneyPointContextSpeak
 
     def self.conduct
       configure
+      # region: rubyllm-context
+      # focus: RubyLLM.context
       marrowstone = RubyLLM.context do |config|
         Multivitamin::Models.configure(config, provider: :openai)
         config.default_speech_model = Multivitamin::Models::OPENAI_SPEECH
       end
+      # endregion: rubyllm-context
 
+      # region: speak
+      # focus: speak
       speech = marrowstone.speak(HAIL, provider: :openai)
+      # endregion: speak
 
+      # region: voice
+      # focus: voice
       Result.new(
         context_model: speech.model,
         context_voice: speech.voice,
         context_mime: speech.mime_type,
+      # endregion: voice
+        # region: default-speech-model
+        # focus: default_speech_model
         global_default: RubyLLM.config.default_speech_model,
         context_default: marrowstone.config.default_speech_model
       )
+        # endregion: default-speech-model
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

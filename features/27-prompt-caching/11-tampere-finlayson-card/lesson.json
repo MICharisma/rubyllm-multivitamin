@@ -1,0 +1,58 @@
+{
+  "title": "Tampere Finlayson card",
+  "source": "finlayson_card.rb",
+  "steps": [
+    {
+      "label": "Declare caching on the mill clerk class",
+      "api": "caching",
+      "regions": [
+        {
+          "name": "caching",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Set the Finlayson standing orders",
+      "api": "instructions",
+      "regions": [
+        {
+          "name": "instructions",
+          "role": "primary"
+        },
+        {
+          "name": "caching",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass only model choices when creating the clerk",
+      "api": "slice",
+      "regions": [
+        {
+          "name": "slice",
+          "role": "primary"
+        },
+        {
+          "name": "instructions",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Identify the agent that answered the mill card",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "slice",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

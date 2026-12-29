@@ -10,22 +10,30 @@
 require_relative "../../../support/runtime"
 
 module TromsoAuroraProxy
-  # The timeout scenarios bypass VCR for 127.0.0.1. Use localhost so
-  # this proxy still replays when every feature shares one process.
+  # The recorded proxy address belongs to this observatory’s cassette.
   PROXY_BASE = "http://localhost:8080/model/proxy/7/v1"
   module_function
 
   def conduct
+    # region: rubyllm-context
+    # focus: RubyLLM.context
     context = RubyLLM.context do |config|
       Multivitamin::Runtime.apply(config, provider: :gpustack)
       config.gpustack_api_base = ENV.fetch("GPUSTACK_API_BASE", PROXY_BASE)
     end
+    # endregion: rubyllm-context
+    # region: tokenize
+    # focus: tokenize
     tokenization = context.tokenize(
       "Tromsø aurora board: Sigrid closes lens TRO-3 at 23:40; cloud cover 7/8.",
       model: Multivitamin::Models::GPUSTACK_TOKENIZER, provider: :gpustack, assume_model_exists: true
     )
+    # endregion: tokenize
+    # region: each-cons
+    # focus: each_cons
     { tokenization: tokenization, pairs: tokenization.ids.each_cons(2).to_a,
       proxy_base: context.config.gpustack_api_base }
+    # endregion: each-cons
   end
 end
 

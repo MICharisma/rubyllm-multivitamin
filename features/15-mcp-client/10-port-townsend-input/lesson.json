@@ -1,0 +1,58 @@
+{
+  "title": "Port Townsend input-request pause",
+  "source": "slip_pause.rb",
+  "steps": [
+    {
+      "label": "Let the ferry desk request a choice",
+      "api": "with_mcp",
+      "regions": [
+        {
+          "name": "with-mcp",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Take the waiting request from the chat",
+      "api": "pending_inputs",
+      "regions": [
+        {
+          "name": "pending-inputs",
+          "role": "primary"
+        },
+        {
+          "name": "with-mcp",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Supply slip A on that request",
+      "api": "answer",
+      "regions": [
+        {
+          "name": "answer",
+          "role": "primary"
+        },
+        {
+          "name": "pending-inputs",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Resume the turn and locate the tool result",
+      "api": "complete",
+      "regions": [
+        {
+          "name": "complete",
+          "role": "primary"
+        },
+        {
+          "name": "answer",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

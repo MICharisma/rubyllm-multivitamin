@@ -1,0 +1,44 @@
+{
+  "title": "Ghent bobbin lace",
+  "source": "bobbin_lace.rb",
+  "steps": [
+    {
+      "label": "Upload the lace lot for batch use",
+      "api": "RubyLLM.upload",
+      "regions": [
+        {
+          "name": "rubyllm-upload",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Retrieve the stored content by ID",
+      "api": "download",
+      "regions": [
+        {
+          "name": "download",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-upload",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the bytes, size and permitted purpose",
+      "api": "to_blob",
+      "regions": [
+        {
+          "name": "to-blob",
+          "role": "primary"
+        },
+        {
+          "name": "download",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

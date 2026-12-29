@@ -13,15 +13,27 @@ module SamarkandRegistanLabel
   module_function
 
   def conduct
+    # region: tokenize
+    # focus: tokenize
     context = RubyLLM.context { |config| Multivitamin::Runtime.apply(config, provider: :xai) }
     tokenization = context.tokenize(
       "Registan tile, tile, tile: Dilshod checks turquoise panel SAM-8.",
       model: Multivitamin::Models::XAI_TOKENIZER, provider: :xai
     )
+    # endregion: tokenize
+    # region: fetch
+    # focus: fetch
     fragments = tokenization.raw.fetch("token_ids").map { _1.fetch("string_token") }
+    # endregion: fetch
+    # region: zip
+    # focus: zip
     ordered = tokenization.ids.zip(fragments)
+    # endregion: zip
+    # region: filter-map
+    # focus: filter_map
     repeated = ordered.filter_map { |id, fragment| id if fragment.strip == "tile" }
     { tokenization: tokenization, ordered: ordered, repeated: repeated }
+    # endregion: filter-map
   end
 end
 

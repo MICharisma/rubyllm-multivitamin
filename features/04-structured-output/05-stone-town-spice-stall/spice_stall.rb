@@ -12,20 +12,29 @@ require "json"
 require_relative "../../../support/runtime"
 
 module StoneTownSpiceStall
+  # region: hash
+  # focus: properties
   STALL_SCHEMA = {
     type: "object",
     properties: {
       stall: { type: "string", description: "Stall number on the Darajani spice lane" },
       seller: { type: "string", description: "Seller at the stall, as written" },
       frontage_m: { type: "number", description: "Frontage of the stall in metres" },
+  # endregion: hash
+      # region: enum
+      # focus: enum
       aisle: {
         type: "string",
         enum: ["left", "right"],
         description: "Which side of the lane the stall faces"
       }
+      # endregion: enum
     },
+    # region: required
+    # focus: required
     required: %w[stall seller frontage_m aisle],
     additionalProperties: false
+    # endregion: required
   }.freeze
 
   class StallAssignment
@@ -51,11 +60,17 @@ module StoneTownSpiceStall
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-schema
+      # focus: with_schema
       chat.with_schema(STALL_SCHEMA)
       answer = chat.ask(ASSIGNMENT)
+      # endregion: with-schema
 
+      # region: parsed
+      # focus: parsed
       Result.new(
         parsed: answer.parsed,
+      # endregion: parsed
         roles: chat.messages.map(&:role),
         finish: answer.finish_reason,
         input_tokens: answer.tokens.input,

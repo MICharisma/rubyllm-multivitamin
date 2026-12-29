@@ -1,0 +1,58 @@
+{
+  "title": "Hong Kong steamer temperature cleared",
+  "source": "steamer_clear.rb",
+  "steps": [
+    {
+      "label": "Hold the temperature for the siu mai question",
+      "api": "with_temperature",
+      "regions": [
+        {
+          "name": "with-temperature",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Clear the sampling override and read it back",
+      "api": "with_temperature",
+      "regions": [
+        {
+          "name": "with-temperature-2",
+          "role": "primary"
+        },
+        {
+          "name": "with-temperature",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask about har gow on the same chat",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-temperature-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the two settings alongside the conversation",
+      "api": "temperature",
+      "regions": [
+        {
+          "name": "temperature",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

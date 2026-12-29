@@ -1,0 +1,44 @@
+{
+  "title": "Valparaíso funicular",
+  "source": "funicular_card.rb",
+  "steps": [
+    {
+      "label": "Upload the funicular card and reload its metadata",
+      "api": "UploadedFile.find",
+      "regions": [
+        {
+          "name": "uploadedfile-find",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Try to retrieve the contents independently",
+      "api": "download",
+      "regions": [
+        {
+          "name": "download",
+          "role": "primary"
+        },
+        {
+          "name": "uploadedfile-find",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the successful lookup with the download refusal",
+      "api": "purpose",
+      "regions": [
+        {
+          "name": "purpose",
+          "role": "primary"
+        },
+        {
+          "name": "download",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Lusaka night-ward handover",
+  "source": "ward_logs.rb",
+  "steps": [
+    {
+      "label": "Embed the handover before the ward logs",
+      "api": "RubyLLM.embed",
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Take the first vector for the question",
+      "api": "fetch",
+      "regions": [
+        {
+          "name": "fetch",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-embed",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Rank the remaining vectors with the one-row offset",
+      "api": "sort_by",
+      "regions": [
+        {
+          "name": "sort-by",
+          "role": "primary"
+        },
+        {
+          "name": "fetch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the winning title and the cost of the entire search",
+      "api": "Result.new",
+      "regions": [
+        {
+          "name": "result-new",
+          "role": "primary"
+        },
+        {
+          "name": "sort-by",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

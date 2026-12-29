@@ -45,19 +45,31 @@ module CuscoTerraceCheckpoint
     self.max_resumptions = 2
     self.resume_options = { wait: 0 }
 
+    # region: step
+    # focus: step
     def perform(watch_id)
       watch = TerraceKeeper.find(watch_id)
       step :terrace_turns, start: 0 do |checkpoint|
+    # endregion: step
+        # region: advance
+        # focus: advance!
         until watch.complete? || watch.waiting?
           watch.step
           checkpoint.advance!
+        # endregion: advance
+          # region: interrupt
+          # focus: interrupt!
           # Exercise a deploy boundary after persisted progress, once.
           interrupt!(reason: :deploy) unless checkpoint.resumed?
         end
       end
+          # endregion: interrupt
+      # region: step-4
+      # focus: step
       step :file_handover do
         watch.watch_entries.last.content
       end
+      # endregion: step-4
     end
   end
 

@@ -1,0 +1,68 @@
+{
+  "title": "Zanzibar Stone Town tide steps",
+  "source": "tide_steps.rb",
+  "steps": [
+    {
+      "label": "Read the landing’s posted clearance",
+      "api": "RubyLLM::Tool",
+      "regions": [
+        {
+          "name": "rubyllm-tool",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Open the landing inspection step",
+      "api": "workflow.step",
+      "regions": [
+        {
+          "name": "workflow-step",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Choose the tide tool over the spare rope",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "workflow-step",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Stop with the tide card in hand",
+      "api": "run_tools",
+      "regions": [
+        {
+          "name": "run-tools",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Trace the tool and chat to the same inspection",
+      "api": "parent_span_id",
+      "regions": [
+        {
+          "name": "tide_steps_test.rb#parent-span-id",
+          "role": "primary"
+        },
+        {
+          "name": "run-tools",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

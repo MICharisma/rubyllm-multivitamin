@@ -37,10 +37,15 @@ module RapaNuiQuarryStop
 
   def self.conduct
     prepare!
+    # region: cancel
+    # focus: cancel
     watch = QuarryKeeper.create!
     watch.ask_later("Rano Raraku ranger card: halt the east quarry survey pending a rockfall inspection.")
     WatchLog.find(watch.id).cancel
     requested = WatchLog.find(watch.id).cancelled?
+    # endregion: cancel
+    # region: cancellederror
+    # focus: CancelledError
     worker = QuarryKeeper.find(watch.id)
     interrupted = false
     begin
@@ -48,9 +53,13 @@ module RapaNuiQuarryStop
     rescue RubyLLM::CancelledError
       interrupted = true
     end
+    # endregion: cancellederror
+    # region: cancelled
+    # focus: cancelled?
     StopReceipt.new(requested: requested, interrupted: interrupted,
                     consumed: !WatchLog.find(watch.id).cancelled?,
                     roles: WatchLog.find(watch.id).watch_entries.map { _1.role.to_sym })
+    # endregion: cancelled
   end
 end
 

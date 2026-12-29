@@ -1,0 +1,72 @@
+{
+  "title": "Hallstatt salt-mine face",
+  "source": "mine_face.rb",
+  "steps": [
+    {
+      "label": "Specify a station argument",
+      "api": "parameter",
+      "regions": [
+        {
+          "name": "parameter",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Recognize the Hallstatt station",
+      "api": "match?",
+      "regions": [
+        {
+          "name": "match",
+          "role": "primary"
+        },
+        {
+          "name": "parameter",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the salt face through its card",
+      "api": "with_tools",
+      "regions": [
+        {
+          "name": "with-tools",
+          "role": "primary"
+        },
+        {
+          "name": "match",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Separate the recorded call from its reply",
+      "api": "tool_calls",
+      "regions": [
+        {
+          "name": "tool-calls",
+          "role": "primary"
+        },
+        {
+          "name": "with-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which station the model asked for",
+      "api": "fetch",
+      "regions": [
+        {
+          "name": "fetch",
+          "role": "primary"
+        },
+        {
+          "name": "tool-calls",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

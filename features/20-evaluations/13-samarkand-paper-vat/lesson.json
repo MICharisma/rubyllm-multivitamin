@@ -1,0 +1,72 @@
+{
+  "title": "Samarkand paper-vat desk capstone",
+  "source": "paper_vat.rb",
+  "steps": [
+    {
+      "label": "Set the correctness and vat-name criteria",
+      "api": "evaluation",
+      "regions": [
+        {
+          "name": "evaluation",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Build the paper-yard question from case fields",
+      "api": "fetch",
+      "regions": [
+        {
+          "name": "fetch",
+          "role": "primary"
+        },
+        {
+          "name": "evaluation",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Get the clerk’s reply",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "fetch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record each completed case",
+      "api": "run",
+      "regions": [
+        {
+          "name": "run",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Save and reopen the full trial report",
+      "api": "save",
+      "regions": [
+        {
+          "name": "save",
+          "role": "primary"
+        },
+        {
+          "name": "run",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

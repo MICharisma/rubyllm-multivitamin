@@ -8,15 +8,14 @@
 # - provider_options: { quality: "low" } merges onto the images payload.
 # - The Image carries model, mime_type, and the prompt that was sent.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module JaipurKiteTissueBoard
   # The kite loft at Johari Bazaar wants a watercolor of the posted
   # tissue-color board before the clerk briefs Farida and Rohan.
   class KiteTissueWatercolor
+    # region: heredoc
+    # focus: <<~TEXT
     PROMPT = <<~TEXT.strip
       Watercolor of the posted tissue-color board at Atelier Rohan, Johari Bazaar, Jaipur, on the eve of Uttarayan.
       Chalked colors: saffron tissue 07:15, 36 sheets; indigo tissue 14:40, 64 sheets.
@@ -24,14 +23,20 @@ module JaipurKiteTissueBoard
       Atelier reference: loft card JA-17.
       Documentary, not decorative. No people.
     TEXT
+    # endregion: heredoc
 
     Result = Struct.new(:image, :prompt, :model, :mime_type, :base64, keyword_init: true)
 
     def self.conduct
       configure
 
+      # region: rubyllm-paint
+      # focus: RubyLLM.paint
       image = RubyLLM.paint(PROMPT, **Multivitamin::Models.image_paint)
+      # endregion: rubyllm-paint
 
+      # region: base64
+      # focus: base64?
       Result.new(
         image: image,
         prompt: PROMPT,
@@ -39,17 +44,10 @@ module JaipurKiteTissueBoard
         mime_type: image.mime_type,
         base64: image.base64?
       )
+      # endregion: base64
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

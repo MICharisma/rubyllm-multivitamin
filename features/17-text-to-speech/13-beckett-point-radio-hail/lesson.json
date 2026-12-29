@@ -1,0 +1,58 @@
+{
+  "title": "Beckett Point radio hail capstone",
+  "source": "beckett_radio.rb",
+  "steps": [
+    {
+      "label": "Draft the radio card on the chat",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the finished text to the voice model",
+      "api": "RubyLLM.speak",
+      "regions": [
+        {
+          "name": "rubyllm-speak",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "File the recording at Beckett Point",
+      "api": "save",
+      "regions": [
+        {
+          "name": "save",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-speak",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the file back beside the words and roles",
+      "api": "File.binread",
+      "regions": [
+        {
+          "name": "file-binread",
+          "role": "primary"
+        },
+        {
+          "name": "save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

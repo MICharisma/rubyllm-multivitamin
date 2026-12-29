@@ -7,39 +7,37 @@
 # - The upload does not start a batch. It only stores the file.
 # - filename and mime_type come back on the UploadedFile.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module NelsonHopsKiln
   class HopsKiln
+    # region: file-expand-path
+    # focus: File.expand_path
     SHEET = File.expand_path("hops-batch.jsonl", __dir__)
+    # endregion: file-expand-path
 
     Result = Struct.new(:file_id, :filename, :purpose, :byte_size, keyword_init: true)
 
     def self.conduct
       configure
 
+      # region: rubyllm-upload
+      # focus: "batch"
       file = RubyLLM.upload(SHEET, provider: :openai, purpose: "batch")
+      # endregion: rubyllm-upload
 
       Result.new(
+        # region: byte-size
+        # focus: byte_size
         file_id: file.id,
         filename: file.filename,
         purpose: file.purpose,
         byte_size: file.byte_size
       )
+        # endregion: byte-size
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

@@ -1,0 +1,44 @@
+{
+  "title": "Gqeberha cycad nursery",
+  "source": "cycad_raw.rb",
+  "steps": [
+    {
+      "label": "Select the first raw nursery result",
+      "api": "raw",
+      "regions": [
+        {
+          "name": "raw",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the overall verdict and original response ID",
+      "api": "flagged?",
+      "regions": [
+        {
+          "name": "flagged",
+          "role": "primary"
+        },
+        {
+          "name": "raw",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare category inputs with normalized score keys",
+      "api": "category_applied_input_types",
+      "regions": [
+        {
+          "name": "category-applied-input-types",
+          "role": "primary"
+        },
+        {
+          "name": "flagged",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

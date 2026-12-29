@@ -29,9 +29,12 @@ module BergenFloyenClosure
 
   class LiftClosure < RubyLLM::Tool
     description "Lift the Fløyen upper path closure after a ranger decision"
+    # region: execute
+    # focus: execute
     requires_approval
     def self.tool_name = "lift_closure"
     def execute = raise("The Bergen closure must stay in force")
+    # endregion: execute
   end
 
   class Ranger < RubyLLM::Agent
@@ -47,9 +50,14 @@ module BergenFloyenClosure
 
   def self.conduct
     prepare!
+    # region: ask
+    # focus: ask
     watch = Ranger.create!
     watch.ask("Fløyen board: upper path closed for wind. Ask the ranger to lift the closure.")
     decisions = [{ watch_id: watch.id, decision: :deny }]
+    # endregion: ask
+    # region: deny
+    # focus: deny
     decisions.each do |decision|
       case decision
       in { watch_id:, decision: :deny }
@@ -58,10 +66,14 @@ module BergenFloyenClosure
         ClosureJob.perform_later(watch_id)
       end
     end
+    # endregion: deny
+    # region: drain
+    # focus: drain
     Multivitamin::Durable.drain
     found = Ranger.find(watch.id)
     { approval: RubyLLM::ActiveRecord::ToolCall.first.approval,
       tool_result: found.watch_entries.find_by(role: :tool).content, brief: found.watch_entries.last.content }
+    # endregion: drain
   end
 end
 

@@ -1,0 +1,44 @@
+{
+  "title": "Khartoum hibiscus karkade",
+  "source": "karkade.rb",
+  "steps": [
+    {
+      "label": "Switch off the registered control on the hibiscus desk",
+      "api": "with_thinking",
+      "regions": [
+        {
+          "name": "with-thinking",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send the karkade notice as usual",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-thinking",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the enabled state and optional text on the result",
+      "api": "thinking",
+      "regions": [
+        {
+          "name": "thinking",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

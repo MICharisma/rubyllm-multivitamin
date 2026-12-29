@@ -19,15 +19,27 @@ module LuangPrabangFerryLedger
     snapshot = -> { callbacks.dup }
     chat = RubyLLM.chat(model: Multivitamin::Models::OPENAI_CHAT, provider: :openai)
       .with_instructions("You are the Luang Prabang ferry clerk. Answer from the landing board in one sentence.")
+    # region: after-message
+    # focus: after_message
     chat.after_message { |message| callbacks << message.role }
     chat.ask_later("Ban Xieng Mene landing: Kham holds ferry LPB-6 until 10:25. When can LPB-6 leave?")
+    # endregion: after-message
+    # region: count-tokens
+    # focus: count_tokens
     estimate = chat.count_tokens
     before_callbacks = snapshot.call
+    # endregion: count-tokens
+    # region: complete
+    # focus: complete
     response = chat.complete
     usage = %i[input output].zip([response.tokens.input, response.tokens.output]).to_h
+    # endregion: complete
+    # region: sum
+    # focus: sum
     Ledger.new(estimate: estimate, input: usage.fetch(:input), output: usage.fetch(:output),
       total: usage.values.sum, brief: response.content, before_callbacks: before_callbacks,
       callbacks: snapshot.call, roles: chat.messages.map(&:role))
+    # endregion: sum
   end
 end
 

@@ -1,0 +1,44 @@
+{
+  "title": "Bukhara suzani cache",
+  "source": "suzani_cache.rb",
+  "steps": [
+    {
+      "label": "Request an explicit cache for the suzani policy",
+      "api": "RubyLLM.cache",
+      "regions": [
+        {
+          "name": "rubyllm-cache",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Set a one-hour lifetime in seconds",
+      "api": "ttl",
+      "regions": [
+        {
+          "name": "ttl",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-cache",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Preserve the unsupported operation’s message",
+      "api": "RubyLLM::Error",
+      "regions": [
+        {
+          "name": "rubyllm-error",
+          "role": "primary"
+        },
+        {
+          "name": "ttl",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

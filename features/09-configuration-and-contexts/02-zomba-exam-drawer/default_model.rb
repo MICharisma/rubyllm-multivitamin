@@ -47,6 +47,8 @@ module ZombaExamDrawer
 
     def self.conduct
       configure
+      # region: except
+      # focus: except
       default_args = chat_args
       named_args = named_chat_args
 
@@ -54,17 +56,24 @@ module ZombaExamDrawer
       default_chat.with_instructions(INSTRUCTIONS)
       default_chat.with_temperature(0.2)
       default_reply = default_chat.ask(CABINET_QUESTION)
+      # endregion: except
 
+      # region: ask
+      # focus: ask
       named_chat = open_chat(named_args)
       named_chat.with_instructions(INSTRUCTIONS)
       named_chat.with_temperature(0.2)
       named_reply = named_chat.ask(CABINET_QUESTION)
+      # endregion: ask
 
+      # region: message-model
+      # focus: default_reply.model
       Result.new(
         default_reply: default_reply.content,
         named_reply: named_reply.content,
         default_model_id: default_reply.model,
         named_model_id: named_reply.model,
+      # endregion: message-model
         configured_default: RubyLLM.config.default_model,
         named_slug: named_args.fetch(:model)
       )
@@ -83,9 +92,12 @@ module ZombaExamDrawer
     end
 
     def self.configure
+      # region: default-model
+      # focus: default_model
       RubyLLM.configure do |config|
         Multivitamin::Models.configure(config, provider: :openrouter)
         config.default_model = chat_args.fetch(:model)
+      # endregion: default-model
         config.max_retries = 0
         config.request_timeout = 120
         config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)

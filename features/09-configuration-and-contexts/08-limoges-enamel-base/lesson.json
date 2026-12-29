@@ -1,0 +1,44 @@
+{
+  "title": "Limoges enamel OpenRouter base URL",
+  "source": "enamel_base.rb",
+  "steps": [
+    {
+      "label": "Choose a studio endpoint and local registry file",
+      "api": "openrouter_api_base",
+      "regions": [
+        {
+          "name": "openrouter-api-base",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the firing schedule through that context",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "openrouter-api-base",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which proxy, base and file the studio inherited",
+      "api": "http_proxy",
+      "regions": [
+        {
+          "name": "http-proxy",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

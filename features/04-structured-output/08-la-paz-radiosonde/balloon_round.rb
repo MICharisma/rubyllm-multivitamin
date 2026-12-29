@@ -15,15 +15,20 @@ module LaPazRadiosonde
     title "balloon_round"
     description "El Alto radiosonde clipboard"
 
+    # region: integer
+    # focus: integer
     number :pressure_inhg, description: "Altimeter in inches of mercury, as a number, not a string"
     integer :wind_knots, description: "Wind speed in knots, as an integer"
     number :temperature_f, description: "Air temperature in Fahrenheit, as a number"
     string :direction, description: "Wind direction word from the clipboard"
+    # endregion: integer
   end
 
   class LaunchCall < RubyLLM::Judge
     model Multivitamin::Models::OPENAI_JUDGMENT, provider: :openai
 
+    # region: score
+    # focus: score
     score :launch_state, "How rough is the Altiplano for the balloon launch right now?",
           [
             "Calm enough for the balloon to leave the shed",
@@ -31,6 +36,7 @@ module LaPazRadiosonde
             "Too rough to leave"
           ]
   end
+    # endregion: score
 
   class Clipboard
     INSTRUCTIONS = <<~TEXT.strip
@@ -60,18 +66,27 @@ module LaPazRadiosonde
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-schema
+      # focus: with_schema
       chat.with_schema(BalloonRound)
       answer = chat.ask(CLIPBOARD)
+      # endregion: with-schema
 
+      # region: judge
+      # focus: judge
       judgment = LaunchCall.judge(CLIPBOARD)
       launch = judgment.launch_state
+      # endregion: judge
 
+      # region: levels
+      # focus: levels
       Result.new(
         parsed: answer.parsed,
         score: launch.score,
         levels: launch.levels,
         probabilities: launch.probabilities,
         confidence: launch.confidence,
+      # endregion: levels
         roles: chat.messages.map(&:role),
         finish: answer.finish_reason,
         input_tokens: answer.tokens.input,

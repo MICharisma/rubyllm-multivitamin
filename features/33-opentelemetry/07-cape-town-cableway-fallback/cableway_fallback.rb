@@ -16,20 +16,32 @@ module CapeTownCablewayFallback
       @fallbacks = []
     end
 
+    # region: fallback-error
+    # focus: fallback.error
     def note_fallback(fallback) = @fallbacks << fallback.error.class.name
+    # endregion: fallback-error
 
     def conduct
       Multivitamin::Runtime.configure(provider: :openrouter)
       Multivitamin::Runtime.configure(provider: :openai)
+      # region: with-fallbacks
+      # focus: with_fallbacks
       Multivitamin::Tracing.capture do
         RubyLLM.workflow("Cableway dispatch", id: "cableway-dispatch") do
           chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openrouter))
           chat.with_instructions("Brief Table Mountain's cableway from the board only. Name Thandi, the wind hold, and 11:30.")
           chat.with_fallbacks(RubyLLM.models.find(Multivitamin::Models::OPENAI_CHAT, provider: :openai))
+      # endregion: with-fallbacks
+          # region: before-fallback
+          # focus: before_fallback
           forward = proc { |fallback| note_fallback(fallback) }
           chat.before_fallback(&forward)
+          # endregion: before-fallback
+          # region: ask
+          # focus: chat.ask
           message = chat.ask("Cableway board: Thandi holds departures for wind until the 11:30 review. State the hold.")
           { message: message, fallback_errors: @fallbacks.map(&method(:error_label)) }
+          # endregion: ask
         end
       end
     end

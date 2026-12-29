@@ -1,0 +1,58 @@
+{
+  "title": "Rat Island mime_type",
+  "source": "rat_mime.rb",
+  "steps": [
+    {
+      "label": "Render the default MP3",
+      "api": "RubyLLM.speak",
+      "regions": [
+        {
+          "name": "rubyllm-speak",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request the same hail as a WAV",
+      "api": "format",
+      "regions": [
+        {
+          "name": "format",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-speak",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare declared formats and media types",
+      "api": "mime_type",
+      "regions": [
+        {
+          "name": "mime-type",
+          "role": "primary"
+        },
+        {
+          "name": "format",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the leading byte and the RIFF signature",
+      "api": "getbyte",
+      "regions": [
+        {
+          "name": "getbyte",
+          "role": "primary"
+        },
+        {
+          "name": "mime-type",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

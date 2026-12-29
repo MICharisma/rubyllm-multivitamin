@@ -1,0 +1,44 @@
+{
+  "title": "Agadez silver cross",
+  "source": "silver_cross.rb",
+  "steps": [
+    {
+      "label": "Store the request to disable thinking",
+      "api": "with_thinking",
+      "regions": [
+        {
+          "name": "with-thinking",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the option to resolve it for the chosen model",
+      "api": "thinking",
+      "regions": [
+        {
+          "name": "thinking",
+          "role": "primary"
+        },
+        {
+          "name": "with-thinking",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Capture the unsupported setting before sending a prompt",
+      "api": "ArgumentError",
+      "regions": [
+        {
+          "name": "argumenterror",
+          "role": "primary"
+        },
+        {
+          "name": "thinking",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

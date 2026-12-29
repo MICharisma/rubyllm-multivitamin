@@ -1,0 +1,58 @@
+{
+  "title": "Salta empanada press",
+  "source": "empanada_press.rb",
+  "steps": [
+    {
+      "label": "File the empanada card and check its ID",
+      "api": "UploadedFile.find",
+      "regions": [
+        {
+          "name": "uploadedfile-find",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Use the upload in a chat",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "uploadedfile-find",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Attempt a separate content download",
+      "api": "download",
+      "regions": [
+        {
+          "name": "download",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the brief and the refusal together",
+      "api": "download_error",
+      "regions": [
+        {
+          "name": "download-error",
+          "role": "primary"
+        },
+        {
+          "name": "download",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

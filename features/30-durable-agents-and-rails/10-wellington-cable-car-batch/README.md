@@ -1,6 +1,7 @@
 # Durable agents and Rails · 10 · Wellington cable car batch
 
-Schedule a bounded batch by persisted IDs; reapply provider context on every find.
+Moana is due at Kelburn at 08:50 and Wiremu at Lambton at 09:05. Dispatch one
+job per stop and check that the two cable car crews get separate briefs.
 
 **What it teaches**
 

@@ -1,0 +1,58 @@
+{
+  "title": "Kashgar atlas silk",
+  "source": "atlas_silk.rb",
+  "steps": [
+    {
+      "label": "Leave instructions to the conventional silk template",
+      "api": "RubyLLM::Agent",
+      "regions": [
+        {
+          "name": "rubyllm-agent",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Resolve the clerk inside the Kashgar prompt tree",
+      "api": "new",
+      "regions": [
+        {
+          "name": "new",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-agent",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask about warping and then the standing rule",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find the shared instructions behind both replies",
+      "api": "messages",
+      "regions": [
+        {
+          "name": "messages",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

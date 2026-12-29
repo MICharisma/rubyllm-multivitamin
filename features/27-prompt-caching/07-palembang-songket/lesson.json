@@ -1,0 +1,44 @@
+{
+  "title": "Palembang songket",
+  "source": "songket.rb",
+  "steps": [
+    {
+      "label": "Enable caching for the songket desk",
+      "api": "with_caching",
+      "regions": [
+        {
+          "name": "with-caching",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the opening and then the follow-up",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-caching",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare read and write counters on the second turn",
+      "api": "cache_write",
+      "regions": [
+        {
+          "name": "cache-write",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -8,10 +8,7 @@
 # - The capability filter is the board; assume_model_exists is how a
 #   newer slug still gets on the radio.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module MaseruOxygen
   # The highland clinic in Maseru filters clerks who can call tools, puts
@@ -56,26 +53,38 @@ module MaseruOxygen
     def self.conduct
       configure
 
+      # region: supports
+      # focus: supports?
       tool_clerks = RubyLLM.models.chat_models.select { |model|
         model.supports?(:function_calling)
       }
+      # endregion: supports
+      # region: find
+      # focus: find
       slug = Multivitamin::Models::CHAT
       slug_entry = tool_clerks.find { |model|
         model.id == slug && model.provider == "openrouter"
       }
+      # endregion: find
 
+      # region: rubyllm-chat
+      # focus: RubyLLM.chat
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       brief = chat.ask(FILL_QUESTION)
+      # endregion: rubyllm-chat
 
       Result.new(
         tool_clerk_count: tool_clerks.count,
         slug_has_tools: !slug_entry.nil?,
+        # region: metadata
+        # focus: metadata
         chat_model_id: chat.model.id,
         chat_provider: chat.model.provider,
         assumed_warning: chat.model.metadata[:warning],
+        # endregion: metadata
         brief: brief.content,
         roles: chat.messages.map(&:role),
         finish: brief.finish_reason,
@@ -84,15 +93,7 @@ module MaseruOxygen
       )
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

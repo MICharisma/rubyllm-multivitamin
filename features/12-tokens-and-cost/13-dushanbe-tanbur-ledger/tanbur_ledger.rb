@@ -8,10 +8,7 @@
 # - A watch budget is a dollar cap compared to those estimates, not to
 #   the free slug's reported zero.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module DushanbeTanburLedger
   Line = Struct.new(
@@ -56,10 +53,10 @@ module DushanbeTanburLedger
       :chat_output,
       :chat_cost,
       :roles,
-      :mini_total,
-      :mini_input_price,
-      :nano_total,
-      :nano_input_price,
+      :mini_41_total,
+      :mini_41_input_price,
+      :mini_4o_total,
+      :mini_4o_input_price,
       :cheaper_id,
       :under_budget,
       keyword_init: true
@@ -71,6 +68,8 @@ module DushanbeTanburLedger
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
+      # region: line-for
+      # focus: line_for
       opening = chat.ask(GLUE_QUESTION)
       follow_up = chat.ask(PLAYER_QUESTION)
 
@@ -78,16 +77,26 @@ module DushanbeTanburLedger
         line_for("glue board", opening),
         line_for("player hail", follow_up)
       ]
+      # endregion: line-for
 
+      # region: tokens-new
+      # focus: Tokens.new
       work = RubyLLM::Tokens.new(
         input: chat.tokens.input,
         output: chat.tokens.output
       )
-      mini = RubyLLM.models.find("gpt-4.1-mini", provider: :openai)
-      nano = RubyLLM.models.find("gpt-4o-mini", provider: :openai)
-      mini_cost = mini.cost_for(work)
-      nano_cost = nano.cost_for(work)
-      cheaper = nano_cost.total < mini_cost.total ? nano.id : mini.id
+      # endregion: tokens-new
+      # region: find
+      # focus: find
+      mini_41 = RubyLLM.models.find("gpt-4.1-mini", provider: :openai)
+      mini_4o = RubyLLM.models.find("gpt-4o-mini", provider: :openai)
+      # endregion: find
+      # region: cost-for
+      # focus: cost_for
+      mini_41_cost = mini_41.cost_for(work)
+      mini_4o_cost = mini_4o.cost_for(work)
+      cheaper = mini_4o_cost.total < mini_41_cost.total ? mini_4o.id : mini_41.id
+      # endregion: cost-for
 
       Result.new(
         lines: lines,
@@ -95,13 +104,16 @@ module DushanbeTanburLedger
         chat_output: chat.tokens.output,
         chat_cost: chat.cost.total,
         roles: chat.messages.map(&:role),
-        mini_total: mini_cost.total,
-        mini_input_price: mini.price(:input),
-        nano_total: nano_cost.total,
-        nano_input_price: nano.price(:input),
+        # region: watch-budget
+        # focus: WATCH_BUDGET
+        mini_41_total: mini_41_cost.total,
+        mini_41_input_price: mini_41.price(:input),
+        mini_4o_total: mini_4o_cost.total,
+        mini_4o_input_price: mini_4o.price(:input),
         cheaper_id: cheaper,
-        under_budget: mini_cost.total < WATCH_BUDGET
+        under_budget: mini_41_cost.total < WATCH_BUDGET
       )
+        # endregion: watch-budget
     end
 
     def self.line_for(label, message)
@@ -119,15 +131,7 @@ module DushanbeTanburLedger
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openrouter))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter)
   end
 end
 
@@ -143,6 +147,6 @@ if $PROGRAM_NAME == __FILE__
     puts
   end
   puts "chat in=#{result.chat_input} out=#{result.chat_output} cost=#{result.chat_cost.inspect}"
-  puts "gpt-4.1-mini #{result.mini_total} gpt-4o-mini #{result.nano_total} cheaper=#{result.cheaper_id} " \
+  puts "gpt-4.1-mini #{result.mini_41_total} gpt-4o-mini #{result.mini_4o_total} cheaper=#{result.cheaper_id} " \
        "under_budget=#{result.under_budget}"
 end

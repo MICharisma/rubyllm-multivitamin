@@ -7,12 +7,9 @@
 # - oauth grant: :client_credentials obtains a token after a 401 challenge.
 # - Plain HTTP is allowed on loopback.
 
-require "logger"
 require "rbconfig"
-require "ruby_llm"
 require "socket"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module SmithIslandMcpBearer
   SERVER = File.expand_path("../stdio_server.rb", __dir__)
@@ -20,17 +17,23 @@ module SmithIslandMcpBearer
   PORT = 18_765
   ENDPOINT = "http://127.0.0.1:#{PORT}/mcp"
 
+  # region: bearer-token
+  # focus: bearer_token
   class SmithIslandBearerDesk < RubyLLM::MCP
     url ENDPOINT
     bearer_token { ENV.fetch("MCP_BEARER_TOKEN") }
   end
+  # endregion: bearer-token
 
+  # region: oauth
+  # focus: oauth
   class SmithIslandOauthDesk < RubyLLM::MCP
     url ENDPOINT
     oauth grant: :client_credentials,
           client_id: "smith-island-weather",
           client_secret: -> { ENV.fetch("MCP_CLIENT_SECRET") }
   end
+  # endregion: oauth
 
   class WeatherToken
     INSTRUCTIONS = <<~TEXT.strip
@@ -58,18 +61,24 @@ module SmithIslandMcpBearer
     def self.conduct
       configure
       seed_tokens
-      pid = start_desk
+      # region: tools
+      # focus: tools
+      pid = start_desk if Multivitamin::Cassettes.live?
       bearer = SmithIslandBearerDesk.new
       oauth = SmithIslandOauthDesk.new
       oauth_tool_names = oauth.tools.map(&:name)
+      # endregion: tools
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-mcp
+      # focus: with_mcp
       chat.with_mcp(bearer)
       chat.with_tool_options(choice: "barometer_glass")
       answer = chat.ask(GLASS_QUESTION)
       tool_message = chat.messages.find { |message| message.role == :tool }
+      # endregion: with-mcp
 
       Result.new(
         answer: answer.content,
@@ -78,11 +87,14 @@ module SmithIslandMcpBearer
         oauth_authorized: oauth.authorized?,
         oauth_tool_names: oauth_tool_names
       )
+    # region: ensure
+    # focus: ensure
     ensure
       bearer&.close
       oauth&.close
       stop_desk(pid)
     end
+    # endregion: ensure
 
     def self.seed_tokens
       ENV["MCP_BEARER_TOKEN"] ||= "AdmiraltyBarometer-14Oct2026"
@@ -133,15 +145,7 @@ module SmithIslandMcpBearer
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

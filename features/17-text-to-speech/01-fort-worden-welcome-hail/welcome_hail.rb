@@ -8,23 +8,28 @@
 # - The omitted voice: is sent as alloy. The omitted format: is mp3.
 # - mime_type is audio/mpeg.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module FortWordenWelcomeHail
   # The incoming watch at Fort Worden wants a short hail for the fog on
   # the spit before Alden clears the kelp ledge.
   class WelcomeHail
+    # region: hail
+    # focus: HAIL
     HAIL = "Fort Worden hail. Fog on the spit."
+    # endregion: hail
 
     Result = Struct.new(:speech, :model, :voice, :format, :mime_type, keyword_init: true)
 
     def self.conduct
       configure
+      # region: rubyllm-speak
+      # focus: RubyLLM.speak
       speech = RubyLLM.speak(HAIL, **Multivitamin::Models.speech)
+      # endregion: rubyllm-speak
 
+      # region: mime-type
+      # focus: mime_type
       Result.new(
         speech: speech,
         model: speech.model,
@@ -32,17 +37,10 @@ module FortWordenWelcomeHail
         format: speech.format,
         mime_type: speech.mime_type
       )
+      # endregion: mime-type
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

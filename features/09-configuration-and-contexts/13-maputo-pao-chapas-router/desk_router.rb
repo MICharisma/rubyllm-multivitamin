@@ -81,31 +81,43 @@ module MaputoPaoChapasRouter
     def self.conduct
       configure
       args = ConfigurationPaidOpenrouter.chat_args
+      # region: context-for
+      # focus: context_for
       router = new
 
       station_ctx = router.context_for(BAKERY.slug)
       station_chat = open_chat(station_ctx.chat(**args))
+      # endregion: context-for
+      # region: with-headers
+      # focus: with_headers
       station_chat.with_instructions(BAKERY.instructions)
       station_chat.with_temperature(0.2)
       station_chat.with_headers("X-Maputo-Desk" => "padaria-overnight")
       station_brief = station_chat.ask(BAKERY.question)
+      # endregion: with-headers
 
+      # region: with-context
+      # focus: with_context
       cannery_ctx = router.context_for(RANK.slug)
       cannery_chat = open_chat(RubyLLM.chat(**args))
       cannery_chat.with_context(cannery_ctx)
       cannery_chat.with_instructions(RANK.instructions)
       cannery_chat.with_temperature(0.2)
       cannery_log = cannery_chat.ask(RANK.question)
+      # endregion: with-context
 
       Result.new(
         station_brief: station_brief.content,
         cannery_log: cannery_log.content,
+        # region: config
+        # focus: config
         station_title: station_ctx.config.openrouter_app_name,
         cannery_title: cannery_ctx.config.openrouter_app_name,
         station_headers: station_chat.headers,
         rebound_context_title: cannery_chat.context.config.openrouter_app_name,
         global_title: RubyLLM.config.openrouter_app_name
       )
+        # endregion: config
     end
 
     def self.open_chat(chat)
@@ -122,6 +134,8 @@ module MaputoPaoChapasRouter
       end
     end
 
+    # region: fetch
+    # focus: fetch
     def context_for(slug)
       tenant = TENANTS.fetch(slug)
       RubyLLM.context do |config|
@@ -129,6 +143,7 @@ module MaputoPaoChapasRouter
         config.openrouter_app_url = tenant.url
       end
     end
+    # endregion: fetch
   end
 end
 

@@ -10,7 +10,6 @@ class NoumeaNickelMatteFallbackHooksTest < Minitest::Test
   def test_the_hooks_see_the_timeout_then_openai_answers
     result = nil
     Multivitamin::Cassettes.play(__dir__, "fallback_hooks") do
-      NoumeaNickelMatte::FallbackHooks.ignore_loopback!
       result = NoumeaNickelMatte::FallbackHooks.conduct
     end
 

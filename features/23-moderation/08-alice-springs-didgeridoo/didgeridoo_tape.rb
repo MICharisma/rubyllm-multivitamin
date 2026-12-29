@@ -7,10 +7,7 @@
 #   UnsupportedAttachmentError before any HTTP call.
 # - There is no cassette file.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module AliceSpringsDidgeridoo
   # The rehearsal loft in Alice Springs still files last winter's
@@ -24,30 +21,31 @@ module AliceSpringsDidgeridoo
     def self.conduct
       configure
 
+      # region: attachment-new
+      # focus: Attachment.new
       tape = RubyLLM::Attachment.new(TAPE)
+      # endregion: attachment-new
       error = nil
+      # region: rubyllm-moderate
+      # focus: RubyLLM.moderate
       begin
         RubyLLM.moderate(with: TAPE, **Multivitamin::Models.moderation)
       rescue RubyLLM::Error => raised
         error = raised
       end
+      # endregion: rubyllm-moderate
 
+      # region: mime-type
+      # focus: mime_type
       Result.new(
         error: error,
         mime: tape.mime_type,
         is_llm_error: error.is_a?(RubyLLM::Error)
       )
+      # endregion: mime-type
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

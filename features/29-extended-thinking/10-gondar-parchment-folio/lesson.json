@@ -1,0 +1,44 @@
+{
+  "title": "Gondar parchment folio",
+  "source": "parchment.rb",
+  "steps": [
+    {
+      "label": "Read the parchment card at low effort",
+      "api": "with_thinking",
+      "regions": [
+        {
+          "name": "with-thinking",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Compare thinking and output counts",
+      "api": "tokens",
+      "regions": [
+        {
+          "name": "tokens",
+          "role": "primary"
+        },
+        {
+          "name": "with-thinking",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Look for an itemized charge beside the total",
+      "api": "cost",
+      "regions": [
+        {
+          "name": "cost",
+          "role": "primary"
+        },
+        {
+          "name": "tokens",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

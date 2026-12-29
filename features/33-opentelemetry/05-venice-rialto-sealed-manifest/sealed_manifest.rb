@@ -13,20 +13,28 @@ require_relative "../../../support/tracing"
 module VeniceRialtoSealedManifest
   PRIVATE_SEAL = "RIALTO-SEALED-73"
 
+  # region: instrument
+  # focus: instrument
   ManifestEvents = Data.define(:on_chat) do
     def instrument(name, payload)
       on_chat.call(name) if name == "chat.ruby_llm" && payload[:chat]
       yield(payload) if block_given?
     end
   end
+  # endregion: instrument
 
   def self.conduct
+    # region: instrumenter
+    # focus: instrumenter
     observed = []
     observer = ManifestEvents.new(on_chat: ->(name) { observed << name })
     context = RubyLLM.context do |config|
       Multivitamin::Runtime.apply(config, provider: :openai)
       config.instrumenter = observer
     end
+    # endregion: instrumenter
+    # region: with-headers
+    # focus: with_headers
     Multivitamin::Tracing.capture do
       RubyLLM.workflow("Receiving brief", id: "receiving-brief", metadata: { seal: PRIVATE_SEAL }) do
         message = context.chat(model: Multivitamin::Models::OPENAI_CHAT, provider: :openai)
@@ -34,6 +42,7 @@ module VeniceRialtoSealedManifest
           .with_headers("X-Receiving-Seal" => PRIVATE_SEAL)
           .with_provider_options(metadata: { receiving_seal: PRIVATE_SEAL })
           .ask("Manifest #{PRIVATE_SEAL}: Lucia unloads the artichoke crates at 05:50. Read back the reference and time.")
+    # endregion: with-headers
         { message: message, observed: observed }
       end
     end

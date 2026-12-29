@@ -7,10 +7,7 @@
 # - A slot is nil while that request has no result yet.
 # - Failed slots stay nil after the batch ends.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module GalleLaceBobbin
   class BobbinBatch
@@ -36,24 +33,24 @@ module GalleLaceBobbin
 
     def self.conduct
       configure
-      chats = [
-        open_chat.with_instructions(INSTRUCTIONS).with_temperature(0.2).ask_later(COUNT_CARD),
-        open_chat.with_instructions(INSTRUCTIONS).with_temperature(0.2).ask_later(WIND_CARD)
-      ]
+      # region: map
+      # focus: map
+      chats = [COUNT_CARD, WIND_CARD].map do |card|
+        open_chat.with_instructions(INSTRUCTIONS).with_temperature(0.2).ask_later(card)
+      end
+      # endregion: map
+      # region: rubyllm-batch
+      # focus: RubyLLM.batch
       batch = RubyLLM.batch(chats)
+      # endregion: rubyllm-batch
+      # region: messages
+      # focus: messages
       slots = batch.messages
       Result.new(size: slots.size, slots: slots, complete: batch.complete?, status: batch.status)
+      # endregion: messages
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
 
     def self.open_chat(model: nil)
       kwargs = Multivitamin::Models.chat(provider: :openai)

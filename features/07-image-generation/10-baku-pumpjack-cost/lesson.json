@@ -1,0 +1,44 @@
+{
+  "title": "Baku pumpjack cost",
+  "source": "pumpjack_cost.rb",
+  "steps": [
+    {
+      "label": "Order a single pumpjack plate",
+      "api": "RubyLLM.paint",
+      "regions": [
+        {
+          "name": "rubyllm-paint",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Count prompt and image tokens separately",
+      "api": "tokens",
+      "regions": [
+        {
+          "name": "tokens",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-paint",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read total cost beside its two components",
+      "api": "cost",
+      "regions": [
+        {
+          "name": "cost",
+          "role": "primary"
+        },
+        {
+          "name": "tokens",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

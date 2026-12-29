@@ -12,17 +12,26 @@ require_relative "../../../support/tracing"
 
 module DubrovnikWallWatch
   def self.conduct
+    # region: tracing-capture
+    # focus: Tracing.capture
     Multivitamin::Tracing.capture do |exporter|
       walked = []
       RubyLLM.workflow("Wall inspection", id: "wall-inspection") do |workflow|
+    # endregion: tracing-capture
+        # region: opentelemetry-disable
+        # focus: OpenTelemetry.disable
         %w[Pile Minčeta Ploče].each_with_index do |gate, index|
           RubyLLM::OpenTelemetry.disable if index == 1
           workflow.step("Walk sector") { walked << gate }
         end
+        # endregion: opentelemetry-disable
       end
+      # region: in-span
+      # focus: in_span
       finished_before_application = exporter.finished_spans.size
       OpenTelemetry.tracer_provider.tracer("wall-crew").in_span("Archive wall card") { walked.freeze }
       { walked: walked, finished_before_application: finished_before_application }
+      # endregion: in-span
     end
   end
 end

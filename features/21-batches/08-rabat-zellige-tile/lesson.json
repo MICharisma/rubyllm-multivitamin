@@ -1,0 +1,44 @@
+{
+  "title": "Rabat zellige-tile cancel",
+  "source": "zellige_tile.rb",
+  "steps": [
+    {
+      "label": "Submit the tile request",
+      "api": "RubyLLM.batch",
+      "regions": [
+        {
+          "name": "rubyllm-batch",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request cancellation",
+      "api": "cancel",
+      "regions": [
+        {
+          "name": "cancel",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-batch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the raw state with cancellation and success flags",
+      "api": "cancelled?",
+      "regions": [
+        {
+          "name": "cancelled",
+          "role": "primary"
+        },
+        {
+          "name": "cancel",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

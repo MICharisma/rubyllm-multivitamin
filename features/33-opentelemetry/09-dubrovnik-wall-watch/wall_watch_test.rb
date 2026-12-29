@@ -9,10 +9,13 @@ class DubrovnikWallWatchTest < Minitest::Test
       DubrovnikWallWatch.conduct
     end
 
+    # region: instrumentation-scope
+    # focus: instrumentation_scope
     assert_equal %w[Pile Minčeta Ploče], capture.value.fetch(:walked)
     assert_equal 2, capture.value.fetch(:finished_before_application)
     assert_equal ["ruby_llm.workflow_step Walk sector", "invoke_workflow Wall inspection", "Archive wall card"], capture.spans.map(&:name)
     assert_equal "wall-crew", capture.spans.last.instrumentation_scope.name
+    # endregion: instrumentation-scope
     assert capture.spans.all? { |span| span.end_timestamp >= span.start_timestamp }
   end
 

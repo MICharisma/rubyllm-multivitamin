@@ -7,10 +7,7 @@
 # - gpt-5-nano may still return an empty summary, so thinking.text is nil.
 # - thinking.signature is the encrypted block.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module AizawlPuanCloth
   class PuanCloth
@@ -28,30 +25,31 @@ module AizawlPuanCloth
     def self.conduct
       configure
       chat = open_chat
+      # region: with-thinking
+      # focus: :summarized
       chat.with_thinking(effort: :medium, display: :summarized)
+      # endregion: with-thinking
+      # region: ask
+      # focus: ask
       chat.with_instructions(INSTRUCTIONS)
       brief = chat.ask(BOARD)
+      # endregion: ask
       Result.new(
+        # region: signature
+        # focus: signature
         brief: brief.content,
         thinking_text: brief.thinking&.text,
         signature: brief.thinking&.signature,
         roles: chat.messages.map(&:role)
       )
+        # endregion: signature
     end
 
     def self.open_chat
       RubyLLM.chat(model: Multivitamin::Models::OPENAI_REASONING, provider: :openai)
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

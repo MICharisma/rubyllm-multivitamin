@@ -1,0 +1,31 @@
+{
+  "feature": "files",
+  "title": "Files",
+  "covers": [
+    "RubyLLM.upload",
+    "ask",
+    "purpose",
+    "File.expand_path",
+    "byte_size",
+    "DAY",
+    "expires_in",
+    "expires_at",
+    "UploadedFile.find",
+    "download",
+    "auto_upload_large_files",
+    "File.size",
+    "RubyLLM.context",
+    "upload",
+    "roles",
+    "HOUR",
+    "expired?",
+    "Time.stub",
+    "refute",
+    "StringIO.new",
+    "filename",
+    "BadRequestError",
+    "Result.new",
+    "to_blob",
+    "download_error"
+  ]
+}

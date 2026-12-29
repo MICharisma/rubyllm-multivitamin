@@ -7,10 +7,7 @@
 # - On Nemotron that is a toggle: the wire sends reasoning.enabled true.
 # - thinking.text is the spoken reasoning, not the brief.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module RovaniemiDuodjiKnife
   class DuodjiKnife
@@ -33,28 +30,29 @@ module RovaniemiDuodjiKnife
 
     def self.conduct
       configure
+      # region: with-thinking
+      # focus: with_thinking
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openrouter))
       chat.with_thinking
+      # endregion: with-thinking
+      # region: ask
+      # focus: ask
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       brief = chat.ask(BOARD)
+      # endregion: ask
       Result.new(
+        # region: thinking
+        # focus: thinking
         brief: brief.content,
         thinking_text: brief.thinking&.text,
         enabled: chat.thinking,
         roles: chat.messages.map(&:role)
       )
+        # endregion: thinking
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter, timeout: 180)
   end
 end
 

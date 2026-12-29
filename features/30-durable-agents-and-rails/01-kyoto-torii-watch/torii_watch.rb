@@ -40,6 +40,8 @@ module KyotoToriiWatch
     instructions "You keep the Fushimi Inari watch in Kyoto. Call path_width, then state the width and lantern crew time in one sentence."
   end
 
+  # region: step
+  # focus: step
   class WatchJob < Multivitamin::DurableJob
     def perform(watch_id)
       watch = GateKeeper.find(watch_id)
@@ -47,19 +49,29 @@ module KyotoToriiWatch
       self.class.perform_later(watch_id) unless watch.complete? || watch.waiting?
     end
   end
+  # endregion: step
 
   class MorningWatch
     def initialize
+      # region: gatekeeper-create
+      # focus: GateKeeper.create!
       @watch = GateKeeper.create!
+      # endregion: gatekeeper-create
     end
 
+    # region: ask-later
+    # focus: ask_later
     def dispatch
       @watch.ask_later("Lantern crew card: check the lower torii passage before the 06:20 entry.")
       WatchJob.perform_later(@watch.id)
+    # endregion: ask-later
+      # region: drain
+      # focus: drain
       jobs = Multivitamin::Durable.drain
       found = GateKeeper.find(@watch.id)
       { jobs: jobs, complete: found.complete?, brief: found.watch_entries.last.content,
         roles: found.watch_entries.map { _1.role.to_sym }, usages: RubyLLM::ActiveRecord::Usage.count }
+      # endregion: drain
     end
   end
 

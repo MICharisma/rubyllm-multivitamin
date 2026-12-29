@@ -7,10 +7,7 @@
 # - The next request still carries that wrong interval.
 # - The follow-up can still read the front interval off the card.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module BusanSprocketMistake
   # Last watch at a Busan film lab posted the rear sprocket as 6 frames.
@@ -48,18 +45,31 @@ module BusanSprocketMistake
       configure
 
       chat = open_chat
+      # region: with-instructions
+      # focus: with_instructions
       chat.with_instructions(INSTRUCTIONS)
-      chat.add_message(role: :user, content: SEEDED_USER)
-      chat.add_message(role: :assistant, content: SEEDED_ASSISTANT)
+      # endregion: with-instructions
+      # region: add-message
+      # focus: add_message
+      [[:user, SEEDED_USER], [:assistant, SEEDED_ASSISTANT]].each do |role, content|
+        chat.add_message(role:, content:)
+      end
+      # endregion: add-message
+      # region: ask
+      # focus: ask
       chat.with_temperature(0.2)
       front = chat.ask(FRONT_QUESTION)
+      # endregion: ask
 
       Result.new(
         front: front.content,
+        # region: any
+        # focus: any?
         roles: chat.messages.map(&:role),
         mistake_still_present: chat.messages.any? { |message|
           message.role == :assistant && message.content.include?("6 frames")
         }
+        # endregion: any
       )
     end
 
@@ -69,15 +79,7 @@ module BusanSprocketMistake
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

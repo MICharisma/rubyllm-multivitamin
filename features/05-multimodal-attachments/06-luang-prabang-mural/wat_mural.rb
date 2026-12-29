@@ -7,16 +7,16 @@
 # - Each image becomes its own input_image part, in that order.
 # - The reply has to use both photographs, not only the first.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module LuangPrabangWatMural
   # The painter looks at the west wall, then at the cracked panel.
   class WatMural
+    # region: file-expand-path
+    # focus: File.expand_path
     WALL = File.expand_path("mural-wall.png", __dir__)
     PANEL = File.expand_path("panel-five.png", __dir__)
+    # endregion: file-expand-path
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the mural painter at Wat Xieng Thong in Luang Prabang.
@@ -34,15 +34,21 @@ module LuangPrabangWatMural
     def self.conduct
       configure
       chat = open_chat
+      # region: ask
+      # focus: [WALL
       chat.with_instructions(INSTRUCTIONS)
       report = chat.ask(MURAL_QUESTION, with: [WALL, PANEL])
+      # endregion: ask
 
+      # region: message-content
+      # focus: report.content
       Result.new(
         report: report.content,
         finish: report.finish_reason,
         input_tokens: report.tokens.input,
         cost: report.cost.total
       )
+      # endregion: message-content
     end
 
     def self.open_chat
@@ -52,15 +58,7 @@ module LuangPrabangWatMural
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

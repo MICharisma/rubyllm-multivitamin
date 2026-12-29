@@ -8,10 +8,7 @@
 # - approve writes approval "approved". find on the agent class restores
 #   the tools, then complete executes from the saved decision.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/active_record"
 
 module SeabeckRailsApprovalJob
@@ -36,7 +33,10 @@ module SeabeckRailsApprovalJob
       "gate_latch"
     end
 
+    # region: requires-approval
+    # focus: requires_approval
     requires_approval
+    # endregion: requires-approval
 
     parameter :boat, type: :string, description: "Boat waiting on the float, such as the seiner Elwha", required: true
 
@@ -93,18 +93,30 @@ module SeabeckRailsApprovalJob
       GateLatch.reset!
       log = open_log
       Multivitamin::Models.quiet_thinking(log, provider: :openai)
+      # region: ask-later
+      # focus: ask_later
       log.ask_later(GATE_QUESTION)
       log.complete
+      # endregion: ask-later
 
+      # region: pending-approvals
+      # focus: pending_approvals
       pending = log.pending_approvals.first
       awaiting = log.awaiting_approval?
       approval_before = pending&.approval
       opened_before = GateLatch.opened_for
+      # endregion: pending-approvals
 
+      # region: find
+      # focus: find
       found = HarborMaster.find(log.id)
       found.approve(found.pending_approvals.first)
       answer = found.complete
+      # endregion: find
+      # region: toolcall-first
+      # focus: ToolCall.first
       stored = RubyLLM::ActiveRecord::ToolCall.first
+      # endregion: toolcall-first
 
       Result.new(
         awaiting: awaiting,
@@ -138,15 +150,7 @@ module SeabeckRailsApprovalJob
       chosen
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

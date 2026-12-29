@@ -1,0 +1,58 @@
+{
+  "title": "Dubrovnik wall stone",
+  "source": "wall_stone.rb",
+  "steps": [
+    {
+      "label": "Request a one-hour window and a half-hour window",
+      "api": "ttl",
+      "regions": [
+        {
+          "name": "ttl",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Apply each lifetime on a new chat",
+      "api": "with_caching",
+      "regions": [
+        {
+          "name": "with-caching",
+          "role": "primary"
+        },
+        {
+          "name": "ttl",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send the same wall notice in both cases",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-caching",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return the recorded refusal for each request",
+      "api": "BadRequestError",
+      "regions": [
+        {
+          "name": "badrequesterror",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

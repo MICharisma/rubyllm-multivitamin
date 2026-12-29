@@ -8,10 +8,7 @@
 #   response omits usage.cost.
 # - That is not the same as a free chat model's cost of 0.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module BakuPumpjackCost
   # The field clerk at Balakhani wants a plate of the pumpjack with the
@@ -35,26 +32,27 @@ module BakuPumpjackCost
 
     def self.conduct
       configure
+      # region: rubyllm-paint
+      # focus: RubyLLM.paint
       image = RubyLLM.paint(PROMPT, **Multivitamin::Models.image_paint)
+      # endregion: rubyllm-paint
 
+      # region: tokens
+      # focus: tokens
       Result.new(
         input_tokens: image.tokens.input,
         output_tokens: image.tokens.output,
+      # endregion: tokens
+        # region: cost
+        # focus: cost
         cost_total: image.cost.total,
         cost_input: image.cost.input,
         cost_output: image.cost.output
       )
+        # endregion: cost
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

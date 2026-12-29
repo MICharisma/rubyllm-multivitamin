@@ -38,16 +38,28 @@ module TaipeiNanguanHold
 
     def self.conduct
       configure
+      # region: map
+      # focus: &:body
       bodies = [QUERY, *NOTES.map(&:body)]
       embedding = RubyLLM.embed(bodies, **Multivitamin::Models.embed(provider: :openai))
+      # endregion: map
+      # region: splat
+      # focus: *note_vectors
       query_vector, *note_vectors = embedding.vectors
+      # endregion: splat
+      # region: zip
+      # focus: zip
       ranking = NOTES.zip(note_vectors).lazy.map do |note, vector|
         Ranked.new(title: note.title, score: cosine(query_vector, vector))
       end.sort_by { |row| -row.score }
+      # endregion: zip
 
+      # region: fetch
+      # focus: fetch
       Result.new(
         winner: ranking.fetch(0).title,
         ranking: ranking,
+      # endregion: fetch
         model_id: embedding.model,
         input_tokens: embedding.tokens.input,
         cost: embedding.cost.total

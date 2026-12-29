@@ -6,10 +6,7 @@
 # - A transcript is ordinary text for the next chat.ask.
 # - The chat never sees the MP3. It sees tape.text.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module ThorndykeWatchBrief
   # The float at Thorndyke Bay, on Hood Canal, records Alden's kelp-ledge
@@ -28,29 +25,33 @@ module ThorndykeWatchBrief
 
     def self.conduct
       configure
+      # region: rubyllm-transcribe
+      # focus: RubyLLM.transcribe
       tape = RubyLLM.transcribe(RECORDING, **Multivitamin::Models.transcribe)
+      # endregion: rubyllm-transcribe
+      # region: with-instructions
+      # focus: with_instructions
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
+      # endregion: with-instructions
+      # region: ask
+      # focus: tape.text
       brief = chat.ask("Write the posted brief from this tape:\n#{tape.text}")
+      # endregion: ask
 
+      # region: content
+      # focus: content
       Result.new(
         tape_text: tape.text,
         brief: brief.content,
         roles: chat.messages.map(&:role),
         tape_model: tape.model
       )
+      # endregion: content
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

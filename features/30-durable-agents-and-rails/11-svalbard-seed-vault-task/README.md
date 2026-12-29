@@ -1,6 +1,8 @@
 # Durable agents and Rails · 11 · Svalbard seed vault task
 
-Persist an MCP task on the tool call; a fresh Agent.find checks once per scheduled job.
+Shelf B-12 is waiting for a count of the NordGen crates. Close the first
+connection, reopen the vault watch in a scheduled job and check the saved task
+until the count arrives.
 
 **What it teaches**
 

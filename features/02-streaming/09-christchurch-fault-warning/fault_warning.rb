@@ -52,19 +52,31 @@ module ChristchurchFaultWarning
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
 
+      # region: clock-monotonic
+      # focus: CLOCK_MONOTONIC
       notes = []
       started_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
       first_spoken_at = nil
       first_spoken_index = nil
+      # endregion: clock-monotonic
 
+      # region: ask
+      # focus: ask
       message = chat.ask(WARNING_QUESTION) do |chunk|
         notes << Note.new(content: chunk.content.to_s, thinking: chunk.thinking&.text)
         next unless first_spoken_at.nil? && !chunk.content.to_s.empty?
+      # endregion: ask
 
+        # region: clock-gettime
+        # focus: clock_gettime
         first_spoken_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
         first_spoken_index = notes.size - 1
       end
+        # endregion: clock-gettime
+      # region: clock-gettime-4
+      # focus: clock_gettime
       finished_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      # endregion: clock-gettime-4
 
       Result.new(
         speech: message.content,

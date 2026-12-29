@@ -7,45 +7,46 @@
 # - References are short clips of Alden and Calder, two to ten seconds.
 # - The request sends known_speaker_names and known_speaker_references.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module IndianIslandSpeakers
   # The ammunition-pier watch at Indian Island files a two-voice tape and
   # hands the desk reference clips of Alden and Calder so the labels match
   # the standing watch bill.
   class KnownVoices
+    # region: hash
+    # focus: VOICES
     RECORDING = File.expand_path("indian-island-watch.mp3", __dir__)
     ALDEN = File.expand_path("alden-reference.mp3", __dir__)
     CALDER = File.expand_path("calder-reference.mp3", __dir__)
-    NAMES = %w[Alden Calder].freeze
+    VOICES = { "Alden" => ALDEN, "Calder" => CALDER }.freeze
+    # endregion: hash
 
     Result = Struct.new(:text, :model, :segments, :speakers, keyword_init: true)
 
     def self.conduct
       configure
+      # region: speaker-references
+      # focus: speaker_references
       tape = RubyLLM.transcribe(
         RECORDING,
         **Multivitamin::Models.transcribe(model: Multivitamin::Models::OPENAI_TRANSCRIBE_DIARIZE),
-        speaker_names: NAMES,
-        speaker_references: [ALDEN, CALDER]
+        speaker_names: VOICES.keys,
+        speaker_references: VOICES.values
       )
-      speakers = Array(tape.segments).map { |segment| segment["speaker"] || segment[:speaker] }.compact
+      # endregion: speaker-references
+      # region: filter-map
+      # focus: filter_map
+      speakers = Array(tape.segments).filter_map { |segment| segment["speaker"] || segment[:speaker] }
+      # endregion: filter-map
 
+      # region: segments
+      # focus: segments
       Result.new(text: tape.text, model: tape.model, segments: tape.segments, speakers: speakers)
+      # endregion: segments
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

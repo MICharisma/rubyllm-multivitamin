@@ -8,10 +8,7 @@
 #   assistant row.
 # - The user count does not change when complete runs.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/active_record"
 
 module MendozaMalbecPressLater
@@ -58,13 +55,24 @@ module MendozaMalbecPressLater
       log.with_instructions(INSTRUCTIONS)
       log.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(log, provider: :openai)
+      # region: ask-later
+      # focus: ask_later
       log.ask_later(MUST_QUESTION)
+      # endregion: ask-later
 
+      # region: where
+      # focus: where
       count_after_later = log.press_entries.count
       user_count_after_later = log.press_entries.where(role: :user).count
       assistant_after_later = log.press_entries.where(role: :assistant).count
+      # endregion: where
 
+      # region: complete
+      # focus: complete
       brief = log.complete
+      # endregion: complete
+      # region: count
+      # focus: count
       Result.new(
         brief: brief.content,
         count_after_later: count_after_later,
@@ -73,6 +81,7 @@ module MendozaMalbecPressLater
         assistant_after_later: assistant_after_later,
         roles: log.press_entries.map { |entry| entry.role.to_sym }
       )
+      # endregion: count
     end
 
     def self.open_log
@@ -92,15 +101,7 @@ module MendozaMalbecPressLater
       choice
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

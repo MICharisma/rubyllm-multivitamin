@@ -1,0 +1,72 @@
+{
+  "title": "Bujumbura drum-skin failing case",
+  "source": "drum_skin.rb",
+  "steps": [
+    {
+      "label": "Put the peg slip and conflicting yard book in view",
+      "api": "heredoc",
+      "regions": [
+        {
+          "name": "heredoc",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask the clerk to choose the authorized source",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "heredoc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Include a deliberately mismatched expectation",
+      "api": "run",
+      "regions": [
+        {
+          "name": "run",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Locate the failed correctness item",
+      "api": "refute",
+      "regions": [
+        {
+          "name": "drum_skin_test.rb#refute",
+          "role": "primary"
+        },
+        {
+          "name": "run",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the actual answer used eighteen skins",
+      "api": "refute_match",
+      "regions": [
+        {
+          "name": "drum_skin_test.rb#refute-match",
+          "role": "primary"
+        },
+        {
+          "name": "drum_skin_test.rb#refute",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

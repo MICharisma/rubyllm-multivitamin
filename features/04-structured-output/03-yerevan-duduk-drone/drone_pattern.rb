@@ -18,10 +18,13 @@ module YerevanDudukDrone
     title "drone_card"
     description "The duduk drone pattern posted at the Komitas chamber"
 
+    # region: enum
+    # focus: enum
     string :pattern,
            enum: ["three-second drone", "two-breath group", "silent"],
            description: "The pattern named on the card"
     integer :reed_mm, description: "Reed facing in millimetres, as an integer"
+    # endregion: enum
   end
 
   # Decisions choice. The descriptions are the instructions; the method
@@ -29,11 +32,14 @@ module YerevanDudukDrone
   class PatternCall < RubyLLM::Judge
     model Multivitamin::Models::OPENAI_JUDGMENT, provider: :openai
 
+    # region: choice
+    # focus: choice
     choice :pattern, "Which duduk drone does the card post?" do
       three_second_drone "One drone of about three seconds, then a long silence"
       two_breath_group "Two short breaths grouped together"
       silent "The duduk is secured and not sounding"
     end
+    # endregion: choice
   end
 
   class DronePattern
@@ -63,16 +69,25 @@ module YerevanDudukDrone
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-schema
+      # focus: with_schema
       chat.with_schema(DroneCard)
       answer = chat.ask(CARD)
+      # endregion: with-schema
 
+      # region: judge
+      # focus: judge
       judgment = PatternCall.judge(CARD)
       pattern = judgment.pattern
+      # endregion: judge
 
+      # region: probabilities
+      # focus: probabilities
       Result.new(
         parsed: answer.parsed,
         choice: pattern.choice,
         probabilities: pattern.probabilities,
+      # endregion: probabilities
         confidence: pattern.confidence,
         roles: chat.messages.map(&:role),
         finish: answer.finish_reason,

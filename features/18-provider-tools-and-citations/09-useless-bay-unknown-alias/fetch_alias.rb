@@ -8,10 +8,7 @@
 # - A raw Hash is how an unlisted tool would be sent.
 # - :web_search still hails NOAA after the refusal.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module UselessBayUnknownAlias
   # The clerk at Useless Bay, south of Mutiny Bay, first asks OpenAI to
@@ -51,24 +48,33 @@ module UselessBayUnknownAlias
       fetch_error = nil
       begin
         refused = open_chat
+        # region: unsupportedservertoolerror
+        # focus: UnsupportedServerToolError
         refused.with_instructions(INSTRUCTIONS)
         refused.with_provider_tools(:web_fetch)
         refused.ask(QUESTION)
       rescue RubyLLM::UnsupportedServerToolError => raised
         fetch_error = raised
       end
+        # endregion: unsupportedservertoolerror
 
+      # region: with-provider-tools
+      # focus: :web_search
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_provider_tools(:web_search)
       brief = chat.ask(QUESTION)
+      # endregion: with-provider-tools
 
       Result.new(
-        fetch_error: fetch_error.class.name,
+        # region: citations
+        # focus: citations
+        fetch_error: fetch_error&.class&.name,
         fetch_message: fetch_error&.message,
         known_aliases: fetch_error&.message.to_s[/Known aliases: (.+?)\./, 1].to_s.scan(/:([a-z_]+)/).flatten,
         brief: brief.content,
         citation_urls: brief.citations.map(&:url),
+        # endregion: citations
         call_types: brief.server_tool_calls.map(&:type),
         cost: brief.cost.total
       )
@@ -81,15 +87,7 @@ module UselessBayUnknownAlias
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

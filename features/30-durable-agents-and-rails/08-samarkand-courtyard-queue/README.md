@@ -1,6 +1,8 @@
 # Durable agents and Rails · 08 · Samarkand courtyard queue
 
-A mixed tool batch does available work before waiting? stops re-enqueueing.
+Aziza’s six conservators are ready at the Registan. The clerk can read their
+roster while the courtyard key awaits approval. See what remains in the queue
+when the crew has to wait.
 
 **What it teaches**
 

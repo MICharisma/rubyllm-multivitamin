@@ -9,16 +9,15 @@
 #   counts.
 # - request_shape.to_h has the same keys every time.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module HueImperialLantern
   # The festival clerk in Hue posts a silk-frame lantern count through a
   # broken schema. OpenAI refuses the format. The desk logs the shape,
   # not the hung numbers.
   class LanternSchema
+    # region: schema
+    # focus: schema
     BROKEN = {
       name: "LanternCount",
       strict: true,
@@ -28,11 +27,15 @@ module HueImperialLantern
           ward: { type: "string", description: "Ward or street the count names" },
           hung: { type: "integer", description: "Silk-frame lanterns already hung" },
           spare_wicks: { type: "integer", description: "Spare wicks, only when the card has one" }
+    # endregion: schema
+        # region: required
+        # focus: required
         },
         required: %w[ward hung],
         additionalProperties: false
       }
     }.freeze
+        # endregion: required
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the festival clerk in Hue.
@@ -64,6 +67,8 @@ module HueImperialLantern
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-schema
+      # focus: with_schema
       chat.with_schema(BROKEN)
 
       error = nil
@@ -72,26 +77,22 @@ module HueImperialLantern
       rescue RubyLLM::Error => raised
         error = raised
       end
+      # endregion: with-schema
 
       Result.new(
+        # region: request-shape
+        # focus: request_shape
         error: error,
         status: error&.response&.status,
         message: error&.message,
         shape: error&.request_shape,
         shape_hash: error&.request_shape&.to_h,
         shape_text: error&.request_shape&.to_s
+        # endregion: request-shape
       )
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

@@ -1,0 +1,68 @@
+{
+  "title": "Rila hearth sizes",
+  "source": "hearth_sizes.rb",
+  "steps": [
+    {
+      "label": "Frame the hearth on its own",
+      "api": "heredoc",
+      "regions": [
+        {
+          "name": "heredoc",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Widen the scene to include the colonnade",
+      "api": "heredoc",
+      "regions": [
+        {
+          "name": "heredoc-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Associate each brief with its pixel dimensions",
+      "api": "Hash",
+      "regions": [
+        {
+          "name": "hash",
+          "role": "primary"
+        },
+        {
+          "name": "heredoc-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Destructure each pair into one paint request",
+      "api": "transform_values",
+      "regions": [
+        {
+          "name": "transform-values",
+          "role": "primary"
+        },
+        {
+          "name": "hash",
+          "role": "setup"
+        },
+        {
+          "name": "keyword-splat",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Return named plates without depending on position",
+      "api": "keyword splat",
+      "regions": [
+        {
+          "name": "keyword-splat",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Accra kente loom desk",
+  "source": "loom_desk.rb",
+  "steps": [
+    {
+      "label": "Look up the reed sett without arguments",
+      "api": "execute",
+      "regions": [
+        {
+          "name": "execute",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Look up a named length in the injected cards",
+      "api": "execute",
+      "regions": [
+        {
+          "name": "execute-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Register a class beside an instance",
+      "api": "with_tools",
+      "regions": [
+        {
+          "name": "with-tools",
+          "role": "primary"
+        },
+        {
+          "name": "execute-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Require a lookup while leaving the tool open",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "with-tools",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

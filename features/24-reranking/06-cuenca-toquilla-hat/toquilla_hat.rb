@@ -7,13 +7,12 @@
 # - Vertex semantic-ranker needs GCP this catalog does not have.
 # - The bloque fino card still lands first.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module CuencaToquillaHat
   class ToquillaHat
+    # region: array
+    # focus: BLOCKS
     QUERY = "¿Cuál bloque es el fino de toquilla para el sombrero de gala?"
 
     BLOCKS = [
@@ -22,31 +21,30 @@ module CuencaToquillaHat
       "Block D, dyed brim offcuts, not gala.",
       "English card: Panama-style brim mill, not Cuenca toquilla."
     ].freeze
+    # endregion: array
 
     Result = Struct.new(:index, :document, :score, keyword_init: true)
 
     def self.conduct
       configure
 
+      # region: rubyllm-rerank
+      # focus: RubyLLM.rerank
       ranked = RubyLLM.rerank(QUERY, BLOCKS, **Multivitamin::Models.rerank)
       first = ranked.results.first
+      # endregion: rubyllm-rerank
 
       Result.new(
+        # region: score
+        # focus: score
         index: first.index,
         document: first.document,
         score: first.score
       )
+        # endregion: score
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter, timeout: 60)
   end
 end
 

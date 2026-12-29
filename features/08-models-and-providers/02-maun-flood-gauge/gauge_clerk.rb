@@ -35,22 +35,34 @@ module MaunFloodGauge
     def self.conduct
       configure
 
+      # region: find
+      # focus: find
       model = RubyLLM.models.find("gpt-4.1-mini")
+      # endregion: find
 
       Result.new(
         id: model.id,
+        # region: context-window
+        # focus: context_window
         name: model.name,
         provider: model.provider,
         family: model.family,
         type: model.type,
         context_window: model.context_window,
         max_output_tokens: model.max_output_tokens,
+        # endregion: context-window
+        # region: supports
+        # focus: supports?
         function_calling: model.supports?(:function_calling),
         vision: model.supports?(:vision),
         structured_output: model.supports?(:structured_output),
+        # endregion: supports
+        # region: price
+        # focus: price
         input_price: model.price(:input),
         output_price: model.price(:output)
       )
+        # endregion: price
     end
 
     def self.configure

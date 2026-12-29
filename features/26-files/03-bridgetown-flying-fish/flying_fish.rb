@@ -7,39 +7,37 @@
 # - expires_at is a Time on the UploadedFile.
 # - One day is 86_400 seconds.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module BridgetownFlyingFish
   class FlyingFish
+    # region: day
+    # focus: DAY
     CARD = File.expand_path("fish-card.pdf", __dir__)
     DAY = 24 * 60 * 60
+    # endregion: day
 
     Result = Struct.new(:file_id, :expires_at, :purpose, keyword_init: true)
 
     def self.conduct
       configure
 
+      # region: expires-in
+      # focus: expires_in
       file = RubyLLM.upload(CARD, provider: :openai, purpose: "user_data", expires_in: DAY)
+      # endregion: expires-in
 
       Result.new(
+        # region: expires-at
+        # focus: expires_at
         file_id: file.id,
         expires_at: file.expires_at,
         purpose: file.purpose
       )
+        # endregion: expires-at
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

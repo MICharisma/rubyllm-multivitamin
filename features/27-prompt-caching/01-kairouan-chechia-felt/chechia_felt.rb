@@ -8,17 +8,17 @@
 #   key, or mode is set.
 # - Keep the standing order at the front of the chat.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module KairouanChechiaFelt
   class ChechiaFelt
+    # region: map
+    # focus: map
     POLICY = (1..36).map { |n|
       "Kairouan chechia standing order #{n}: rack #{n} holds cap KAI-2026-1016-C#{n}, " \
         "felt at #{format('%02d', (n % 12) + 1)}:10, do not mix the carded wool with the nap."
     }.join(" ")
+    # endregion: map
 
     INSTRUCTIONS = <<~TEXT.strip
       You are the felt clerk at a chechia workshop in Kairouan.
@@ -36,31 +36,32 @@ module KairouanChechiaFelt
       configure
 
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
+      # region: with-caching
+      # focus: with_caching
       chat.with_caching
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
+      # endregion: with-caching
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: ask
+      # focus: ask
       opening = chat.ask(BOARD)
       follow_up = chat.ask(FOLLOW)
+      # endregion: ask
 
       Result.new(
         opening: opening.content,
         follow_up: follow_up.content,
         roles: chat.messages.map(&:role),
+        # region: cache-read
+        # focus: cache_read
         cache_read: follow_up.tokens.cache_read,
         input_tokens: follow_up.tokens.input
+        # endregion: cache-read
       )
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

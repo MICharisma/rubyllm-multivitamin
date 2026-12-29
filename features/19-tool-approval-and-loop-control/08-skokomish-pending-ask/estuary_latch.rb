@@ -9,10 +9,7 @@
 # - The error names the unanswered tool. approve then complete finishes
 #   the round.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module SkokomishPendingAsk
   class EstuaryLatch < RubyLLM::Tool
@@ -22,7 +19,10 @@ module SkokomishPendingAsk
       "estuary_latch"
     end
 
+    # region: requires-approval
+    # focus: requires_approval
     requires_approval
+    # endregion: requires-approval
 
     def self.reset!
       @opened = false
@@ -73,14 +73,19 @@ module SkokomishPendingAsk
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: ask
+      # focus: ask
       chat.with_tools(EstuaryLatch)
       chat.with_tool_options(choice: EstuaryLatch)
 
       chat.ask(GATE_QUESTION)
+      # endregion: ask
 
       error_class = nil
       error_message = nil
       error_superclass = nil
+      # region: pendingtoolcallserror
+      # focus: PendingToolCallsError
       caught_as_provider_error = false
       begin
         chat.ask(SECOND_QUESTION)
@@ -91,10 +96,14 @@ module SkokomishPendingAsk
         error_message = error.message
         error_superclass = error.class.superclass.name
       end
+      # endregion: pendingtoolcallserror
 
+      # region: approve
+      # focus: approve
       pending = chat.pending_approvals.first
       chat.approve(pending) if pending
       answer = chat.complete
+      # endregion: approve
 
       Result.new(
         error_class: error_class,
@@ -111,15 +120,7 @@ module SkokomishPendingAsk
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

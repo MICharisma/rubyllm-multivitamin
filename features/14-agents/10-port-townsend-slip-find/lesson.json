@@ -1,0 +1,58 @@
+{
+  "title": "Port Townsend slip find",
+  "source": "slip_find.rb",
+  "steps": [
+    {
+      "label": "Back the slip clerk with a stored chat",
+      "api": "chat_model",
+      "regions": [
+        {
+          "name": "chat-model",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Open a new slip record",
+      "api": "create!",
+      "regions": [
+        {
+          "name": "create",
+          "role": "primary"
+        },
+        {
+          "name": "chat-model",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record the wind report",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "create",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reopen by ID and ask about the hold",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

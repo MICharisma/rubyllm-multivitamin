@@ -1,6 +1,8 @@
 # Durable agents and Rails · 13 · Marrakesh medina handover
 
-Capstone: bounded turns, persisted approval, idempotent issue, and a fresh-worker handover.
+Amina needs one handcart pass for Bab Doukkala before dawn. The first job runs
+out of turns, the next waits for approval, and a fresh worker has to deliver
+the pass for booking MD-73 exactly once.
 
 The first one-move allowance stops with runnable work still pending. A
 second dispatch reads the gate window and parks for approval. The approved

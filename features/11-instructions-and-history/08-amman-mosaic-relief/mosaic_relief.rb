@@ -7,10 +7,7 @@
 # - The replacement is appended at the end of chat.messages.
 # - The next request carries the new system text, not the morning orders.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module AmmanMosaicRelief
   # The morning floor clerk at a family mosaic workshop in Amman logs
@@ -57,14 +54,26 @@ module AmmanMosaicRelief
       configure
 
       chat = open_chat
+      # region: with-instructions
+      # focus: with_instructions
       chat.with_instructions(MORNING_ORDERS)
       chat.with_temperature(0.2)
       morning = chat.ask(FLOOR_QUESTION)
+      # endregion: with-instructions
 
+      # region: with-instructions-2
+      # focus: with_instructions
       chat.with_instructions(AFTERNOON_ORDERS)
+      # endregion: with-instructions-2
+      # region: select
+      # focus: select
       roles_after_replace = chat.messages.map(&:role)
       system_after_replace = chat.messages.select { |message| message.role == :system }.map(&:content)
+      # endregion: select
+      # region: ask
+      # focus: ask
       afternoon = chat.ask(NOTE_QUESTION)
+      # endregion: ask
 
       Result.new(
         morning: morning.content,
@@ -81,15 +90,7 @@ module AmmanMosaicRelief
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

@@ -1,0 +1,58 @@
+{
+  "title": "Tromsø aurora shutter window",
+  "source": "shutter_window.rb",
+  "steps": [
+    {
+      "label": "Start with the aurora index",
+      "api": "with_tools",
+      "regions": [
+        {
+          "name": "with-tools",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Clear the original tool list",
+      "api": "with_tools",
+      "regions": [
+        {
+          "name": "with-tools-2",
+          "role": "primary"
+        },
+        {
+          "name": "with-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Install the shutter window in its place",
+      "api": "with_tools",
+      "regions": [
+        {
+          "name": "with-tools-3",
+          "role": "primary"
+        },
+        {
+          "name": "with-tools-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask only the replacement for a reading",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "with-tools-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ require "base64"
 require "fileutils"
 require "json"
 require "securerandom"
+require "socket"
 require "vcr"
 require "webmock"
 
@@ -147,6 +148,31 @@ module Multivitamin
       end
     end
 
+    # Only the timeout exercises need a real socket during replay. Other
+    # loopback requests, including the Smith Island MCP exchange, use VCR.
+    def with_timeout_server
+      previous = Thread.current[:multivitamin_timeout_port]
+      clients = []
+      server = TCPServer.new("127.0.0.1", 0)
+      port = server.addr[1]
+      Thread.current[:multivitamin_timeout_port] = port
+      # Hold each connection open without a response until the caller times out.
+      acceptor = Thread.new do
+        loop { clients << server.accept }
+      rescue IOError
+        raise unless server.closed?
+      end
+      begin
+        yield port
+      ensure
+        Thread.current[:multivitamin_timeout_port] = previous
+        server.close
+        acceptor.join
+        clients.each(&:close)
+      end
+      clients.size
+    end
+
     def configure!
       return if @configured
 
@@ -154,6 +180,10 @@ module Multivitamin
         config.hook_into :webmock
         config.allow_http_connections_when_no_cassette = false
         config.default_cassette_options = { record: :none }
+        config.ignore_request do |request|
+          port = Thread.current[:multivitamin_timeout_port]
+          port && request.uri.start_with?("http://127.0.0.1:#{port}/")
+        end
 
         KEY_ENV_VARS.each do |name|
           config.filter_sensitive_data("<#{name}>") { ENV[name] }

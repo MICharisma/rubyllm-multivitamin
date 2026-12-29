@@ -1,0 +1,58 @@
+{
+  "title": "Cape Disappointment only/except/prefix",
+  "source": "horn_prefix.rb",
+  "steps": [
+    {
+      "label": "Start the horn desk with its own profile",
+      "api": "command",
+      "regions": [
+        {
+          "name": "command",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Remove the silence command from the allowed set",
+      "api": "except",
+      "regions": [
+        {
+          "name": "except",
+          "role": "primary"
+        },
+        {
+          "name": "command",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Put the remaining calls under Cape names",
+      "api": "prefix",
+      "regions": [
+        {
+          "name": "prefix",
+          "role": "primary"
+        },
+        {
+          "name": "except",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Choose the prefixed horn card and inspect its answer",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "prefix",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

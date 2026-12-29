@@ -1,0 +1,58 @@
+{
+  "title": "Ayacucho retablo lot",
+  "source": "retablo_lot.rb",
+  "steps": [
+    {
+      "label": "Store the retablo lot once",
+      "api": "upload",
+      "regions": [
+        {
+          "name": "upload",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask about the boxes using that file",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "upload",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reuse it for the time question",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask-3",
+          "role": "primary"
+        },
+        {
+          "name": "upload",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read both answers under one file ID",
+      "api": "roles",
+      "regions": [
+        {
+          "name": "roles",
+          "role": "primary"
+        },
+        {
+          "name": "ask-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

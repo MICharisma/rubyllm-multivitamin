@@ -1,6 +1,8 @@
 # Durable agents and Rails · 12 · Rapa Nui quarry stop
 
-cancelled is a persisted request consumed by the next worker checkpoint; no HTTP is needed.
+The ranger stops the east quarry survey pending a rockfall inspection. A
+worker picks up the watch later. Check that it consumes the stop before it can
+send the survey question.
 
 **What it teaches**
 

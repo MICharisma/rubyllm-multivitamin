@@ -3,8 +3,8 @@
 # Models and providers · 06 · Chamonix serac vision filter
 #
 # Teaches:
-# - by_provider plus select { |model| model.supports?(:vision) } keeps
-#   only models that can read an image.
+# - Partition one provider’s models by supports?(:vision) to separate
+#   icefall readers from the crew working with paper.
 # - Chat models on the same provider that lack vision stay with the paper
 #   route card.
 
@@ -31,16 +31,27 @@ module ChamonixSerac
     def self.conduct
       configure
 
+      # region: by-provider
+      # focus: by_provider
       openai_chats = RubyLLM.models.by_provider(:openai).chat_models
-      vision = openai_chats.select { |model| model.supports?(:vision) }
-      blind = openai_chats.reject { |model| model.supports?(:vision) }
+      # endregion: by-provider
+      # region: partition
+      # focus: partition
+      vision, blind = openai_chats.partition { |model| model.supports?(:vision) }
+      # endregion: partition
+      # region: find
+      # focus: find
       sample = vision.find { |model| model.id == "gpt-4.1-mini" } || vision.first
+      # endregion: find
 
+      # region: all
+      # focus: all?
       Result.new(
         openai_chat_count: openai_chats.count,
         vision_count: vision.count,
         blind_count: blind.count,
         all_vision_support: vision.all? { |model| model.supports?(:vision) },
+      # endregion: all
         sample_id: sample&.id,
         sample_provider: sample&.provider,
         sample_vision: sample&.supports?(:vision)

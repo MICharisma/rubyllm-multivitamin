@@ -9,10 +9,7 @@
 #   names the upstream pool.
 # - ContextLengthExceededError is not this class, even on a 400.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module RotterdamGoudaWarehouse
   # The ripening clerk at a Rotterdam gouda warehouse reads the free
@@ -41,39 +38,43 @@ module RotterdamGoudaWarehouse
     def self.conduct
       configure
 
+      # region: rubyllm-chat
+      # focus: RubyLLM.chat
       chat = RubyLLM.chat(
         model: SLUG,
         provider: :openrouter,
         assume_model_exists: true
       )
+      # endregion: rubyllm-chat
+      # region: with-max-output-tokens
+      # focus: with_max_output_tokens
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       chat.with_max_output_tokens(64)
+      # endregion: with-max-output-tokens
 
       error = nil
+      # region: rescue
+      # focus: rescue
       begin
         chat.ask(CARD_QUESTION)
       rescue RubyLLM::Error => raised
         error = raised
       end
+      # endregion: rescue
 
+      # region: response
+      # focus: response
       Result.new(
         error: error,
         status: error&.response&.status,
         body: error&.response&.body.to_s,
         slug: SLUG
       )
+      # endregion: response
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter, timeout: 60)
   end
 end
 

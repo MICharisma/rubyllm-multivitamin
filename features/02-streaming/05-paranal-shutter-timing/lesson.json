@@ -1,0 +1,58 @@
+{
+  "title": "Paranal shutter timing",
+  "source": "shutter_timing.rb",
+  "steps": [
+    {
+      "label": "Run one exposure with a cap and one without",
+      "api": "stream",
+      "regions": [
+        {
+          "name": "stream",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Apply a limit only on the clipped run",
+      "api": "with_max_output_tokens",
+      "regions": [
+        {
+          "name": "with-max-output-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "stream",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Separate empty chunks and thoughts from spoken timings",
+      "api": "Chunk#thinking",
+      "regions": [
+        {
+          "name": "chunk-thinking",
+          "role": "primary"
+        },
+        {
+          "name": "with-max-output-tokens",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check why the second reading ended",
+      "api": "max_tokens?",
+      "regions": [
+        {
+          "name": "max-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "chunk-thinking",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

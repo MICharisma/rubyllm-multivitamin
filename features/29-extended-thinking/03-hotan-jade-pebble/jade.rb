@@ -15,6 +15,10 @@ require_relative "../../../support/models"
 
 module HotanJadePebble
   class JadePebble
+    # region: budget
+    # focus: BUDGET
+    BUDGET = 1024
+    # endregion: budget
     OPENAI_INSTRUCTIONS = <<~TEXT.strip
       You are the jade clerk in Hotan.
       Answer in one short sentence from the board only.
@@ -34,6 +38,8 @@ module HotanJadePebble
       keyword_init: true
     )
 
+    # region: openai-ask
+    # focus: openai_ask
     def self.conduct
       openai_brief, openai_budget = openai_ask
       openrouter_brief, openrouter_budget = openrouter_ask
@@ -43,26 +49,33 @@ module HotanJadePebble
         openai_budget: openai_budget,
         openrouter_budget: openrouter_budget
       )
+    # endregion: openai-ask
     end
 
+    # region: with-thinking
+    # focus: with_thinking
     def self.openai_ask
       configure_openai
       chat = RubyLLM.chat(model: Multivitamin::Models::OPENAI_REASONING, provider: :openai)
-      chat.with_thinking(budget: 1024)
+      chat.with_thinking(budget: BUDGET)
       chat.with_instructions(OPENAI_INSTRUCTIONS)
       brief = chat.ask(BOARD)
       [brief.content, chat.thinking]
     end
+    # endregion: with-thinking
 
+    # region: with-thinking-3
+    # focus: with_thinking
     def self.openrouter_ask
       configure_openrouter
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openrouter))
-      chat.with_thinking(budget: 1024)
+      chat.with_thinking(budget: BUDGET)
       chat.with_instructions(OPENROUTER_INSTRUCTIONS)
       chat.with_temperature(0.2)
       brief = chat.ask(BOARD)
       [brief.content, chat.thinking]
     end
+    # endregion: with-thinking-3
 
     def self.configure_openai
       RubyLLM.configure do |config|

@@ -48,19 +48,28 @@ module SvalbardSeedTimeout
 
     def self.conduct
       configure
+      # region: rubyllm-context
+      # focus: RubyLLM.context
       vault = RubyLLM.context do |config|
         config.request_timeout = VAULT_TIMEOUT
       end
       chat = open_chat(vault)
+      # endregion: rubyllm-context
+      # region: ask
+      # focus: ask
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       slate = chat.ask(CARD_QUESTION)
+      # endregion: ask
 
+      # region: request-timeout-4
+      # focus: request_timeout
       Result.new(
         slate: slate.content,
         vault_timeout: vault.config.request_timeout,
         global_timeout: RubyLLM.config.request_timeout
       )
+      # endregion: request-timeout-4
     end
 
     def self.open_chat(context)
@@ -70,10 +79,13 @@ module SvalbardSeedTimeout
     end
 
     def self.configure
+      # region: request-timeout
+      # focus: request_timeout
       RubyLLM.configure do |config|
         Multivitamin::Models.configure(config, provider: :openrouter)
         config.max_retries = 0
         config.request_timeout = GLOBAL_TIMEOUT
+      # endregion: request-timeout
         config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
         config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
       end

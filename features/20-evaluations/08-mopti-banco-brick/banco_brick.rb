@@ -7,45 +7,37 @@
 # - Evaluation.run.save writes the JSON report the task would print.
 # - The task exits unsuccessfully when a case fails; this case passes.
 
-require "fileutils"
 require "json"
-require "logger"
 require "stringio"
 require "tmpdir"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module MoptiBancoBrick
   Result = Struct.new(:report, :printed, :path, keyword_init: true)
 
   class BrickDesk
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
 
     def self.conduct
+      # region: require-relative
+      # focus: require_relative
       configure
       require_relative "app/evals/mopti_brick_evaluation"
-      output = StringIO.new
-      previous = $stdout
-      $stdout = output
-      ENV["EVAL_OUTPUT"] = Dir.mktmpdir("mopti-brick-")
+      # endregion: require-relative
+      # region: save
+      # focus: save
       report = MoptiBrickEvaluation.run
-      path = File.join(ENV.fetch("EVAL_OUTPUT"), "MoptiBrickEvaluation.json")
-      FileUtils.mkdir_p(File.dirname(path))
+      path = File.join(Dir.mktmpdir("mopti-brick-"), "MoptiBrickEvaluation.json")
       report.save(path)
-      puts report
-      puts "Report: #{path}"
+      # endregion: save
+
+      # region: stringio-new
+      # focus: StringIO.new
+      output = StringIO.new
+      output.puts report
+      output.puts "Report: #{path}"
       Result.new(report: report, printed: output.string, path: path)
-    ensure
-      $stdout = previous if previous
+      # endregion: stringio-new
     end
   end
 end

@@ -1,0 +1,44 @@
+{
+  "title": "Nadi ginger shed",
+  "source": "ginger_missing.rb",
+  "steps": [
+    {
+      "label": "Inspect the two candidate crates",
+      "api": "CRATES",
+      "regions": [
+        {
+          "name": "crates",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Leave out the model keyword",
+      "api": "RubyLLM.rerank",
+      "regions": [
+        {
+          "name": "rubyllm-rerank",
+          "role": "primary"
+        },
+        {
+          "name": "crates",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Catch the missing option and name it",
+      "api": "ArgumentError",
+      "regions": [
+        {
+          "name": "argumenterror",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-rerank",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

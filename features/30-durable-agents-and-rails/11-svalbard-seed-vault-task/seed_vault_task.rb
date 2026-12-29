@@ -42,27 +42,42 @@ module SvalbardSeedVaultTask
   end
 
   class PollJob < Multivitamin::DurableJob
+    # region: set
+    # focus: set
     def perform(watch_id)
       watch = SeedKeeper.find(watch_id)
       watch.complete
       self.class.set(wait: 5).perform_later(watch_id) if watch.awaiting_tasks?
+    # endregion: set
+    # region: close
+    # focus: close
     ensure
       watch&.mcp&.each(&:close)
     end
+    # endregion: close
   end
 
   def self.conduct
     prepare!
+    # region: mcp-state
+    # focus: mcp_state
     watch = SeedKeeper.create!
     watch.ask("Svalbard intake: reconcile the NordGen seed crates for shelf B-12.")
     saved_state = RubyLLM::ActiveRecord::ToolCall.first.mcp_state.deep_dup
     task_id = watch.pending_tasks.first.id
     watch.mcp.each(&:close)
+    # endregion: mcp-state
+    # region: perform-later
+    # focus: perform_later
     PollJob.perform_later(watch.id)
     jobs = Multivitamin::Durable.drain
+    # endregion: perform-later
+    # region: find
+    # focus: find
     found = SeedKeeper.find(watch.id)
     { task_id: task_id, saved_state: saved_state, jobs: jobs, complete: found.complete?,
       brief: found.watch_entries.last.content, results: found.watch_entries.where(role: :tool).count }
+    # endregion: find
   ensure
     found&.mcp&.each(&:close)
     watch&.mcp&.each(&:close)

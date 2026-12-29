@@ -11,6 +11,8 @@ class RapaNuiMoaiSurveyJobTest < Minitest::Test
 
     assert_includes capture.value.content, "Hina"
     assert_includes capture.value.content, "09:45"
+    # region: parent-span-id
+    # focus: parent_span_id
     dispatch = capture.spans.find { |span| span.name == "Dispatch survey" }
     workflow = capture.spans.find { |span| span.name == "invoke_workflow Survey briefing" }
     chat = capture.spans.find { |span| span.kind == :client }
@@ -18,6 +20,7 @@ class RapaNuiMoaiSurveyJobTest < Minitest::Test
     assert_equal dispatch.span_id, workflow.parent_span_id
     assert_equal workflow.span_id, chat.parent_span_id
     assert_equal 1, capture.spans.map(&:trace_id).uniq.size
+    # endregion: parent-span-id
     refute OpenTelemetry::Trace.current_span.context.valid?
   end
 

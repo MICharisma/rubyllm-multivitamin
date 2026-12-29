@@ -1,0 +1,58 @@
+{
+  "title": "Seoul ondol flue size",
+  "source": "ondol_flue_size.rb",
+  "steps": [
+    {
+      "label": "Frame one square survey of the flue",
+      "api": "heredoc",
+      "regions": [
+        {
+          "name": "heredoc",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request a square in pixels",
+      "api": "image_paint",
+      "regions": [
+        {
+          "name": "image-paint",
+          "role": "primary"
+        },
+        {
+          "name": "heredoc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the complete option set as keywords",
+      "api": "RubyLLM.paint",
+      "regions": [
+        {
+          "name": "rubyllm-paint",
+          "role": "primary"
+        },
+        {
+          "name": "image-paint",
+          "role": "setup"
+        },
+        {
+          "name": "fetch",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Report the width and height from that same request",
+      "api": "fetch",
+      "regions": [
+        {
+          "name": "fetch",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

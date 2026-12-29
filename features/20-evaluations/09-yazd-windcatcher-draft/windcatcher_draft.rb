@@ -7,11 +7,8 @@
 # - report.tokens sums the clerk and the grader.
 
 require "json"
-require "logger"
 require "tmpdir"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module YazdWindcatcherDraft
   class DraftWindow < RubyLLM::Evaluation
@@ -24,12 +21,15 @@ module YazdWindcatcherDraft
       Name 10:20 and Shirin.
     TEXT
 
+    # region: heredoc
+    # focus: card
     def perform(input)
       card = <<~TEXT.strip
         Yazd north-windcatcher card, Friday 16 October 2026.
         Draw at 10:20. Shirin opens the vent.
         #{input}
       TEXT
+    # endregion: heredoc
       chat = self.class.open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
@@ -40,21 +40,19 @@ module YazdWindcatcherDraft
 
     def self.conduct
       configure
+      # region: save
+      # focus: save
       report = run
       path = File.join(Dir.mktmpdir("yazd-draft-"), "windcatcher.json")
       report.save(path)
+      # endregion: save
+      # region: json-parse
+      # focus: JSON.parse
       Result.new(report: report, path: path, saved: JSON.parse(File.read(path)))
+      # endregion: json-parse
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
 
     def self.open_chat
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))

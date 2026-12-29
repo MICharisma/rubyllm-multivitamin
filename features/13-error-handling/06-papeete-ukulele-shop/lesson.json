@@ -1,0 +1,58 @@
+{
+  "title": "Papeete ukulele shop",
+  "source": "ukulele_fallback.rb",
+  "steps": [
+    {
+      "label": "Try the default fallback policy and an explicit exception list",
+      "api": "BadRequestError",
+      "regions": [
+        {
+          "name": "badrequesterror",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Choose which errors can reach the spare",
+      "api": "with_fallbacks",
+      "regions": [
+        {
+          "name": "with-fallbacks",
+          "role": "primary"
+        },
+        {
+          "name": "badrequesterror",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Capture the outcome and roles on either path",
+      "api": "Attempt.new",
+      "regions": [
+        {
+          "name": "attempt-new",
+          "role": "primary"
+        },
+        {
+          "name": "with-fallbacks",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Identify the model that answered after the refusal",
+      "api": "Message#model",
+      "regions": [
+        {
+          "name": "message-model",
+          "role": "primary"
+        },
+        {
+          "name": "attempt-new",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

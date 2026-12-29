@@ -1,0 +1,72 @@
+{
+  "title": "Rapa Nui moai survey job",
+  "source": "survey_job.rb",
+  "steps": [
+    {
+      "label": "Start the survey dispatch span",
+      "api": "TraceContext",
+      "regions": [
+        {
+          "name": "tracecontext",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pack its trace context alongside the quarry card",
+      "api": "inject",
+      "regions": [
+        {
+          "name": "inject",
+          "role": "primary"
+        },
+        {
+          "name": "tracecontext",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Rebuild the parent in the worker thread",
+      "api": "extract",
+      "regions": [
+        {
+          "name": "extract",
+          "role": "primary"
+        },
+        {
+          "name": "inject",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Run the survey chat inside the recovered context",
+      "api": "with_current",
+      "regions": [
+        {
+          "name": "with-current",
+          "role": "primary"
+        },
+        {
+          "name": "extract",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the chain from dispatch through workflow to chat",
+      "api": "parent_span_id",
+      "regions": [
+        {
+          "name": "survey_job_test.rb#parent-span-id",
+          "role": "primary"
+        },
+        {
+          "name": "with-current",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

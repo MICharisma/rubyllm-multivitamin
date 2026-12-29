@@ -12,6 +12,8 @@ module SundarbansLandingDeadline
   Collection = Data.define(:job, :report, :timed_out)
 
   class LandingDesk
+    # region: research-later
+    # focus: research_later
     def submit
       @job = Multivitamin::Research.context.research_later(
         "Research raised passenger landings in the Sundarbans. Compare mangrove protection " \
@@ -19,17 +21,27 @@ module SundarbansLandingDeadline
         provider: :vertexai, agent: Multivitamin::Models::VERTEXAI_RESEARCH
       )
     end
+    # endregion: research-later
 
+    # region: wait
+    # focus: @job.wait
     def collect(timeout: 600, interval: Multivitamin::Research.interval)
       @job.wait(timeout: timeout, interval: interval)
       Collection.new(@job, @job.message.content, false)
+    # endregion: wait
+    # region: timeouterror
+    # focus: TimeoutError
     rescue RubyLLM::ResearchJob::TimeoutError => deadline
       Collection.new(deadline.job, nil, true)
     end
+    # endregion: timeouterror
 
+    # region: wait-4
+    # focus: @job.wait
     def recover
       @job.wait(timeout: 600, interval: Multivitamin::Research.interval).message.content
     end
+    # endregion: wait-4
   end
 end
 

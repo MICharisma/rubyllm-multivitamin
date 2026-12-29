@@ -1,0 +1,72 @@
+{
+  "title": "Lucknow chikan tickets",
+  "source": "stitch_tickets.rb",
+  "steps": [
+    {
+      "label": "Keep the workshop’s stitch tickets",
+      "api": "has_many",
+      "regions": [
+        {
+          "name": "has-many",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Route the transcript through a separate association",
+      "api": "acts_as_chat",
+      "regions": [
+        {
+          "name": "acts-as-chat",
+          "role": "primary"
+        },
+        {
+          "name": "has-many",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Get the embroidery instructions",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "acts-as-chat",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Copy the answer onto a clerk’s ticket",
+      "api": "create!",
+      "regions": [
+        {
+          "name": "create",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that the ticket never joined the transcript",
+      "api": "count",
+      "regions": [
+        {
+          "name": "count",
+          "role": "primary"
+        },
+        {
+          "name": "create",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

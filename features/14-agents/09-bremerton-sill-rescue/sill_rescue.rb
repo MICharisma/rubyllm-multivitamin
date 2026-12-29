@@ -25,9 +25,12 @@ module BremertonSillRescue
       Name 4.2 fathoms.
     TEXT
 
+    # region: rescue-from
+    # focus: rescue_from
     rescue_from RubyLLM::BadRequestError do |error|
       "The dry dock desk posts the sill as 4.2 fathoms after #{error.class}."
     end
+    # endregion: rescue-from
   end
 
   class SillCard
@@ -49,9 +52,14 @@ module BremertonSillRescue
 
     def self.conduct
       configure
+      # region: ask
+      # focus: ask
       instance = SillClerk.new
       rescued = instance.ask(CARD_QUESTION)
+      # endregion: ask
 
+      # region: chat
+      # focus: SillClerk.chat
       chat_error_class = nil
       chat_status = nil
       begin
@@ -60,6 +68,7 @@ module BremertonSillRescue
         chat_error_class = error.class.name
         chat_status = error.response&.status
       end
+      # endregion: chat
 
       Result.new(
         rescued: rescued,

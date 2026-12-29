@@ -12,6 +12,8 @@ is assigned to shelf C-14.
 - `RubyLLM.config.openrouter_api_key` is the value it had before the
   context block.
 - The working context still inherits the global key until it assigns one.
+- Compare the keys inside the method. Only the answers to those comparisons
+  leave the kitchen, so inspecting the result cannot print the keys.
 
 **Files**
 

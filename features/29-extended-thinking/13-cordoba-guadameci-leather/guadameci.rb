@@ -8,10 +8,7 @@
 # - tokens.thinking is present on both asks.
 # - The standing order still answers No on the second turn.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module CordobaGuadameciLeather
   class GuadameciLeather
@@ -45,30 +42,34 @@ module CordobaGuadameciLeather
     def self.conduct
       configure
       chat = RubyLLM.chat(model: Multivitamin::Models::OPENAI_REASONING, provider: :openai)
+      # region: with-thinking
+      # focus: with_thinking
       chat.with_thinking(effort: :medium, display: :summarized)
       chat.with_instructions(INSTRUCTIONS)
       opening = chat.ask(BOARD)
+      # endregion: with-thinking
+      # region: ask
+      # focus: ask
       follow_up = chat.ask(FOLLOW)
+      # endregion: ask
       Result.new(
+        # region: signature
+        # focus: signature
         opening: opening.content,
         follow_up: follow_up.content,
         opening_thinking: opening.thinking&.text,
         opening_signature: opening.thinking&.signature,
+        # endregion: signature
+        # region: tokens
+        # focus: tokens
         opening_tokens: opening.tokens.thinking,
         follow_tokens: follow_up.tokens.thinking,
         roles: chat.messages.map(&:role)
       )
+        # endregion: tokens
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

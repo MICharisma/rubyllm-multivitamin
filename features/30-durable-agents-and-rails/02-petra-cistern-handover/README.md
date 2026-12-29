@@ -1,6 +1,8 @@
 # Durable agents and Rails · 02 · Petra cistern handover
 
-Agent.find restores configuration and resumes staged history by ID.
+Salma logs 840 litres at the Siq inlet. The next clerk has only a watch ID and
+a question about which cistern Salma measured. Reopen the conversation and see
+what survives.
 
 **What it teaches**
 

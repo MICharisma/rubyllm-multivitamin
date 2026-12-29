@@ -7,11 +7,8 @@
 # - The chat pauses; awaiting_tasks? is true; complete checks once.
 # - A second complete resumes when the ledger is ready.
 
-require "logger"
 require "rbconfig"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module PortAngelesMcpTasks
   SERVER = File.expand_path("../stdio_server.rb", __dir__)
@@ -54,15 +51,27 @@ module PortAngelesMcpTasks
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tool-options
+      # focus: with_tool_options
       chat.with_mcp(desk)
       chat.with_tool_options(choice: "render_twine_ledger")
       chat.ask(LEDGER_QUESTION)
+      # endregion: with-tool-options
+      # region: pending-tasks
+      # focus: pending_tasks
       awaited = chat.awaiting_tasks?
-      task = chat.pending_tasks.first
+      task, = chat.pending_tasks
+      # endregion: pending-tasks
+      # region: complete
+      # focus: complete
       chat.complete
       status_after_first = task.status
       status_message = task.status_message
+      # endregion: complete
+      # region: complete-4
+      # focus: complete
       answer = chat.complete
+      # endregion: complete-4
 
       Result.new(
         answer: answer.content,
@@ -81,15 +90,7 @@ module PortAngelesMcpTasks
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

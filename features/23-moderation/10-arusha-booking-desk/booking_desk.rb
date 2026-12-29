@@ -7,10 +7,7 @@
 # - A clean booking card reaches gpt-4.1-mini.
 # - The cassette is one Moderations POST and one Responses POST.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module ArushaBookingDesk
   # The booking clerk in Arusha screens the morning hail, then asks the
@@ -41,38 +38,28 @@ module ArushaBookingDesk
     def self.conduct
       configure
 
+      # region: flagged
+      # focus: flagged?
       moderation = RubyLLM.moderate(CARD, **Multivitamin::Models.moderation)
-      brief = nil
-      roles = nil
-      briefed = false
-      unless moderation.flagged?
-        chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
-        chat.with_instructions(INSTRUCTIONS)
-        chat.with_temperature(0.2)
-        Multivitamin::Models.quiet_thinking(chat, provider: :openai)
-        message = chat.ask(CARD)
-        brief = message.content
-        roles = chat.messages.map(&:role)
-        briefed = true
-      end
+      return Result.new(flagged: true, briefed: false) if moderation.flagged?
+      # endregion: flagged
 
-      Result.new(
-        flagged: moderation.flagged?,
-        briefed: briefed,
-        brief: brief,
-        roles: roles
-      )
+      # region: ask
+      # focus: ask
+      chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
+      chat.with_instructions(INSTRUCTIONS)
+      chat.with_temperature(0.2)
+      Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      message = chat.ask(CARD)
+      # endregion: ask
+
+      # region: result-new
+      # focus: Result.new
+      Result.new(flagged: false, briefed: true, brief: message.content, roles: chat.messages.map(&:role))
+      # endregion: result-new
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 90
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 90)
   end
 end
 

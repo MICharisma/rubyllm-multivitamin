@@ -1,0 +1,44 @@
+{
+  "title": "Basel Fasnacht lantern",
+  "source": "fasnacht_lantern.rb",
+  "steps": [
+    {
+      "label": "Enable automatic caching on a short brief",
+      "api": "with_caching",
+      "regions": [
+        {
+          "name": "with-caching",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask when Elsa hangs the lantern",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-caching",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the zero reads alongside actual input",
+      "api": "cache_read",
+      "regions": [
+        {
+          "name": "cache-read",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

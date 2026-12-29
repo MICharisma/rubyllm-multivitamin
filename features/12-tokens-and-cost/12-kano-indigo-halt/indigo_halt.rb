@@ -9,10 +9,7 @@
 # - If the stream stopped before a usage chunk, chat.cost.total is nil
 #   rather than a fake zero.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module KanoIndigoHalt
   # The dye clerk at the Kano indigo pits starts calling the four pit
@@ -63,6 +60,8 @@ module KanoIndigoHalt
       spoken = []
       error = nil
       begin
+        # region: cancel
+        # focus: cancel
         chat.ask(PIT_QUESTION) do |chunk|
           piece = chunk.content.to_s
           next if piece.empty?
@@ -70,12 +69,19 @@ module KanoIndigoHalt
           spoken << piece
           chat.cancel if spoken.size == 2
         end
+        # endregion: cancel
+      # region: cancellederror
+      # focus: CancelledError
       rescue RubyLLM::CancelledError => raised
         error = raised
       end
+      # endregion: cancellederror
 
+      # region: usage-entries
+      # focus: usage_entries
       message_token_sum = chat.messages.sum { |message| message.tokens.input.to_i }
       attempt = chat.usage_entries.last
+      # endregion: usage-entries
 
       Result.new(
         spoken: spoken,
@@ -84,6 +90,8 @@ module KanoIndigoHalt
         chat_input: chat.tokens.input,
         chat_output: chat.tokens.output,
         chat_cost: chat.cost.total,
+        # region: reported-cost
+        # focus: reported_cost
         attempt_status: attempt&.status,
         attempt_count: chat.usage_entries.size,
         attempt_input: attempt&.tokens&.input,
@@ -91,21 +99,14 @@ module KanoIndigoHalt
         attempt_reported: attempt&.tokens&.reported_cost,
         message_token_sum: message_token_sum
       )
+        # endregion: reported-cost
     end
 
     def self.open_chat
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openrouter))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter, timeout: 180)
   end
 end
 

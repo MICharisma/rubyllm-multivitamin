@@ -1,0 +1,58 @@
+{
+  "title": "Admiralty Head streamed citations",
+  "source": "head_stream.rb",
+  "steps": [
+    {
+      "label": "Enable web search for the watch",
+      "api": "with_provider_tools",
+      "regions": [
+        {
+          "name": "with-provider-tools",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep only chunks carrying URLs",
+      "api": "filter_map",
+      "regions": [
+        {
+          "name": "filter-map",
+          "role": "primary"
+        },
+        {
+          "name": "with-provider-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Collect the URLs and count contributing chunks",
+      "api": "concat",
+      "regions": [
+        {
+          "name": "concat",
+          "role": "primary"
+        },
+        {
+          "name": "filter-map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare unique streamed links with the final citation list",
+      "api": "uniq",
+      "regions": [
+        {
+          "name": "uniq",
+          "role": "primary"
+        },
+        {
+          "name": "concat",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

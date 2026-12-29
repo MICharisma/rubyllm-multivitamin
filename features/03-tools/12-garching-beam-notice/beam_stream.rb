@@ -30,10 +30,13 @@ module GarchingBeamNotice
       "correction" => "Move the muon telescope 0.2 hall west of the FRM-II shutter."
     }.freeze
 
+    # region: progress
+    # focus: progress
     def execute(notice:)
       progress "Opening notice #{notice} in the Garching folio"
       NOTICE.merge("notice" => notice.to_s)
     end
+    # endregion: progress
   end
 
   class NoticeStream
@@ -71,16 +74,24 @@ module GarchingBeamNotice
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tool-options
+      # focus: with_tool_options
       chat.with_tools(BeamNotice)
       chat.with_tool_options(choice: BeamNotice)
+      # endregion: with-tool-options
 
       tool_arguments = nil
       callback_result = nil
+      # region: after-tool-progress
+      # focus: after_tool_progress
       progress_notes = []
       chat.before_tool_call { |tool_call| tool_arguments = tool_call.arguments }
       chat.after_tool_result { |result| callback_result = result }
       chat.after_tool_progress { |_tool_call, progress| progress_notes << progress.message }
+      # endregion: after-tool-progress
 
+      # region: tool-calls
+      # focus: tool_calls
       pieces = []
       fragments = []
       message = chat.ask(NOTICE_QUESTION) do |chunk|
@@ -89,9 +100,13 @@ module GarchingBeamNotice
             fragments << [call.name, call.arguments]
           end
         end
+      # endregion: tool-calls
 
+        # region: chunk-content
+        # focus: chunk.content
         piece = chunk.content.to_s
         pieces << piece unless piece.empty?
+        # endregion: chunk-content
       end
 
       tool_turn = chat.messages.find(&:tool_call?)

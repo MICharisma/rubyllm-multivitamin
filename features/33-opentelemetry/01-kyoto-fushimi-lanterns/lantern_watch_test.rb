@@ -12,10 +12,13 @@ class KyotoFushimiLanternsTest < Minitest::Test
 
     assert_includes capture.value.content, "Haruka"
     assert_includes capture.value.content, "06:40"
+    # region: capture-spans
+    # focus: capture.spans
     assert_equal ["chat gpt-4.1-mini"], capture.spans.map(&:name)
     assert_equal :client, capture.spans.first.kind
     assert_equal "ruby_llm", capture.spans.first.instrumentation_scope.name
     assert_equal RubyLLM::VERSION, capture.spans.first.instrumentation_scope.version
+    # endregion: capture-spans
     assert_same previous_provider, OpenTelemetry.tracer_provider
     refute OpenTelemetry::Trace.current_span.context.valid?
   end

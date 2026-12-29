@@ -1,6 +1,8 @@
 # Durable agents and Rails · 07 · Luang Prabang boat receipt
 
-At-least-once tool execution needs a durable business key; a lost result must not duplicate the receipt.
+The landing clerk files 18 sacks of rice under manifest LP-86. The worker
+loses the reply. When the tool runs again, how many sacks should the landing
+ledger show?
 
 **What it teaches**
 

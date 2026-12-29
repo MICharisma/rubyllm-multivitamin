@@ -41,21 +41,33 @@ module FezTanneryHalt
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
 
+      # region: ask
+      # focus: ask
       spoken = []
       error = nil
       begin
         chat.ask(CAST_QUESTION) do |chunk|
           piece = chunk.content.to_s
           next if piece.empty?
+      # endregion: ask
 
+          # region: cancel
+          # focus: cancel
           spoken << piece
           chat.cancel if spoken.size == 2
         end
+          # endregion: cancel
+      # region: cancellederror
+      # focus: CancelledError
       rescue RubyLLM::CancelledError => raised
         error = raised
       end
+      # endregion: cancellederror
 
+      # region: chat-messages
+      # focus: chat.messages
       Result.new(spoken: spoken, error: error, roles: chat.messages.map(&:role))
+      # endregion: chat-messages
     end
 
     def self.open_chat

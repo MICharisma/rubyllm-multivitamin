@@ -11,8 +11,6 @@
 
 require "logger"
 require "ruby_llm"
-require "socket"
-require "uri"
 require_relative "../../../support/cassettes"
 require_relative "../../../support/models"
 
@@ -38,30 +36,16 @@ module GdanskAmberLathe
     Result = Struct.new(:error, :hits, :is_llm_error, keyword_init: true)
 
     def self.conduct
-      hits = 0
-      mutex = Mutex.new
-      server = TCPServer.new("127.0.0.1", 0)
-      port = server.addr[1]
-      acceptor = Thread.new do
-        loop do
-          client = server.accept
-          Thread.new do
-            mutex.synchronize { hits += 1 }
-            sleep 5
-            client.close
-          rescue IOError
-            nil
-          end
-        end
-      rescue IOError
-        nil
-      end
-
       configure
       error = nil
-      begin
+      # region: with-timeout-server
+      # focus: with_timeout_server
+      hits = Multivitamin::Cassettes.with_timeout_server do |port|
         circuit = RubyLLM.context do |config|
           config.openrouter_api_base = "http://127.0.0.1:#{port}/api/v1"
+      # endregion: with-timeout-server
+          # region: max-retries
+          # focus: max_retries
           config.max_retries = 2
           config.retry_interval = 0.05
           config.retry_interval_randomness = 0.0
@@ -69,6 +53,9 @@ module GdanskAmberLathe
           config.retry_max_interval = 1
           config.request_timeout = 1
         end
+          # endregion: max-retries
+        # region: ask
+        # focus: ask
         chat = circuit.chat(
           model: Multivitamin::Models::CHAT,
           provider: :openrouter,
@@ -76,18 +63,22 @@ module GdanskAmberLathe
         )
         chat.with_instructions(INSTRUCTIONS)
         chat.ask(CARD_QUESTION)
-      rescue StandardError => raised
+        # endregion: ask
+      # region: timeouterror
+      # focus: TimeoutError
+      rescue Faraday::TimeoutError => raised
         error = raised
-      ensure
-        server.close
-        acceptor.kill
       end
+      # endregion: timeouterror
 
+      # region: hits
+      # focus: hits
       Result.new(
         error: error,
         hits: hits,
         is_llm_error: error.is_a?(RubyLLM::Error)
       )
+      # endregion: hits
     end
 
     def self.configure
@@ -102,19 +93,12 @@ module GdanskAmberLathe
         config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
       end
     end
-
-    def self.ignore_loopback!
-      VCR.configure do |config|
-        config.ignore_request { |request| URI(request.uri).host == "127.0.0.1" }
-      end
-    end
   end
 end
 
 if $PROGRAM_NAME == __FILE__
   result = nil
   Multivitamin::Cassettes.play(__dir__, "amber_retries") do
-    GdanskAmberLathe::AmberRetries.ignore_loopback!
     result = GdanskAmberLathe::AmberRetries.conduct
   end
 

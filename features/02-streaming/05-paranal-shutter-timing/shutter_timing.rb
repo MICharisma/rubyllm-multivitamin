@@ -56,8 +56,11 @@ module ParanalShutterTiming
     def self.conduct
       configure
 
+      # region: stream
+      # focus: stream
       spoken = stream(TIMING_QUESTION, cap: nil)
       clipped = stream(CLIPPED_QUESTION, cap: CLIP)
+      # endregion: stream
 
       Result.new(
         speech: spoken[:message].content,
@@ -65,24 +68,32 @@ module ParanalShutterTiming
         spoken_pieces: spoken[:spoken],
         reasoning_chunks: spoken[:reasoning],
         empty_chunks: spoken[:empty],
+        # region: max-tokens
+        # focus: max_tokens?
         clipped_content: clipped[:message].content,
         clipped_thinking: clipped[:message].thinking&.text,
         clipped_finish: clipped[:message].finish_reason,
         clipped_max_tokens: clipped[:message].max_tokens?,
         clipped_reasoning_chunks: clipped[:reasoning],
         clipped_spoken_pieces: clipped[:spoken]
+        # endregion: max-tokens
       )
     end
 
     def self.stream(question, cap:)
+      # region: with-max-output-tokens
+      # focus: with_max_output_tokens
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       chat.with_max_output_tokens(cap) if cap
+      # endregion: with-max-output-tokens
 
       spoken = []
       reasoning = 0
       empty = 0
+      # region: chunk-thinking
+      # focus: chunk.thinking
       message = chat.ask(question) do |chunk|
         piece = chunk.content.to_s
         if piece.empty?
@@ -92,6 +103,7 @@ module ParanalShutterTiming
           spoken << piece
         end
       end
+      # endregion: chunk-thinking
 
       { message: message, spoken: spoken, reasoning: reasoning, empty: empty }
     end

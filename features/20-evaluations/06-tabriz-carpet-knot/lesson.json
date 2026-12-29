@@ -1,0 +1,58 @@
+{
+  "title": "Tabriz carpet-knot Judge grader",
+  "source": "carpet_knot.rb",
+  "steps": [
+    {
+      "label": "Name a probability for agreement",
+      "api": "probability",
+      "regions": [
+        {
+          "name": "probability",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Set the knot judge and acceptance threshold",
+      "api": "evaluator",
+      "regions": [
+        {
+          "name": "evaluator",
+          "role": "primary"
+        },
+        {
+          "name": "probability",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Place the north loom data in the trial",
+      "api": "heredoc",
+      "regions": [
+        {
+          "name": "heredoc",
+          "role": "primary"
+        },
+        {
+          "name": "evaluator",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Submit the answer to the grader",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "heredoc",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

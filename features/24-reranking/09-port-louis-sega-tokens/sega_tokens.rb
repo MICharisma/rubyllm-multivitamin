@@ -7,10 +7,7 @@
 # - Voyage on OpenRouter reports usage when the body carries it.
 # - A nil token count is still a legal provider answer.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module PortLouisSegaTokens
   class SegaTokens
@@ -28,25 +25,26 @@ module PortLouisSegaTokens
     def self.conduct
       configure
 
+      # region: rubyllm-rerank
+      # focus: RubyLLM.rerank
       ranked = RubyLLM.rerank(QUERY, SETS, **Multivitamin::Models.rerank)
+      # endregion: rubyllm-rerank
 
       Result.new(
+        # region: first
+        # focus: first
         index: ranked.results.first.index,
+        # endregion: first
+        # region: tokens
+        # focus: tokens
         input_tokens: ranked.tokens.input,
         cost: ranked.cost.total,
         model: ranked.model
       )
+        # endregion: tokens
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter, timeout: 60)
   end
 end
 

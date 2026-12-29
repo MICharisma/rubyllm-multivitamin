@@ -20,15 +20,21 @@ module FesTannerVat
       "vat_card"
     end
 
+    # region: hash
+    # focus: VATS
     VATS = {
       "chouara" => "Chouara vat: spare saffron dye, wrapped, marked FEZ-4.",
       "guissa" => "Bab Guissa vat: oak-bark liquor for a 30-day soak.",
       "recif" => "Recif vat: two lime pits, one cracked."
     }.freeze
+    # endregion: hash
 
+    # region: hash-fetch
+    # focus: fetch
     def execute(vat:)
       VATS.fetch(vat.to_s.downcase) { "No vat named #{vat} in the Chouara tanneries." }
     end
+    # endregion: hash-fetch
   end
 
   class VatLookup
@@ -57,13 +63,19 @@ module FesTannerVat
       chat.with_tools(VatCard)
       chat.with_tool_options(choice: VatCard)
 
+      # region: before-tool-call
+      # focus: before_tool_call
       arguments = nil
       tool_content = nil
       note_arguments = proc { |call| arguments = call.arguments }
       note_contents = proc { |contents| tool_content = contents }
       chat.before_tool_call(&note_arguments)
+      # endregion: before-tool-call
+      # region: after-tool-result
+      # focus: after_tool_result
       chat.after_tool_result(&note_contents)
       answer = chat.ask(VAT_QUESTION)
+      # endregion: after-tool-result
 
       Result.new(
         answer: answer.content,

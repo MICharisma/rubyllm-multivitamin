@@ -1,0 +1,58 @@
+{
+  "title": "Port Angeles background tasks",
+  "source": "twine_task.rb",
+  "steps": [
+    {
+      "label": "Start the twine ledger task",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Inspect what the net loft is waiting for",
+      "api": "pending_tasks",
+      "regions": [
+        {
+          "name": "pending-tasks",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Poll once and read the status message",
+      "api": "complete",
+      "regions": [
+        {
+          "name": "complete",
+          "role": "primary"
+        },
+        {
+          "name": "pending-tasks",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Let the finished ledger answer the user",
+      "api": "complete",
+      "regions": [
+        {
+          "name": "complete-4",
+          "role": "primary"
+        },
+        {
+          "name": "complete",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

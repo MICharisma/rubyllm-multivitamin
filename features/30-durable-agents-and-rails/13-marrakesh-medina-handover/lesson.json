@@ -1,0 +1,86 @@
+{
+  "title": "Marrakesh medina handover",
+  "source": "medina_handover.rb",
+  "steps": [
+    {
+      "label": "Bound the number of moves and stop at a decision",
+      "api": "perform_later",
+      "regions": [
+        {
+          "name": "perform-later",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Protect each booking with a unique key",
+      "api": "index",
+      "regions": [
+        {
+          "name": "index",
+          "role": "primary"
+        },
+        {
+          "name": "perform-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the queue after a one-move allowance",
+      "api": "drain",
+      "regions": [
+        {
+          "name": "drain",
+          "role": "primary"
+        },
+        {
+          "name": "index",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the wait before permitting the handcart",
+      "api": "approve",
+      "regions": [
+        {
+          "name": "approve",
+          "role": "primary"
+        },
+        {
+          "name": "drain",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Issue only one pass for the booking",
+      "api": "find_or_create_by!",
+      "regions": [
+        {
+          "name": "find-or-create-by",
+          "role": "primary"
+        },
+        {
+          "name": "index",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Accept a final brief only after a tool result",
+      "api": "pattern matching",
+      "regions": [
+        {
+          "name": "pattern-matching",
+          "role": "primary"
+        },
+        {
+          "name": "find-or-create-by",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

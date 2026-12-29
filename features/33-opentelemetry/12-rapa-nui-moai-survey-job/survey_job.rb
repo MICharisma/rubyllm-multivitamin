@@ -15,22 +15,34 @@ module RapaNuiMoaiSurveyJob
 
   def self.conduct
     Multivitamin::Runtime.configure(provider: :openai)
+    # region: tracecontext
+    # focus: TraceContext
     Multivitamin::Tracing.capture do
       propagator = OpenTelemetry::Trace::Propagation::TraceContext.text_map_propagator
       OpenTelemetry.tracer_provider.tracer("moai-survey").in_span("Dispatch survey") do
+    # endregion: tracecontext
+        # region: inject
+        # focus: inject
         carrier = {}
         propagator.inject(carrier)
         envelope = JSON.generate(carrier: carrier, card: "Rano Raraku survey: Hina inspects the east path at 09:45; keep visitors behind the rope. Brief the team.")
+        # endregion: inject
+        # region: extract
+        # focus: extract
         Thread.new(envelope) do |serialized|
           payload = JSON.parse(serialized)
           job = SurveyJob.new(carrier: payload.fetch("carrier"), card: payload.fetch("card"))
           parent = propagator.extract(job.carrier)
+        # endregion: extract
+          # region: with-current
+          # focus: with_current
           OpenTelemetry::Context.with_current(parent) do
             RubyLLM.workflow("Survey briefing", id: "survey-briefing") do
               RubyLLM.chat(model: Multivitamin::Models::OPENAI_CHAT, provider: :openai)
                 .with_instructions("Brief the Rapa Nui survey card only. Name Hina, 09:45, and the visitor rope.")
                 .ask(job.card)
             end
+          # endregion: with-current
           end
         end.value
       end

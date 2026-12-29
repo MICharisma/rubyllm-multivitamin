@@ -7,11 +7,8 @@
 # - The saved path is the spoken answer.
 # - Roles, the speech model, and the file bytes sit on one card.
 
-require "logger"
-require "ruby_llm"
 require "tmpdir"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module BeckettPointRadioHail
   # The radio clerk at Beckett Point writes a one-sentence card for the
@@ -37,15 +34,26 @@ module BeckettPointRadioHail
 
     def self.conduct
       configure
+      # region: ask
+      # focus: ask
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       answer = chat.ask(QUESTION)
+      # endregion: ask
 
+      # region: rubyllm-speak
+      # focus: RubyLLM.speak
       speech = RubyLLM.speak(answer.content, **Multivitamin::Models.speech)
+      # endregion: rubyllm-speak
+      # region: save
+      # focus: save
       path = File.join(Dir.mktmpdir("beckett-point-"), "radio_card.mp3")
       speech.save(path)
+      # endregion: save
 
+      # region: file-binread
+      # focus: File.binread
       Result.new(
         answer: answer.content,
         speech_model: speech.model,
@@ -53,17 +61,10 @@ module BeckettPointRadioHail
         file_bytes: File.binread(path),
         roles: chat.messages.map(&:role)
       )
+      # endregion: file-binread
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

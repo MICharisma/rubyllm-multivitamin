@@ -7,10 +7,7 @@
 # - Anthropic reuse needs a key this catalog does not have.
 # - The cassette is Files once, then two Responses.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module AyacuchoRetabloLot
   class RetabloLot
@@ -30,31 +27,35 @@ module AyacuchoRetabloLot
     def self.conduct
       configure
 
+      # region: upload
+      # focus: upload
       file = RubyLLM.upload(LOT, provider: :openai, purpose: "user_data")
+      # endregion: upload
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: ask
+      # focus: with:
       boxes = chat.ask(BOX_QUESTION, with: file)
+      # endregion: ask
+      # region: ask-3
+      # focus: with:
       clock = chat.ask(TIME_QUESTION, with: file)
+      # endregion: ask-3
 
       Result.new(
+        # region: roles
+        # focus: roles
         file_id: file.id,
         boxes: boxes.content,
         clock: clock.content,
         roles: chat.messages.map(&:role)
       )
+        # endregion: roles
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
   end
 end
 

@@ -1,0 +1,58 @@
+{
+  "title": "Hobart hydrometer message roles",
+  "source": "hydrometer_roles.rb",
+  "steps": [
+    {
+      "label": "Post the hydrometer round",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Require exactly three messages and name them in sequence",
+      "api": "pattern matching",
+      "regions": [
+        {
+          "name": "pattern-matching",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read each role and the original prompt text",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "pattern-matching",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the assistant’s message with the returned reading",
+      "api": "content",
+      "regions": [
+        {
+          "name": "content",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

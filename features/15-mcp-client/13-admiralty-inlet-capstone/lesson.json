@@ -1,0 +1,72 @@
+{
+  "title": "Admiralty Inlet capstone",
+  "source": "watch_capstone.rb",
+  "steps": [
+    {
+      "label": "Give the tide and horn tools a common prefix",
+      "api": "prefix",
+      "regions": [
+        {
+          "name": "prefix",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Retrieve the lens latch card separately",
+      "api": "resource",
+      "regions": [
+        {
+          "name": "resource",
+          "role": "primary"
+        },
+        {
+          "name": "prefix",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask the first question through the watch desk",
+      "api": "with_mcp",
+      "regions": [
+        {
+          "name": "with-mcp",
+          "role": "primary"
+        },
+        {
+          "name": "prefix",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Add the latch to the horn question",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "resource",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read both answers with their supporting tool turns",
+      "api": "messages",
+      "regions": [
+        {
+          "name": "messages",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

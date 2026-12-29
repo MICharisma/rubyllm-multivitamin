@@ -8,10 +8,7 @@
 # - response and request_shape are both nil.
 # - The message names the MIME type.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module MechelenCarillon
   # The practice loft at Mechelen's carillon school still files last
@@ -39,15 +36,23 @@ module MechelenCarillon
     def self.conduct
       configure
 
+      # region: attachment-new
+      # focus: Attachment.new
       tape = RubyLLM::Attachment.new(TAPE)
+      # endregion: attachment-new
       error = nil
+      # region: ask
+      # focus: with:
       begin
         chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
         chat.ask(TAPE_QUESTION, with: TAPE)
       rescue RubyLLM::Error => raised
         error = raised
       end
+      # endregion: ask
 
+      # region: response
+      # focus: response
       Result.new(
         error: error,
         message: error&.message,
@@ -56,17 +61,10 @@ module MechelenCarillon
         mime: tape.mime_type,
         is_llm_error: error.is_a?(RubyLLM::Error)
       )
+      # endregion: response
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

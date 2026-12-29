@@ -7,19 +7,19 @@
 # - listen hears those announcements between requests.
 # - RubyLLM forgets the tool list, so the next turn lists them again.
 
-require "logger"
 require "rbconfig"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module BremertonMcpListen
   SERVER = File.expand_path("../stdio_server.rb", __dir__)
   PROFILE = File.expand_path("desk.json", __dir__)
 
+  # region: after-change
+  # focus: after_change
   class BremertonDryDockDesk < RubyLLM::MCP
     command RbConfig.ruby, SERVER, PROFILE
     after_change :record_change
+  # endregion: after-change
 
     def heard
       @heard ||= []
@@ -27,9 +27,12 @@ module BremertonMcpListen
 
     private
 
+    # region: record-change
+    # focus: record_change
     def record_change(change)
       heard << change
     end
+    # endregion: record-change
   end
 
   class GateListen
@@ -58,19 +61,28 @@ module BremertonMcpListen
 
     def self.conduct
       configure
+      # region: listen
+      # focus: listen
       desk = BremertonDryDockDesk.new
       names_before = desk.tools.map(&:name)
       desk.listen
+      # endregion: listen
+      # region: post-sill-card
+      # focus: post_sill_card
       desk.post_sill_card
       wait_for_change(desk)
       names_after = desk.tools.map(&:name)
+      # endregion: post-sill-card
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tool-options
+      # focus: with_tool_options
       chat.with_mcp(desk)
       chat.with_tool_options(choice: "dry_dock_sill")
       answer = chat.ask(SILL_QUESTION)
+      # endregion: with-tool-options
       tool_message = chat.messages.find { |message| message.role == :tool }
 
       Result.new(
@@ -91,21 +103,14 @@ module BremertonMcpListen
 
         sleep 0.05
       end
+      raise "The dry dock never announced the new sill card"
     end
 
     def self.open_chat
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

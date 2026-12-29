@@ -1,0 +1,44 @@
+{
+  "title": "Arusha booking desk",
+  "source": "booking_desk.rb",
+  "steps": [
+    {
+      "label": "Stop before opening a chat for a flagged card",
+      "api": "flagged?",
+      "regions": [
+        {
+          "name": "flagged",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Brief the screened booking card",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "flagged",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record whether the clerk reached the briefing step",
+      "api": "Result.new",
+      "regions": [
+        {
+          "name": "result-new",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

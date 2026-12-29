@@ -6,10 +6,7 @@
 # - refresh re-fetches status. It does not loop by itself.
 # - A job that polls should call refresh once per tick.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module OhridPearlNacre
   class NacreJob
@@ -29,25 +26,26 @@ module OhridPearlNacre
 
     def self.conduct
       configure
+      # region: ask-later
+      # focus: ask_later
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       chat.ask_later(CARD)
+      # endregion: ask-later
+      # region: status
+      # focus: status
       batch = RubyLLM.batch([chat])
       before = batch.status
+      # endregion: status
+      # region: refresh
+      # focus: refresh
       batch.refresh
       Result.new(before: before, after: batch.status, complete: batch.complete?, id: batch.id)
+      # endregion: refresh
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
 
     def self.open_chat(model: nil)
       kwargs = Multivitamin::Models.chat(provider: :openai)

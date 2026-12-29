@@ -1,0 +1,58 @@
+{
+  "title": "Samarkand Registan label",
+  "source": "registan_label.rb",
+  "steps": [
+    {
+      "label": "Request tokens for Dilshod’s repeated tile label",
+      "api": "tokenize",
+      "regions": [
+        {
+          "name": "tokenize",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Recover the corresponding text fragments",
+      "api": "fetch",
+      "regions": [
+        {
+          "name": "fetch",
+          "role": "primary"
+        },
+        {
+          "name": "tokenize",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pair IDs and fragments in their original order",
+      "api": "zip",
+      "regions": [
+        {
+          "name": "zip",
+          "role": "primary"
+        },
+        {
+          "name": "fetch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect only occurrences of the repeated word",
+      "api": "filter_map",
+      "regions": [
+        {
+          "name": "filter-map",
+          "role": "primary"
+        },
+        {
+          "name": "zip",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

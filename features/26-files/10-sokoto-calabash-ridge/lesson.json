@@ -1,0 +1,58 @@
+{
+  "title": "Sokoto calabash ridge",
+  "source": "calabash_ridge.rb",
+  "steps": [
+    {
+      "label": "Locate the drying note",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Try to upload without a purpose",
+      "api": "RubyLLM.upload",
+      "regions": [
+        {
+          "name": "rubyllm-upload",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Catch the provider’s specific rejection",
+      "api": "BadRequestError",
+      "regions": [
+        {
+          "name": "badrequesterror",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-upload",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the error back to the ridge desk",
+      "api": "Result.new",
+      "regions": [
+        {
+          "name": "result-new",
+          "role": "primary"
+        },
+        {
+          "name": "badrequesterror",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

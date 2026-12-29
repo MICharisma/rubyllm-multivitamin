@@ -6,10 +6,7 @@
 # - chat_model turns on Rails mode. create! returns the ActiveRecord chat.
 # - The record has ask. The buoy entries persist with the brief.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/active_record"
 
 module EdizHookBuoyChatModel
@@ -27,9 +24,12 @@ module EdizHookBuoyChatModel
                     chat_foreign_key: :ediz_hook_agent_log_id
   end
 
+  # region: chat-model
+  # focus: chat_model
   class BuoyClerk < RubyLLM::Agent
     chat_model BuoyLog
     model Multivitamin::Models::OPENAI_CHAT, provider: :openai
+  # endregion: chat-model
     temperature 0.2
 
     instructions <<~TEXT.strip
@@ -58,13 +58,18 @@ module EdizHookBuoyChatModel
       keyword_init: true
     )
 
+    # region: ask
+    # focus: ask
     def self.conduct
       log = open_log
       Multivitamin::Models.quiet_thinking(log, provider: :openai)
       brief = log.ask(CARD_QUESTION)
+    # endregion: ask
 
       Result.new(
         brief: brief.content,
+        # region: persisted
+        # focus: persisted?
         entry_count: log.buoy_entries.count,
         roles: log.buoy_entries.map { |entry| entry.role.to_sym },
         model_id: log.model_id,
@@ -72,14 +77,17 @@ module EdizHookBuoyChatModel
         persisted: log.persisted?,
         record_class: log.class.name
       )
+        # endregion: persisted
     end
 
+    # region: create
+    # focus: create!
     def self.open_log
       chosen = boot
-      kwargs = { provider: chosen[:provider] }
-      kwargs[:assume_model_exists] = true if chosen[:assume_model_exists]
-      BuoyClerk.create!(model: chosen[:model], **kwargs)
+      options = chosen.slice(:model, :provider, :assume_model_exists)
+      BuoyClerk.create!(**options)
     end
+    # endregion: create
 
     def self.boot
       Multivitamin::ActiveRecordBoot.prepare!(
@@ -93,15 +101,7 @@ module EdizHookBuoyChatModel
       chosen
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

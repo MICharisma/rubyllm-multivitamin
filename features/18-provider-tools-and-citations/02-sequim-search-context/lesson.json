@@ -1,0 +1,44 @@
+{
+  "title": "Sequim search context",
+  "source": "sequim_context.rb",
+  "steps": [
+    {
+      "label": "Inspect the refused domain filter",
+      "api": "BadRequestError",
+      "regions": [
+        {
+          "name": "badrequesterror",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Try the same question with a small search context",
+      "api": "search_context_size",
+      "regions": [
+        {
+          "name": "search-context-size",
+          "role": "primary"
+        },
+        {
+          "name": "badrequesterror",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Collect the URLs that came back",
+      "api": "citations",
+      "regions": [
+        {
+          "name": "citations",
+          "role": "primary"
+        },
+        {
+          "name": "search-context-size",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

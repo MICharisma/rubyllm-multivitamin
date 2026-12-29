@@ -14,11 +14,12 @@ class ParamariboPantryKeyTest < Minitest::Test
 
     assert_includes result.assignment, "Meena"
     assert_includes result.assignment, "C-14"
-    assert_equal ParamariboPantryKey::KeyCopy::SPARE_KEY, result.spare_key
+    assert result.spare_uses_copy
     refute result.spare_matches_global
-    assert_equal result.global_key, result.working_key
-    refute_equal result.spare_key, result.global_key
-    refute_includes result.global_key.to_s, "paramaribo-pantry-copy"
+    assert result.working_inherited
+    assert result.global_unchanged
+    refute_includes result.inspect, ParamariboPantryKey::KeyCopy::SPARE_KEY
+    refute result.to_a.include?(RubyLLM.config.openrouter_api_key)
   end
 
   def test_cassette_does_not_carry_a_live_key

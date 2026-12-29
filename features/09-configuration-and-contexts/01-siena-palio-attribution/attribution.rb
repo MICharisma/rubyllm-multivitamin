@@ -52,16 +52,25 @@ module SienaPalioAttribution
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
+      # region: with-headers
+      # focus: with_headers
       chat.with_headers(
         "HTTP-Referer" => ATTEMPTED_REFERER,
         "X-Siena-Watch" => WATCH_HEADER
       )
+      # endregion: with-headers
+      # region: ask
+      # focus: ask
       brief = chat.ask(BOARD_QUESTION)
+      # endregion: ask
 
+      # region: headers
+      # focus: headers
       Result.new(
         brief: brief.content,
         headers: chat.headers,
         model_id: brief.model
+      # endregion: headers
       )
     end
 
@@ -72,10 +81,13 @@ module SienaPalioAttribution
     end
 
     def self.configure
+      # region: rubyllm-configure
+      # focus: RubyLLM.configure
       RubyLLM.configure do |config|
         Multivitamin::Models.configure(config, provider: :openrouter)
         config.openrouter_app_url = STATION_URL
         config.openrouter_app_name = STATION_TITLE
+      # endregion: rubyllm-configure
         config.max_retries = 0
         config.request_timeout = 120
         config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)

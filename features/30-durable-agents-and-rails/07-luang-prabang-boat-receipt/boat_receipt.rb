@@ -41,13 +41,19 @@ module LuangPrabangBoatReceipt
     end
     def self.tool_name = "receive_sacks"
 
+    # region: find-or-create-by
+    # focus: find_or_create_by!
     def execute(manifest:, sacks:)
       receipt = CargoReceipt.find_or_create_by!(manifest: manifest) { _1.sacks = sacks }
       raise LostReceiptResult, "Worker lost the tool result after filing" if CargoReceipt.where(id: receipt.id, attempts: 0).update_all(attempts: 1) == 1
+    # endregion: find-or-create-by
 
+      # region: increment
+      # focus: increment!
       receipt.increment!(:attempts)
       "Receipt #{receipt.manifest}: #{receipt.sacks} sacks filed once."
     end
+      # endregion: increment
   end
 
   class LandingKeeper < RubyLLM::Agent
@@ -60,14 +66,19 @@ module LuangPrabangBoatReceipt
   def self.conduct
     prepare!
     ActiveRecord::Schema.define do
+      # region: index
+      # focus: index
       create_table :luang_prabang_cargo_receipts do |column|
         column.string :manifest, null: false
         column.integer :sacks, null: false
         column.integer :attempts, default: 0, null: false
         column.index :manifest, unique: true
       end
+      # endregion: index
     end
     CargoReceipt.reset_column_information
+    # region: step
+    # focus: step
     watch = LandingKeeper.create!
     watch.ask_later("Receive LP-86 at the Mekong steps: 18 sacks of rice.")
     watch.step
@@ -77,10 +88,14 @@ module LuangPrabangBoatReceipt
     rescue LostReceiptResult
       lost = true
     end
+    # endregion: step
+    # region: complete
+    # focus: complete
     answer = LandingKeeper.find(watch.id).complete
     { lost: lost, receipts: CargoReceipt.count, sacks: CargoReceipt.sum(:sacks),
       attempts: CargoReceipt.first.attempts, brief: answer.content,
       results: WatchLog.find(watch.id).watch_entries.where(role: :tool).count }
+    # endregion: complete
   end
 end
 

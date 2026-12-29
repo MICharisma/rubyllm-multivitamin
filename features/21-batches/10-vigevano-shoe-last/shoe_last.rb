@@ -6,10 +6,7 @@
 # - ruby_llm_batches stores provider_batch_id after RubyLLM.batch.
 # - ActiveRecord chats with ask_later persist into that row's chat_ids.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/active_record"
 
 module VigevanoShoeLast
@@ -43,21 +40,33 @@ module VigevanoShoeLast
     Result = Struct.new(:batch_id, :row_id, :chat_ids, :provider, :status, keyword_init: true)
 
     def self.conduct
+      # region: create
+      # focus: create!
       choice = boot
       log = LastLog.create!(**choice)
+      # endregion: create
+      # region: rubyllm-batch
+      # focus: RubyLLM.batch
       log.with_instructions(INSTRUCTIONS)
       log.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(log, provider: :openai)
       log.ask_later(CARD)
       batch = RubyLLM.batch([log])
+      # endregion: rubyllm-batch
+      # region: find-by
+      # focus: find_by!
       row = RubyLLM::ActiveRecord::Batch.find_by!(provider_batch_id: batch.id)
+      # endregion: find-by
       Result.new(
+        # region: chat-ids
+        # focus: chat_ids
         batch_id: batch.id,
         row_id: row.id,
         chat_ids: row.chat_ids,
         provider: row.provider,
         status: row.status
       )
+        # endregion: chat-ids
     end
 
     def self.boot
@@ -72,23 +81,7 @@ module VigevanoShoeLast
       choice
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
-
-    def self.open_chat(model: nil)
-      kwargs = Multivitamin::Models.chat(provider: :openai)
-      kwargs = kwargs.merge(model: model) if model
-      chat = RubyLLM.chat(**kwargs)
-      Multivitamin::Models.quiet_thinking(chat, provider: :openai)
-      chat
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

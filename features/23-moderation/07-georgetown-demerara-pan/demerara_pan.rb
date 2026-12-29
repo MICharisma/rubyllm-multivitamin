@@ -7,10 +7,7 @@
 # - A clean boiling-pan card is not flagged.
 # - The request body holds the caption and the image.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module GeorgetownDemeraraPan
   # The pan clerk in Georgetown screens a boiling-pan photograph with
@@ -18,36 +15,37 @@ module GeorgetownDemeraraPan
   class DemeraraPan
     PAN = File.expand_path("pan-card.png", __dir__)
 
+    # region: heredoc
+    # focus: CAPTION
     CAPTION = <<~TEXT.strip
       Boiling-pan card at a Georgetown demerara house, Friday 16 October 2026.
       Guyana tourism: https://www.guyanatourism.com/.
       Pan 2 at 118 C, strike expected at 14:10. Pan 3 holds molasses.
       Caption for the afternoon board.
     TEXT
+    # endregion: heredoc
 
     Result = Struct.new(:flagged, :categories, :model, keyword_init: true)
 
     def self.conduct
       configure
 
+      # region: rubyllm-moderate
+      # focus: with:
       moderation = RubyLLM.moderate(CAPTION, with: PAN, **Multivitamin::Models.moderation)
+      # endregion: rubyllm-moderate
 
       Result.new(
+        # region: flagged-categories
+        # focus: flagged_categories
         flagged: moderation.flagged?,
         categories: moderation.flagged_categories,
         model: moderation.model
       )
+        # endregion: flagged-categories
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

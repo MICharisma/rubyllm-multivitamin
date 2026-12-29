@@ -25,9 +25,14 @@ module BishkekTallyCards
 
     def self.conduct
       configure
+      # region: rubyllm-embed
+      # focus: ""
       args = Multivitamin::Models.embed(provider: :openai)
       blank = RubyLLM.embed("", **args)
+      # endregion: rubyllm-embed
 
+      # region: badrequesterror
+      # focus: BadRequestError
       stack_error = nil
       stack_message = nil
       begin
@@ -36,7 +41,10 @@ module BishkekTallyCards
         stack_error = error.class.name
         stack_message = error.message
       end
+      # endregion: badrequesterror
 
+      # region: all
+      # focus: all?
       Result.new(
         blank_length: blank.vectors.length,
         blank_tokens: blank.tokens.input,
@@ -44,6 +52,7 @@ module BishkekTallyCards
         blank_all_zero: blank.vectors.all? { |value| value == 0.0 },
         stack_error: stack_error,
         stack_message: stack_message
+      # endregion: all
       )
     end
 

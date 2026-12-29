@@ -1,0 +1,58 @@
+{
+  "title": "Hamma Hamma calls: :one",
+  "source": "falls_gauge.rb",
+  "steps": [
+    {
+      "label": "Specify one reach for each gauge call",
+      "api": "execute",
+      "regions": [
+        {
+          "name": "execute",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Require a call and limit each turn to one",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "execute",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Locate the first turn that used the gauge",
+      "api": "tool_call?",
+      "regions": [
+        {
+          "name": "tool-call",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare its call count with all the readings",
+      "api": "tool_calls",
+      "regions": [
+        {
+          "name": "tool-calls",
+          "role": "primary"
+        },
+        {
+          "name": "tool-call",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

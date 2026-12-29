@@ -7,10 +7,7 @@
 # - flagged? is false on a clean mill hail.
 # - The result is a RubyLLM::Moderation with one Result.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module TamaleGroundnutPaste
   # The mill clerk in Tamale posts the morning groundnut-paste hail.
@@ -36,26 +33,27 @@ module TamaleGroundnutPaste
     def self.conduct
       configure
 
+      # region: rubyllm-moderate
+      # focus: RubyLLM.moderate
       moderation = RubyLLM.moderate(HAIL, **Multivitamin::Models.moderation)
+      # endregion: rubyllm-moderate
 
       Result.new(
+        # region: flagged
+        # focus: flagged?
         flagged: moderation.flagged?,
         categories: moderation.flagged_categories,
+        # endregion: flagged
+        # region: category-scores
+        # focus: category_scores
         score_keys: moderation.category_scores.keys.sort,
         result_count: moderation.results.length,
         model: moderation.model
       )
+        # endregion: category-scores
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

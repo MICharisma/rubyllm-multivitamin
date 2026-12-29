@@ -9,12 +9,9 @@
 # - A prepared store cites the uploaded Lagoon Point card by filename.
 
 require "json"
-require "logger"
 require "net/http"
-require "ruby_llm"
 require "uri"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module LagoonPointFileSearch
   # The clerk at Lagoon Point, on the west shore of Whidbey, files the
@@ -51,13 +48,18 @@ module LagoonPointFileSearch
       missing = nil
       begin
         bare = open_chat
+        # region: badrequesterror
+        # focus: BadRequestError
         bare.with_instructions(INSTRUCTIONS)
         bare.with_provider_tools(:file_search)
         bare.ask(QUESTION)
       rescue RubyLLM::BadRequestError => raised
         missing = raised
       end
+        # endregion: badrequesterror
 
+      # region: upload
+      # focus: upload
       uploaded = RubyLLM.upload(
         CARD,
         provider: :openai,
@@ -66,24 +68,34 @@ module LagoonPointFileSearch
       )
       store_id = create_store
       attach_and_wait(store_id, uploaded.id)
+      # endregion: upload
 
+      # region: vector-store-ids
+      # focus: vector_store_ids
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_provider_tools(file_search: { vector_store_ids: [store_id] })
       brief = chat.ask(QUESTION)
+      # endregion: vector-store-ids
 
       Result.new(
         missing_ids_error: missing&.message,
         brief: brief.content,
+        # region: source-id
+        # focus: source_id
         citation_titles: brief.citations.map(&:title),
         citation_source_ids: brief.citations.map(&:source_id),
         call_types: brief.server_tool_calls.map(&:type),
         store_id: store_id,
         cost: brief.cost.total
+        # endregion: source-id
       )
+    # region: ensure
+    # focus: ensure
     ensure
       delete_store(store_id) if store_id
     end
+    # endregion: ensure
 
     def self.open_chat
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
@@ -143,15 +155,7 @@ module LagoonPointFileSearch
       [response.code, parsed]
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

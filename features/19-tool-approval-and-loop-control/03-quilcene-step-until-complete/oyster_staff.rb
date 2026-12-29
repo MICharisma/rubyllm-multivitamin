@@ -8,10 +8,7 @@
 #   generate again.
 # - Stop with `step until complete? || waiting?`. A second step is nil.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module QuilceneStepUntilComplete
   class PostedOysterStaff < RubyLLM::Tool
@@ -64,20 +61,27 @@ module QuilceneStepUntilComplete
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: ask-later
+      # focus: ask_later
       chat.with_tools(PostedOysterStaff)
       chat.with_tool_options(choice: PostedOysterStaff)
 
       chat.ask_later(STAFF_QUESTION)
       complete_after_later = chat.complete?
+      # endregion: ask-later
 
-      move_roles = []
+      # region: step
+      # focus: step
       chat.step until chat.complete? || chat.waiting?
-      chat.messages.each do |message|
-        next if message.role == :system || message.role == :user
-
-        move_roles << message.role
-      end
+      # endregion: step
+      # region: array
+      # focus: %i[system
+      move_roles = chat.messages.map(&:role) - %i[system user]
+      # endregion: array
+      # region: step-4
+      # focus: step
       extra = chat.step
+      # endregion: step-4
 
       tool_message = chat.messages.find { |message| message.role == :tool }
       speech = chat.messages.reverse.find { |message| message.role == :assistant && !message.tool_call? }
@@ -98,15 +102,7 @@ module QuilceneStepUntilComplete
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

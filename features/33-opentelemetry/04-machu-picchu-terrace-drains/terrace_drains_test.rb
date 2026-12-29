@@ -12,12 +12,15 @@ class MachuPicchuTerraceDrainsTest < Minitest::Test
     assert_equal({ "Upper terrace" => 6, "Lower terrace" => 4 }, capture.value)
     root = capture.spans.find { |span| span.name == "invoke_workflow Terrace drainage" }
     assert_equal :internal, root.kind
+    # region: parent-span-id
+    # focus: parent_span_id
     assert_equal 5, capture.spans.size
     assert_equal 1, capture.spans.map(&:trace_id).uniq.size
     branches = capture.spans.select { |span| span.parent_span_id == root.span_id }
     assert_equal 2, branches.size
     outlets = capture.spans.select { |span| span.name.end_with?("Clear outlets") }
     assert_equal branches.map(&:span_id).sort, outlets.map(&:parent_span_id).sort
+    # endregion: parent-span-id
     assert capture.spans.all? { |span| span.start_timestamp <= span.end_timestamp }
   end
 

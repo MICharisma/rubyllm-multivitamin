@@ -16,14 +16,23 @@ module LimaTrolleybusShoe
     title "shoe_ticket"
     description "Carbon-shoe service for one Lima trolleybus"
 
+    # region: number
+    # focus: number
     string :car, description: "Car number from the depot board"
     number :volts, description: "Line voltage as a number"
+    # endregion: number
+    # region: required
+    # focus: false
     string :replaced_on,
            required: false,
            description: "ISO date the shoe was replaced. Omit this field when the ticket gives no date."
+    # endregion: required
+    # region: required-3
+    # focus: false
     string :pencil_note,
            required: false,
            description: "The pencil note, when the ticket has one. Omit this field when the ticket has no note."
+    # endregion: required-3
   end
 
   class ServiceTicket
@@ -52,12 +61,18 @@ module LimaTrolleybusShoe
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-schema
+      # focus: with_schema
       chat.with_schema(ShoeTicket)
       answer = chat.ask(TICKET)
+      # endregion: with-schema
 
+      # region: parsed
+      # focus: parsed
       Result.new(
         parsed: answer.parsed,
         roles: chat.messages.map(&:role),
+      # endregion: parsed
         finish: answer.finish_reason,
         input_tokens: answer.tokens.input,
         cost: answer.cost.total

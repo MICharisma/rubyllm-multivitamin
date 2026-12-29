@@ -7,10 +7,7 @@
 # - with_temperature(nil) clears the override.
 # - The next request omits the field.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module HongKongSteamerTemp
   # The family kitchen in Sham Shui Po holds the siu-mai steamer under a
@@ -52,21 +49,33 @@ module HongKongSteamerTemp
       configure
 
       chat = open_chat
+      # region: with-temperature
+      # focus: with_temperature
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.1)
       siu_mai = chat.ask(SIU_MAI_QUESTION)
       held_temperature = chat.temperature
+      # endregion: with-temperature
 
+      # region: with-temperature-2
+      # focus: nil
       chat.with_temperature(nil)
       cleared_temperature = chat.temperature
+      # endregion: with-temperature-2
+      # region: ask
+      # focus: ask
       har_gow = chat.ask(HAR_GOW_QUESTION)
+      # endregion: ask
 
       Result.new(
         siu_mai: siu_mai.content,
         har_gow: har_gow.content,
+        # region: temperature
+        # focus: temperature
         held_temperature: held_temperature,
         cleared_temperature: cleared_temperature,
         roles: chat.messages.map(&:role)
+        # endregion: temperature
       )
     end
 
@@ -76,15 +85,7 @@ module HongKongSteamerTemp
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

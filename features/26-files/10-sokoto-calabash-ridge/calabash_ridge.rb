@@ -7,14 +7,14 @@
 #   ArgumentError.
 # - Vertex gs:// needs a project this catalog does not have.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module SokotoCalabashRidge
   class CalabashRidge
+    # region: file-expand-path
+    # focus: File.expand_path
     NOTE = File.expand_path("ridge-note.txt", __dir__)
+    # endregion: file-expand-path
 
     Result = Struct.new(:error, keyword_init: true)
 
@@ -22,24 +22,25 @@ module SokotoCalabashRidge
       configure
 
       error = nil
+      # region: rubyllm-upload
+      # focus: RubyLLM.upload
       begin
         RubyLLM.upload(NOTE, provider: :openai)
-      rescue RubyLLM::Error => raised
+      # endregion: rubyllm-upload
+      # region: badrequesterror
+      # focus: BadRequestError
+      rescue RubyLLM::BadRequestError => raised
         error = raised
       end
+      # endregion: badrequesterror
 
+      # region: result-new
+      # focus: Result.new
       Result.new(error: error)
+      # endregion: result-new
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

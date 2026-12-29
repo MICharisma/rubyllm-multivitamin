@@ -1,0 +1,58 @@
+{
+  "title": "Omdurman toub cloth",
+  "source": "toub.rb",
+  "steps": [
+    {
+      "label": "Take the first cloth reading with a summary",
+      "api": "with_thinking",
+      "regions": [
+        {
+          "name": "with-thinking",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Move the same conversation to a second provider",
+      "api": "with_model",
+      "regions": [
+        {
+          "name": "with-model",
+          "role": "primary"
+        },
+        {
+          "name": "with-thinking",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Disable the new model’s control for the follow-up",
+      "api": "with_thinking",
+      "regions": [
+        {
+          "name": "with-thinking-3",
+          "role": "primary"
+        },
+        {
+          "name": "with-model",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare response models and the original signature",
+      "api": "signature",
+      "regions": [
+        {
+          "name": "signature",
+          "role": "primary"
+        },
+        {
+          "name": "with-thinking-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

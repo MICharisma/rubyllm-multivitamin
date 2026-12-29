@@ -40,17 +40,28 @@ module RotoruaHangiPit
     def self.conduct
       configure
 
+      # region: top-n
+      # focus: top_n
       ranked = RubyLLM.rerank(QUERY, PITS.map(&:note), **Multivitamin::Models.rerank, top_n: 3)
+      # endregion: top-n
+      # region: fetch
+      # focus: fetch
       winner = ranked.results.first
       pit = PITS.fetch(winner.index)
+      # endregion: fetch
 
+      # region: ask
+      # focus: ask
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
       message = chat.ask(pit.note)
+      # endregion: ask
 
       Result.new(
+        # region: tokens
+        # focus: tokens
         index: winner.index,
         pit: pit.pit,
         kai: pit.kai,
@@ -59,6 +70,7 @@ module RotoruaHangiPit
         roles: chat.messages.map(&:role),
         input_tokens: ranked.tokens.input
       )
+        # endregion: tokens
     end
 
     def self.configure

@@ -1,0 +1,72 @@
+{
+  "title": "Angkor Wat causeway trials",
+  "source": "causeway_trials.rb",
+  "steps": [
+    {
+      "label": "Load causeway cards for assertion-only trials",
+      "api": "dataset",
+      "regions": [
+        {
+          "name": "dataset",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Match each card to a keeper and reopening time",
+      "api": "transform_keys",
+      "regions": [
+        {
+          "name": "transform-keys",
+          "role": "primary"
+        },
+        {
+          "name": "dataset",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Require both details in the answer",
+      "api": "assert_includes",
+      "regions": [
+        {
+          "name": "assert-includes",
+          "role": "primary"
+        },
+        {
+          "name": "transform-keys",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Trace the whole evaluation",
+      "api": "Tracing.capture",
+      "regions": [
+        {
+          "name": "tracing-capture",
+          "role": "primary"
+        },
+        {
+          "name": "assert-includes",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Follow each trial’s separate perform and evaluate steps",
+      "api": "trace_id",
+      "regions": [
+        {
+          "name": "causeway_trials_test.rb#trace-id",
+          "role": "primary"
+        },
+        {
+          "name": "tracing-capture",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

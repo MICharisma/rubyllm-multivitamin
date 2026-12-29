@@ -1,6 +1,8 @@
 # Durable agents and Rails · 03 · Cusco terrace checkpoint
 
-ActiveJob::Continuable checkpoints after each chat.step and resumes after interruption.
+Rosa’s survey crew needs the Qenqo gate time. A deploy interrupts the worker
+just after it records a move. Find the checkpoint that lets the next worker
+finish the handover.
 
 The first execution stops after the model requests the terrace tool. The
 serialized cursor is 1; the resumed job runs the tool and final answer

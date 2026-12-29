@@ -9,10 +9,7 @@
 # - A second chat on gpt-4.1-mini still briefs the lot.
 
 require "json"
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module WillemstadCuracaoPeel
   # The steeping desk at Landhuis Chobolobo, Willemstad, first posts a
@@ -73,24 +70,33 @@ module WillemstadCuracaoPeel
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-schema
+      # focus: with_schema
       chat.with_schema(BROKEN)
       begin
         chat.ask(BOARD_QUESTION)
       rescue RubyLLM::Error => raised
         error = raised
       end
+      # endregion: with-schema
 
+      # region: ask
+      # focus: ask
       spare = open_chat
       spare.with_instructions(PROSE_INSTRUCTIONS)
       spare.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(spare, provider: :openai)
       brief = spare.ask(BOARD_QUESTION)
+      # endregion: ask
 
+      # region: request-shape
+      # focus: request_shape
       Result.new(
         error: error,
         status: error&.response&.status,
         shape_hash: error&.request_shape&.to_h,
         shape_text: error&.request_shape&.to_s,
+      # endregion: request-shape
         brief: brief.content,
         roles: spare.messages.map(&:role)
       )
@@ -100,15 +106,7 @@ module WillemstadCuracaoPeel
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 90
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 90)
   end
 end
 

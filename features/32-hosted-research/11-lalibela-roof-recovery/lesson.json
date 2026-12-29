@@ -1,0 +1,58 @@
+{
+  "title": "Lalibela roof recovery",
+  "source": "roof_recovery.rb",
+  "steps": [
+    {
+      "label": "Require a Vertex receipt for the roof study",
+      "api": "JSON.parse",
+      "regions": [
+        {
+          "name": "json-parse",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Recover the existing job by ID",
+      "api": "ResearchJob.find",
+      "regions": [
+        {
+          "name": "researchjob-find",
+          "role": "primary"
+        },
+        {
+          "name": "json-parse",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Wait for the recovered report",
+      "api": "job.wait",
+      "regions": [
+        {
+          "name": "job-wait",
+          "role": "primary"
+        },
+        {
+          "name": "researchjob-find",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read distinct links from the roof citations",
+      "api": "lazy",
+      "regions": [
+        {
+          "name": "lazy",
+          "role": "primary"
+        },
+        {
+          "name": "job-wait",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

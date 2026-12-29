@@ -1,0 +1,44 @@
+{
+  "title": "Useless Bay unknown alias",
+  "source": "fetch_alias.rb",
+  "steps": [
+    {
+      "label": "Catch the unsupported fetch alias",
+      "api": "UnsupportedServerToolError",
+      "regions": [
+        {
+          "name": "unsupportedservertoolerror",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask again with the supported search alias",
+      "api": "with_provider_tools",
+      "regions": [
+        {
+          "name": "with-provider-tools",
+          "role": "primary"
+        },
+        {
+          "name": "unsupportedservertoolerror",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the diagnostic and the returned URLs",
+      "api": "citations",
+      "regions": [
+        {
+          "name": "citations",
+          "role": "primary"
+        },
+        {
+          "name": "with-provider-tools",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

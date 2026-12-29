@@ -63,6 +63,8 @@ module LeonSesame
       configure
 
       missing_error = nil
+      # region: assume-model-exists
+      # focus: assume_model_exists
       missing_message = nil
       begin
         RubyLLM.chat(model: UNLISTED, assume_model_exists: true)
@@ -70,19 +72,26 @@ module LeonSesame
         missing_error = error.class.name
         missing_message = error.message
       end
+      # endregion: assume-model-exists
 
+      # region: rubyllm-chat
+      # focus: RubyLLM.chat
       unlisted = RubyLLM.chat(
         model: UNLISTED,
         provider: :openai,
         assume_model_exists: true
       )
+      # endregion: rubyllm-chat
 
+      # region: rubyllm-chat-3
+      # focus: RubyLLM.chat
       listed_slug = Multivitamin::Models::OPENAI_CHAT
       listed = RubyLLM.chat(
         model: listed_slug,
         provider: :openai,
         assume_model_exists: true
       )
+      # endregion: rubyllm-chat-3
 
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
@@ -93,6 +102,8 @@ module LeonSesame
       Result.new(
         missing_provider_error: missing_error,
         missing_provider_message: missing_message,
+        # region: metadata
+        # focus: metadata
         unlisted_id: unlisted.model.id,
         unlisted_provider: unlisted.model.provider,
         unlisted_capabilities: unlisted.model.capabilities,
@@ -100,6 +111,7 @@ module LeonSesame
         unlisted_function_calling: unlisted.model.supports?(:function_calling),
         unlisted_reasoning: unlisted.model.supports?(:reasoning),
         unlisted_window: unlisted.model.context_window,
+        # endregion: metadata
         listed_id: listed.model.id,
         listed_warning: listed.model.metadata[:warning],
         listed_capabilities: listed.model.capabilities,

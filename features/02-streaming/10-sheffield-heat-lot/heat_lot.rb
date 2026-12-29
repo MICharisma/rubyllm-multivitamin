@@ -43,14 +43,23 @@ module SheffieldHeatLot
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
 
+      # region: lambda
+      # focus: ->
       pieces = []
       collector = ->(chunk) do
         piece = chunk.content.to_s
         pieces << piece unless piece.empty?
       end
+      # endregion: lambda
+      # region: ask
+      # focus: &collector
       message = chat.ask(LABEL_QUESTION, &collector)
+      # endregion: ask
 
+      # region: message-content
+      # focus: message.content
       Result.new(speech: message.content, pieces: pieces)
+      # endregion: message-content
     end
 
     def self.open_chat

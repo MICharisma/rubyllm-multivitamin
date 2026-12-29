@@ -1,0 +1,100 @@
+{
+  "title": "Samarkand Registan trace desk",
+  "source": "registan_desk.rb",
+  "steps": [
+    {
+      "label": "Read eight crates from Dilshod’s cart",
+      "api": "RubyLLM::Tool",
+      "regions": [
+        {
+          "name": "rubyllm-tool",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Define the three fields on the dispatch slip",
+      "api": "Schematist::Schema",
+      "regions": [
+        {
+          "name": "schematist-schema",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-tool",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give the clerk both the tool and the slip",
+      "api": "RubyLLM::Agent",
+      "regions": [
+        {
+          "name": "rubyllm-agent",
+          "role": "primary"
+        },
+        {
+          "name": "schematist-schema",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Trace the original order and its revision separately",
+      "api": "workflow.step",
+      "regions": [
+        {
+          "name": "workflow-step",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-agent",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Wait for a parsed slip after tool calls",
+      "api": "run_tools",
+      "regions": [
+        {
+          "name": "run-tools",
+          "role": "primary"
+        },
+        {
+          "name": "workflow-step",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pin the new unloading time to the same keeper and crates",
+      "api": "assert_equal",
+      "regions": [
+        {
+          "name": "registan_desk_test.rb#assert-equal",
+          "role": "primary"
+        },
+        {
+          "name": "run-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reconcile the chat totals and locate the cart lookup",
+      "api": "parent_span_id",
+      "regions": [
+        {
+          "name": "registan_desk_test.rb#parent-span-id",
+          "role": "primary"
+        },
+        {
+          "name": "run-tools",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

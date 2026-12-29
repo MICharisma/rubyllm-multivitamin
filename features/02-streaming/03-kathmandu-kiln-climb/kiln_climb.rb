@@ -48,18 +48,27 @@ module KathmanduKilnClimb
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
 
       pieces = []
+      # region: ask
+      # focus: ask
       message = chat.ask(CLIMB_QUESTION) do |chunk|
         piece = chunk.content.to_s
         pieces << piece unless piece.empty?
       end
+      # endregion: ask
 
+      # region: message-content
+      # focus: message.content
       Result.new(
         speech: message.content,
         pieces: pieces,
+      # endregion: message-content
+        # region: equal
+        # focus: equal?
         same_message: chat.messages.last.equal?(message),
         roles: chat.messages.map(&:role),
         finish_reason: message.finish_reason
       )
+        # endregion: equal
     end
 
     def self.open_chat

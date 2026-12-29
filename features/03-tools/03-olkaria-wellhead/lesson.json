@@ -1,0 +1,44 @@
+{
+  "title": "Olkaria wellhead card",
+  "source": "wellhead_card.rb",
+  "steps": [
+    {
+      "label": "Ask for a number and a station name",
+      "api": "parameter",
+      "regions": [
+        {
+          "name": "parameter",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Compare the pressure with the posted minimum",
+      "api": "execute",
+      "regions": [
+        {
+          "name": "execute",
+          "role": "primary"
+        },
+        {
+          "name": "parameter",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Route the gauge question to that tool",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "execute",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -9,10 +9,7 @@
 # - require_approval: "never" lets the allowed tool run without a pause.
 # - server_tool_calls includes mcp_list_tools and mcp_call.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module MutinyBayRemoteMcp
   # The horn house at Mutiny Bay, inside Useless Bay, stores the blast log
@@ -48,20 +45,32 @@ module MutinyBayRemoteMcp
       configure
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
+      # region: with-provider-tools
+      # focus: with_provider_tools
       chat.with_provider_tools(mcp: {
         name: "learn",
         url: "https://learn.microsoft.com/api/mcp",
+      # endregion: with-provider-tools
+        # region: allowed-tools
+        # focus: allowed_tools
         require_approval: "never",
         allowed_tools: ["microsoft_docs_search"]
       })
+        # endregion: allowed-tools
+      # region: ask
+      # focus: ask
       brief = chat.ask(QUESTION)
+      # endregion: ask
 
       Result.new(
+        # region: server-tool-calls
+        # focus: server_tool_calls
         brief: brief.content,
         call_types: brief.server_tool_calls.map(&:type),
         call_names: brief.server_tool_calls.map(&:name),
         roles: chat.messages.map(&:role),
         cost: brief.cost.total
+        # endregion: server-tool-calls
       )
     end
 
@@ -72,15 +81,7 @@ module MutinyBayRemoteMcp
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

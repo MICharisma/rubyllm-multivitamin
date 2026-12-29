@@ -6,10 +6,7 @@
 # - A desk can stage two chats, submit, find, and refresh once.
 # - statuses is empty until results arrive; messages keeps one slot per chat.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module VientianePhaNung
   class NungDesk
@@ -43,15 +40,28 @@ module VientianePhaNung
 
     def self.conduct
       configure
-      chats = [
-        open_chat.with_instructions(INSTRUCTIONS).with_temperature(0.2).ask_later(COUNT),
-        open_chat.with_instructions(INSTRUCTIONS).with_temperature(0.2).ask_later(FOLD)
-      ]
-      submitted = RubyLLM.batch(chats)
+      # region: transform-values
+      # focus: transform_values
+      pending = { count: COUNT, fold: FOLD }.transform_values do |card|
+        open_chat.with_instructions(INSTRUCTIONS).with_temperature(0.2).ask_later(card)
+      end
+      # endregion: transform-values
+      # region: rubyllm-batch
+      # focus: RubyLLM.batch
+      submitted = RubyLLM.batch(pending.values)
+      # endregion: rubyllm-batch
+      # region: batch-find
+      # focus: Batch.find
       found = RubyLLM::Batch.find(submitted.id, provider: :openai)
+      # endregion: batch-find
+      # region: refresh
+      # focus: refresh
       submitted.refresh
       slots = submitted.messages
+      # endregion: refresh
       Result.new(
+        # region: statuses
+        # focus: statuses
         submitted_id: submitted.id,
         found_id: found.id,
         status: submitted.status,
@@ -59,17 +69,10 @@ module VientianePhaNung
         message_slots: slots.size,
         statuses: submitted.statuses
       )
+        # endregion: statuses
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
 
     def self.open_chat(model: nil)
       kwargs = Multivitamin::Models.chat(provider: :openai)

@@ -9,10 +9,7 @@
 #   acts_as_model macro.
 # - with_model switches the persisted association before the ask.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/active_record"
 
 module ColomboGemParcelSlug
@@ -58,29 +55,44 @@ module ColomboGemParcelSlug
 
     def self.conduct
       boot
+      # region: assume-model-exists
+      # focus: assume_model_exists
       assumed = {
         model: Multivitamin::Models::CHAT,
         provider: :openrouter,
         assume_model_exists: true
       }
       log = ParcelLog.create!(**assumed)
+      # endregion: assume-model-exists
+      # region: modelnotfounderror
+      # focus: ModelNotFoundError
       registry_had_slug = begin
         RubyLLM.models.find(Multivitamin::Models::CHAT, provider: :openrouter)
         true
       rescue RubyLLM::ModelNotFoundError
         false
       end
+      # endregion: modelnotfounderror
 
+      # region: model-id
+      # focus: model_id
       assumed_model_id = log.model_id
       assumed_provider = log.provider
       assumed_class = log.model.class.name
+      # endregion: model-id
 
+      # region: with-model
+      # focus: with_model
       paid = Multivitamin::Models.chat(provider: :openai)
       log.with_model(paid[:model], provider: paid[:provider], assume_model_exists: !paid[:assume_model_exists].nil?)
+      # endregion: with-model
+      # region: ask
+      # focus: ask
       log.with_instructions(INSTRUCTIONS)
       log.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(log, provider: :openai)
       brief = log.ask(PARCEL_QUESTION)
+      # endregion: ask
 
       Result.new(
         brief: brief.content,
@@ -103,15 +115,7 @@ module ColomboGemParcelSlug
       configure
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

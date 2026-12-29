@@ -11,15 +11,24 @@ require "json"
 require_relative "../../../support/tracing"
 
 module MachuPicchuTerraceDrains
+  # region: drains
+  # focus: DRAINS
   DRAINS = [["Upper terrace", 3], ["Lower terrace", 2]].freeze
+  # endregion: drains
 
   def self.conduct
+    # region: each-with-object
+    # focus: each_with_object
     Multivitamin::Tracing.capture do
       RubyLLM.workflow("Terrace drainage", id: "terrace-drainage") do |workflow|
         DRAINS.each_with_object({}) do |(terrace, blocked), ledger|
+    # endregion: each-with-object
+          # region: workflow-step
+          # focus: workflow.step
           ledger[terrace] = workflow.step(terrace, id: terrace.downcase.tr(" ", "-")) do
             workflow.step("Clear outlets") { blocked * 2 }
           end
+          # endregion: workflow-step
         end
       end
     end

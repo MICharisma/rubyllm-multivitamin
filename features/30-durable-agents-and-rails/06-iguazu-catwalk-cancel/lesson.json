@@ -1,0 +1,44 @@
+{
+  "title": "Iguazú catwalk cancel",
+  "source": "catwalk_cancel.rb",
+  "steps": [
+    {
+      "label": "Read the first nonempty piece of the closure list",
+      "api": "complete",
+      "regions": [
+        {
+          "name": "complete",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Stop the stream from a second record",
+      "api": "cancel",
+      "regions": [
+        {
+          "name": "cancel",
+          "role": "primary"
+        },
+        {
+          "name": "complete",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record interruption on the worker",
+      "api": "CancelledError",
+      "regions": [
+        {
+          "name": "cancellederror",
+          "role": "primary"
+        },
+        {
+          "name": "cancel",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

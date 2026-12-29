@@ -50,16 +50,24 @@ module LimogesEnamelBase
 
     def self.conduct
       configure
+      # region: openrouter-api-base
+      # focus: openrouter_api_base
       registry = File.expand_path("tmp/ruby_llm_models.json", __dir__)
       studio = RubyLLM.context do |config|
         config.openrouter_api_base = OPENROUTER_BASE
         config.model_registry_file = registry
       end
+      # endregion: openrouter-api-base
+      # region: ask
+      # focus: ask
       chat = open_chat(studio)
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       flood = chat.ask(SCHEDULE_QUESTION)
+      # endregion: ask
 
+      # region: http-proxy
+      # focus: http_proxy
       Result.new(
         flood: flood.content,
         context_base: studio.config.openrouter_api_base,
@@ -68,6 +76,7 @@ module LimogesEnamelBase
         global_proxy: RubyLLM.config.http_proxy,
         registry_file: studio.config.model_registry_file
       )
+      # endregion: http-proxy
     end
 
     def self.open_chat(context)

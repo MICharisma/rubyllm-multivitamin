@@ -11,10 +11,15 @@ require "json"
 require_relative "../../../support/tracing"
 
 module AngkorWatCausewayTrials
+  # region: dataset
+  # focus: dataset
   class CausewayInspection < RubyLLM::Evaluation
     dataset File.expand_path("causeway_cards.yml", __dir__)
     evaluator false
+  # endregion: dataset
 
+    # region: transform-keys
+    # focus: transform_keys
     def perform(card)
       case card.transform_keys(&:to_sym)
       in { section:, keeper:, reopen: }
@@ -22,17 +27,24 @@ module AngkorWatCausewayTrials
           .with_instructions("Brief the Angkor Wat causeway from the posted card only. Repeat the keeper and reopening time.")
           .ask("#{section} causeway: #{keeper} replaces the loose stone; reopen at #{reopen}. Brief the relief.")
       end
+    # endregion: transform-keys
     end
 
+    # region: assert-includes
+    # focus: assert_includes
     def assertions
       assert_includes output.to_s, input.fetch("keeper")
       assert_includes output.to_s, input.fetch("reopen")
     end
+    # endregion: assert-includes
 
+    # region: tracing-capture
+    # focus: Tracing.capture
     def self.conduct
       Multivitamin::Runtime.configure(provider: :openai)
       Multivitamin::Tracing.capture { run }
     end
+    # endregion: tracing-capture
   end
 end
 

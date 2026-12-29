@@ -7,10 +7,7 @@
 # - nil is ArgumentError. The flag is only true or false.
 # - Web search citations still arrive. They do not use that flag.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module DoubleBluffCitationsOff
   # The clerk at Double Bluff, on the southwest shore of Whidbey, turns
@@ -47,22 +44,37 @@ module DoubleBluffCitationsOff
       configure
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
+      # region: with-citations
+      # focus: with_citations
       chat.with_citations
+      # endregion: with-citations
+      # region: argumenterror
+      # focus: ArgumentError
       nil_error = nil
       begin
         chat.with_citations(nil)
       rescue ArgumentError => raised
         nil_error = raised
       end
+      # endregion: argumenterror
+      # region: with-citations-3
+      # focus: false
       chat.with_citations(false)
+      # endregion: with-citations-3
+      # region: with-provider-tools
+      # focus: with_provider_tools
       chat.with_provider_tools(:web_search)
       brief = chat.ask(QUESTION)
+      # endregion: with-provider-tools
 
       Result.new(
         nil_error: nil_error&.message,
+        # region: citations
+        # focus: citations
         citations_flag: chat.citations,
         brief: brief.content,
         citation_urls: brief.citations.map(&:url),
+        # endregion: citations
         call_types: brief.server_tool_calls.map(&:type),
         cost: brief.cost.total
       )
@@ -75,15 +87,7 @@ module DoubleBluffCitationsOff
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

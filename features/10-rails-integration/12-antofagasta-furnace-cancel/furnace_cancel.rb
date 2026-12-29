@@ -8,10 +8,7 @@
 # - The blank assistant row created for the stream is destroyed.
 # - CancelledError inherits StandardError, not RubyLLM::Error.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 require_relative "../../../support/active_record"
 
 module AntofagastaFurnaceCancel
@@ -65,29 +62,41 @@ module AntofagastaFurnaceCancel
       spoken = []
       cancelled_during = false
       error = nil
+      # region: ask
+      # focus: ask
       begin
         log.ask(NOTICE_QUESTION) do |chunk|
           piece = chunk.content.to_s
           next if piece.empty?
+      # endregion: ask
 
+          # region: cancel
+          # focus: cancel
           spoken << piece
           if spoken.size == 2
             log.cancel
             cancelled_during = log.cancelled?
           end
         end
+          # endregion: cancel
+      # region: cancellederror
+      # focus: CancelledError
       rescue RubyLLM::CancelledError => raised
         error = raised
       end
+      # endregion: cancellederror
 
       Result.new(
         spoken: spoken,
         error_class: error&.class,
         error_parent: error&.class&.superclass,
+        # region: where
+        # focus: where
         cancelled_during: cancelled_during,
         roles: log.furnace_entries.map { |entry| entry.role.to_sym },
         assistant_count: log.furnace_entries.where(role: :assistant).count
       )
+        # endregion: where
     end
 
     def self.open_log
@@ -107,15 +116,7 @@ module AntofagastaFurnaceCancel
       choice
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

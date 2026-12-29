@@ -10,12 +10,15 @@ class YazdWindcatcherDraftTest < Minitest::Test
       result = YazdWindcatcherDraft::DraftWindow.conduct
     end
 
+    # region: dig
+    # focus: dig
     assert_equal true, result.report.passed?
     assert_operator result.report.tokens.input, :>, 0
     assert_equal result.report.tokens.input, result.saved.dig("tokens", "input_tokens")
     assert_equal result.report.id, result.saved.fetch("id")
     assert_match(/10:20/, result.report.trials.first.output.to_s)
     assert_match(/Shirin/, result.report.trials.first.output.to_s)
+    # endregion: dig
   end
 
   def test_cassette_does_not_carry_a_live_key

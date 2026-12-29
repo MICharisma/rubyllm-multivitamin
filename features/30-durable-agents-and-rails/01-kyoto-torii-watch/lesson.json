@@ -1,0 +1,58 @@
+{
+  "title": "Kyoto torii watch",
+  "source": "torii_watch.rb",
+  "steps": [
+    {
+      "label": "Give the lantern watch a persistent ID",
+      "api": "GateKeeper.create!",
+      "regions": [
+        {
+          "name": "gatekeeper-create",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Stage the passage question and enqueue only the ID",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        },
+        {
+          "name": "gatekeeper-create",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Advance once and schedule another job only if needed",
+      "api": "step",
+      "regions": [
+        {
+          "name": "step",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reload the finished watch and count its turns",
+      "api": "drain",
+      "regions": [
+        {
+          "name": "drain",
+          "role": "primary"
+        },
+        {
+          "name": "step",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

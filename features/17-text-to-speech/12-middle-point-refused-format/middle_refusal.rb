@@ -7,36 +7,34 @@
 # - The message is Invalid response_format.
 # - The cassette is the 400. There is no audio payload to shrink.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module MiddlePointRefusedFormat
   # The inlet watch at Middle Point asked for an AIFF hail. The model
   # refuses that container.
   class MiddleRefusal
+    # region: hail
+    # focus: HAIL
     HAIL = "Middle Point. Aiff refused."
+    # endregion: hail
 
     Result = Struct.new(:error_class, :message, keyword_init: true)
 
     def self.conduct
       configure
+      # region: rubyllm-speak
+      # focus: format:
       RubyLLM.speak(HAIL, **Multivitamin::Models.speech(format: "aiff"))
       Result.new(error_class: nil, message: nil)
+      # endregion: rubyllm-speak
+    # region: badrequesterror
+    # focus: BadRequestError
     rescue RubyLLM::BadRequestError => error
       Result.new(error_class: error.class, message: error.message)
     end
+    # endregion: badrequesterror
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

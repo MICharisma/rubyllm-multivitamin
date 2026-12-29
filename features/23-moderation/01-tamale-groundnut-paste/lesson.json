@@ -1,0 +1,44 @@
+{
+  "title": "Tamale groundnut paste",
+  "source": "groundnut_hail.rb",
+  "steps": [
+    {
+      "label": "Screen the groundnut mill’s hail",
+      "api": "RubyLLM.moderate",
+      "regions": [
+        {
+          "name": "rubyllm-moderate",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the overall decision and flagged categories",
+      "api": "flagged?",
+      "regions": [
+        {
+          "name": "flagged",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-moderate",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the score names and result count",
+      "api": "category_scores",
+      "regions": [
+        {
+          "name": "category-scores",
+          "role": "primary"
+        },
+        {
+          "name": "flagged",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

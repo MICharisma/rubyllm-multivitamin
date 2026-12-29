@@ -8,10 +8,7 @@
 # - SearchResults.from_content reads that JSON back.
 # - response.citations stays empty: OpenAI does not cite tool passages.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module MarrowstoneSearchResults
   # The kelp-ledge cabinet at Marrowstone Point is a stack of posted
@@ -38,11 +35,15 @@ module MarrowstoneSearchResults
       }
     ].freeze
 
+    # region: searchresults-new
+    # focus: SearchResults.new
     def execute(query:)
-      hits = CARDS.select { |card| card.fetch(:text).downcase.include?(query.to_s.downcase.split.first.to_s) }
+      keyword = query.to_s.downcase.split.first.to_s
+      hits = CARDS.select { |card| card.fetch(:text).downcase.include?(keyword) }
       hits = CARDS if hits.empty?
       RubyLLM::SearchResults.new(*hits)
     end
+    # endregion: searchresults-new
   end
 
   class KelpCards
@@ -70,19 +71,28 @@ module MarrowstoneSearchResults
     def self.conduct
       configure
       chat = open_chat
+      # region: with-tools
+      # focus: with_tools
       chat.with_instructions(INSTRUCTIONS)
       chat.with_tools(KelpLedgeCabinet)
       chat.with_tool_options(choice: KelpLedgeCabinet)
       brief = chat.ask(QUESTION)
+      # endregion: with-tools
+      # region: from-content
+      # focus: from_content
       tool_message = chat.messages.find { |message| message.role == :tool }
       parsed = RubyLLM::SearchResults.from_content(tool_message&.content.to_s)
+      # endregion: from-content
 
       Result.new(
         brief: brief.content,
         tool_content: tool_message&.content,
+        # region: citations
+        # focus: citations
         parsed_titles: parsed&.results&.map { |entry| entry[:title] } || [],
         citations: brief.citations,
         roles: chat.messages.map(&:role),
+        # endregion: citations
         cost: brief.cost.total
       )
     end
@@ -94,15 +104,7 @@ module MarrowstoneSearchResults
       chat
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

@@ -1,0 +1,58 @@
+{
+  "title": "Maseru oxygen-run capstone",
+  "source": "oxygen_question.rb",
+  "steps": [
+    {
+      "label": "Shortlist chat models that can call tools",
+      "api": "supports?",
+      "regions": [
+        {
+          "name": "supports",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Look for the named OpenRouter entry",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "supports",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Run the shift brief on the configured OpenAI model",
+      "api": "RubyLLM.chat",
+      "regions": [
+        {
+          "name": "rubyllm-chat",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the actual provider and any assumption warning",
+      "api": "metadata",
+      "regions": [
+        {
+          "name": "metadata",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-chat",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

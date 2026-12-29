@@ -1,0 +1,44 @@
+{
+  "title": "Ohrid pearl-nacre poll job",
+  "source": "pearl_nacre.rb",
+  "steps": [
+    {
+      "label": "Queue the pearl card",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Record the initial job state",
+      "api": "status",
+      "regions": [
+        {
+          "name": "status",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check again on the same object",
+      "api": "refresh",
+      "regions": [
+        {
+          "name": "refresh",
+          "role": "primary"
+        },
+        {
+          "name": "status",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

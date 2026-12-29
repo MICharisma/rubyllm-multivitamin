@@ -1,0 +1,44 @@
+{
+  "title": "Willemstad curaçao peel",
+  "source": "peel_desk.rb",
+  "steps": [
+    {
+      "label": "Capture the refused peel board",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Start a fresh chat and request prose from the same board",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-schema",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Retain the failed shape alongside the replacement reply",
+      "api": "request_shape",
+      "regions": [
+        {
+          "name": "request-shape",
+          "role": "primary"
+        },
+        {
+          "name": "with-schema",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Machu Picchu terrace drains",
+  "source": "terrace_drains.rb",
+  "steps": [
+    {
+      "label": "Start with two blockage counts",
+      "api": "DRAINS",
+      "regions": [
+        {
+          "name": "drains",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep one ledger for both terraces",
+      "api": "each_with_object",
+      "regions": [
+        {
+          "name": "each-with-object",
+          "role": "primary"
+        },
+        {
+          "name": "drains",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Nest outlet clearing under its own terrace",
+      "api": "workflow.step",
+      "regions": [
+        {
+          "name": "workflow-step",
+          "role": "primary"
+        },
+        {
+          "name": "each-with-object",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match five spans to the two drainage branches",
+      "api": "parent_span_id",
+      "regions": [
+        {
+          "name": "terrace_drains_test.rb#parent-span-id",
+          "role": "primary"
+        },
+        {
+          "name": "workflow-step",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

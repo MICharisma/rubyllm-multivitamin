@@ -1,0 +1,58 @@
+{
+  "title": "Vigevano shoe-last Rails batch table",
+  "source": "shoe_last.rb",
+  "steps": [
+    {
+      "label": "Save the shoe-last log before queuing it",
+      "api": "create!",
+      "regions": [
+        {
+          "name": "create",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Submit the stored chat",
+      "api": "RubyLLM.batch",
+      "regions": [
+        {
+          "name": "rubyllm-batch",
+          "role": "primary"
+        },
+        {
+          "name": "create",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Resolve the remote ID to its local batch row",
+      "api": "find_by!",
+      "regions": [
+        {
+          "name": "find-by",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-batch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the stored chat references and status",
+      "api": "chat_ids",
+      "regions": [
+        {
+          "name": "chat-ids",
+          "role": "primary"
+        },
+        {
+          "name": "find-by",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

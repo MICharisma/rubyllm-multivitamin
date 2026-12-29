@@ -1,0 +1,58 @@
+{
+  "title": "Chiang Rai miang-leaf structured inputs",
+  "source": "miang_leaf.rb",
+  "steps": [
+    {
+      "label": "Choose the rack inventory cases",
+      "api": "dataset",
+      "regions": [
+        {
+          "name": "dataset",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Require the lot, grade and question in order",
+      "api": "fetch_values",
+      "regions": [
+        {
+          "name": "fetch-values",
+          "role": "primary"
+        },
+        {
+          "name": "dataset",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Fold those three values into the rack notice",
+      "api": "heredoc",
+      "regions": [
+        {
+          "name": "heredoc",
+          "role": "primary"
+        },
+        {
+          "name": "fetch-values",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return the answer for evaluation",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "heredoc",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

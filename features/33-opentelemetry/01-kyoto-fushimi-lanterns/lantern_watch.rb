@@ -12,17 +12,26 @@ require_relative "../../../support/tracing"
 
 module KyotoFushimiLanterns
   class LanternWatch
+    # region: rubyllm-chat
+    # focus: RubyLLM.chat
     def initialize
       Multivitamin::Runtime.configure(provider: :openai)
       @chat = RubyLLM.chat(model: Multivitamin::Models::OPENAI_CHAT, provider: :openai)
       @chat.with_instructions("Brief the Fushimi Inari lantern relief from the card only. Name the keeper, lantern, and time.")
     end
+    # endregion: rubyllm-chat
 
     def conduct
+      # region: opentelemetry-enable
+      # focus: OpenTelemetry.enable
       Multivitamin::Tracing.capture(enable: false) do
         RubyLLM::OpenTelemetry.enable
         RubyLLM::OpenTelemetry.enable
+      # endregion: opentelemetry-enable
+        # region: ask
+        # focus: @chat.ask
         @chat.ask("Kyoto lantern card: Haruka replaces the cracked shade at lantern F-17 at 06:40. Brief the relief.")
+        # endregion: ask
       end
     end
 

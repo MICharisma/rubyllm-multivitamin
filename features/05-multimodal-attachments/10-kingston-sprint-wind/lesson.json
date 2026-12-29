@@ -1,0 +1,72 @@
+{
+  "title": "Kingston sprint wind",
+  "source": "sprint_wind.rb",
+  "steps": [
+    {
+      "label": "Restrict the converter to documents",
+      "api": "convert_unsupported_attachments",
+      "regions": [
+        {
+          "name": "convert-unsupported-attachments",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Skip the header and turn each lane into words",
+      "api": "Sheet.rows",
+      "regions": [
+        {
+          "name": "sheet-rows",
+          "role": "primary"
+        },
+        {
+          "name": "convert-unsupported-attachments",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Wrap the wind report as a named text attachment",
+      "api": "StringIO.new",
+      "regions": [
+        {
+          "name": "stringio-new",
+          "role": "primary"
+        },
+        {
+          "name": "sheet-rows",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the workbook kept on the user message",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "stringio-new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the replacement text with the retained file",
+      "api": "filename",
+      "regions": [
+        {
+          "name": "filename",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

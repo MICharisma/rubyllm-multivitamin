@@ -31,12 +31,17 @@ module OranjestadAloeVat
       message = nil
       superclass = nil
       caught_as_provider_error = false
+      # region: rubyllm-chat
+      # focus: RubyLLM.chat
       begin
         RubyLLM.chat(
           model: Multivitamin::Models::CHAT,
           provider: :openrouter,
           assume_model_exists: true
         )
+      # endregion: rubyllm-chat
+      # region: configurationerror
+      # focus: ConfigurationError
       rescue RubyLLM::Error
         caught_as_provider_error = true
       rescue RubyLLM::ConfigurationError => error
@@ -44,6 +49,7 @@ module OranjestadAloeVat
         message = error.message
         superclass = error.class.superclass.name
       end
+      # endregion: configurationerror
 
       Result.new(
         error_class: error_class,
@@ -54,9 +60,12 @@ module OranjestadAloeVat
     end
 
     def self.configure
+      # region: rubyllm-configure
+      # focus: RubyLLM.configure
       RubyLLM.configure do |config|
         config.openrouter_api_key = nil
         config.openai_api_key = nil
+      # endregion: rubyllm-configure
         config.max_retries = 0
         config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
         config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"

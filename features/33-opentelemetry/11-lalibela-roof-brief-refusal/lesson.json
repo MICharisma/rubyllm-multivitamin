@@ -1,0 +1,58 @@
+{
+  "title": "Lalibela roof brief refusal",
+  "source": "roof_refusal.rb",
+  "steps": [
+    {
+      "label": "Trace the north scaffold briefing",
+      "api": "workflow.step",
+      "regions": [
+        {
+          "name": "workflow-step",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Trigger a refusal with an invalid temperature",
+      "api": "with_temperature",
+      "regions": [
+        {
+          "name": "with-temperature",
+          "role": "primary"
+        },
+        {
+          "name": "workflow-step",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Catch the error outside the workflow",
+      "api": "BadRequestError",
+      "regions": [
+        {
+          "name": "badrequesterror",
+          "role": "primary"
+        },
+        {
+          "name": "with-temperature",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check all three spans for an error type and no worker details",
+      "api": "error.type",
+      "regions": [
+        {
+          "name": "roof_refusal_test.rb#error-type",
+          "role": "primary"
+        },
+        {
+          "name": "badrequesterror",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

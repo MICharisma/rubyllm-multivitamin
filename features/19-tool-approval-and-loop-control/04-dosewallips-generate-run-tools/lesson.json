@@ -1,0 +1,58 @@
+{
+  "title": "Dosewallips generate then run_tools",
+  "source": "river_gauge.rb",
+  "steps": [
+    {
+      "label": "Queue a staff reading",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Generate the call and check whether it read the river",
+      "api": "generate",
+      "regions": [
+        {
+          "name": "generate",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Execute the waiting call",
+      "api": "run_tools",
+      "regions": [
+        {
+          "name": "run-tools",
+          "role": "primary"
+        },
+        {
+          "name": "generate",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the chit and check whether another step remains",
+      "api": "reverse_each",
+      "regions": [
+        {
+          "name": "reverse-each",
+          "role": "primary"
+        },
+        {
+          "name": "run-tools",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Kanazawa gold-leaf log compacted",
+  "source": "leaf_compact.rb",
+  "steps": [
+    {
+      "label": "Accumulate three gold-leaf notices",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask for the handover while every notice is in view",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask-2",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the opening pair and the summary pair",
+      "api": "messages=",
+      "regions": [
+        {
+          "name": "messages",
+          "role": "primary"
+        },
+        {
+          "name": "ask-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count the retained messages before relief speaks",
+      "api": "length",
+      "regions": [
+        {
+          "name": "length",
+          "role": "primary"
+        },
+        {
+          "name": "messages",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare turn order before and after compaction",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "length",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

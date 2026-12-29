@@ -1,0 +1,72 @@
+{
+  "title": "Aalsmeer greenhouse PAR",
+  "source": "bench_par.rb",
+  "steps": [
+    {
+      "label": "Ask for one bench per call",
+      "api": "parameter",
+      "regions": [
+        {
+          "name": "parameter",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep distinct east and west readings",
+      "api": "Hash",
+      "regions": [
+        {
+          "name": "hash",
+          "role": "primary"
+        },
+        {
+          "name": "parameter",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Permit several calls in a turn",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "hash",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Locate the turn that asked for readings",
+      "api": "tool_call?",
+      "regions": [
+        {
+          "name": "tool-call",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count requests on that turn",
+      "api": "tool_calls",
+      "regions": [
+        {
+          "name": "tool-calls",
+          "role": "primary"
+        },
+        {
+          "name": "tool-call",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

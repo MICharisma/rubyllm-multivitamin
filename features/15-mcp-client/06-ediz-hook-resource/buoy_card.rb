@@ -7,11 +7,8 @@
 # - resource(uri) reads through the server, never the URI itself.
 # - ask(..., with: resource) attaches that card like any other file.
 
-require "logger"
 require "rbconfig"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module EdizHookMcpResource
   SERVER = File.expand_path("../stdio_server.rb", __dir__)
@@ -50,24 +47,36 @@ module EdizHookMcpResource
 
     def self.conduct
       configure
+      # region: resource
+      # focus: resource
       desk = EdizHookBuoyDesk.new
       # Resource#to_attachment names the file from the URI path, not mimeType.
       # A watch:// path without an extension becomes application/octet-stream.
       card = desk.resource("watch://ediz-hook/buoy-battery.md")
+      # endregion: resource
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: ask
+      # focus: with:
       answer = chat.ask(CARD_QUESTION, with: card)
+      # endregion: ask
+      # region: attachments
+      # focus: attachments
       attachment = chat.messages.find { |message| message.role == :user }.attachments.first
+      # endregion: attachments
 
       Result.new(
         answer: answer.content,
         roles: chat.messages.map(&:role),
+        # region: filename
+        # focus: filename
         uri: card.uri,
         mime_type: card.mime_type,
         filename: attachment&.filename,
         card_text: card.content,
+        # endregion: filename
         attachment_type: attachment&.type
       )
     ensure
@@ -78,15 +87,7 @@ module EdizHookMcpResource
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

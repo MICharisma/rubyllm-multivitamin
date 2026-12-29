@@ -1,0 +1,72 @@
+{
+  "title": "Recife frevo atelier",
+  "source": "frevo_job.rb",
+  "steps": [
+    {
+      "label": "Store the atelier photo and pass its ID to the job",
+      "api": "create!",
+      "regions": [
+        {
+          "name": "create",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Reopen the row and screen its image path",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "create",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Save the verdict and return it to this caller",
+      "api": "update!",
+      "regions": [
+        {
+          "name": "update",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Load the persisted state again",
+      "api": "reload",
+      "regions": [
+        {
+          "name": "reload",
+          "role": "primary"
+        },
+        {
+          "name": "update",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the immediate verdict and the review column",
+      "api": "persisted?",
+      "regions": [
+        {
+          "name": "persisted",
+          "role": "primary"
+        },
+        {
+          "name": "reload",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Taipei nanguan hall hold",
+  "source": "hall_holds.rb",
+  "steps": [
+    {
+      "label": "Lead the batch with the query",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Separate the question from the archive",
+      "api": "splat",
+      "regions": [
+        {
+          "name": "splat",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pair titles with vectors and rank by descending similarity",
+      "api": "zip",
+      "regions": [
+        {
+          "name": "zip",
+          "role": "primary"
+        },
+        {
+          "name": "splat",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Name the winning hold",
+      "api": "fetch",
+      "regions": [
+        {
+          "name": "fetch",
+          "role": "primary"
+        },
+        {
+          "name": "zip",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

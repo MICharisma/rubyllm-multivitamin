@@ -1,0 +1,44 @@
+{
+  "title": "Sekiu Spanish hail",
+  "source": "sekiu_hail.rb",
+  "steps": [
+    {
+      "label": "Pick the Sekiu hail",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Tell the model to expect Spanish",
+      "api": "language",
+      "regions": [
+        {
+          "name": "language",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the response language alongside the words",
+      "api": "language",
+      "regions": [
+        {
+          "name": "language-3",
+          "role": "primary"
+        },
+        {
+          "name": "language",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

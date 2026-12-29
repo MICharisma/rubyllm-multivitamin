@@ -23,9 +23,12 @@ module PetraTombHygrometer
 
     parameter :tomb, type: :string, description: "Tomb whose glass to read", required: true
 
+    # region: raise
+    # focus: raise
     def execute(tomb:)
       raise TombGlassUnseated, "The hygrometer glass at #{tomb} is off the board"
     end
+    # endregion: raise
   end
 
   class GlassCheck
@@ -49,21 +52,30 @@ module PetraTombHygrometer
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tool-options
+      # focus: with_tool_options
       chat.with_tools(TombHygrometer)
       chat.with_tool_options(choice: TombHygrometer)
+      # endregion: with-tool-options
 
+      # region: rescue
+      # focus: TombGlassUnseated
       error = nil
       begin
         chat.ask(GLASS_QUESTION)
       rescue TombGlassUnseated => raised
         error = raised
       end
+      # endregion: rescue
 
+      # region: tool-call
+      # focus: tool_call?
       Result.new(
         error: error,
         roles: chat.messages.map(&:role),
         tool_called: chat.messages.any?(&:tool_call?)
       )
+      # endregion: tool-call
     end
 
     def self.open_chat

@@ -18,13 +18,19 @@ module AngkorStoneJoin
       @events = []
     end
 
+    # region: endless-methods
+    # focus: events
     def start = events << :started
     def finish(message) = events << message.role
+    # endregion: endless-methods
 
+    # region: append
+    # focus: append
     def append(chunk)
       text = chunk.content.to_s
       pieces << text unless text.empty?
     end
+    # endregion: append
   end
 
   # The conservator at Angkor Wat calls the stone-join inspection in the
@@ -68,17 +74,26 @@ module AngkorStoneJoin
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
 
+      # region: before-message
+      # focus: before_message
       tape = InspectionTape.new
       chat.before_message(&tape.method(:start))
       chat.after_message(&tape.method(:finish))
+      # endregion: before-message
+      # region: ask
+      # focus: &printer
       printer = ->(chunk) { tape.append(chunk) }
       message = chat.ask(CARD_QUESTION, &printer)
+      # endregion: ask
 
+      # region: message-role
+      # focus: message.role
       Result.new(
         speech: message.content,
         pieces: tape.pieces,
         same_message: chat.messages.last.equal?(message),
         role: message.role,
+      # endregion: message-role
         roles: chat.messages.map(&:role),
         finish_reason: message.finish_reason,
         stopped: message.stopped?,

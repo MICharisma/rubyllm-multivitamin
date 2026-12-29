@@ -1,0 +1,68 @@
+{
+  "title": "Salalah frankincense scale",
+  "source": "scale_error.rb",
+  "steps": [
+    {
+      "label": "Return an offline scale as a tool result",
+      "api": "execute",
+      "regions": [
+        {
+          "name": "execute",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read that result in the transcript",
+      "api": "with_tools",
+      "regions": [
+        {
+          "name": "with-tools",
+          "role": "primary"
+        },
+        {
+          "name": "execute",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Make a dark lamp interrupt the tool instead",
+      "api": "raise",
+      "regions": [
+        {
+          "name": "raise",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Catch the lamp exception outside the call",
+      "api": "rescue",
+      "regions": [
+        {
+          "name": "rescue",
+          "role": "primary"
+        },
+        {
+          "name": "raise",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the tool message and exception",
+      "api": "is_a?",
+      "regions": [
+        {
+          "name": "is-a",
+          "role": "primary"
+        },
+        {
+          "name": "rescue",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

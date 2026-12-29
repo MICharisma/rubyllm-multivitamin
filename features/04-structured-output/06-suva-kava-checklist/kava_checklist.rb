@@ -12,6 +12,8 @@ require "json"
 require_relative "../../../support/runtime"
 
 module SuvaKavaChecklist
+  # region: schema
+  # focus: schema
   CHECKLIST_SCHEMA = {
     name: "KavaServingChecklist",
     schema: {
@@ -20,14 +22,20 @@ module SuvaKavaChecklist
         circle: { type: "string", description: "Circle named on the serving order" },
         vale: { type: "string", description: "House where the tanoa is set" },
         tanoa_ready: { type: "boolean", description: "True when the tanoa is filled and ready" },
+  # endregion: schema
         herald_side: {
           type: "string",
           enum: ["east", "west"],
           description: "Side the herald sits on"
         },
+        # region: steps
+        # focus: steps
         steps: {
           type: "array",
           description: "The checks the mata ni vanua initialed",
+        # endregion: steps
+          # region: items
+          # focus: items
           items: {
             type: "object",
             properties: {
@@ -38,6 +46,7 @@ module SuvaKavaChecklist
             additionalProperties: false
           }
         }
+          # endregion: items
       },
       required: %w[circle vale tanoa_ready herald_side steps],
       additionalProperties: false
@@ -71,11 +80,17 @@ module SuvaKavaChecklist
 
       chat = open_chat.with_instructions(INSTRUCTIONS).with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-schema
+      # focus: with_schema
       answer = chat.with_schema(CHECKLIST_SCHEMA).ask(ORDER)
+      # endregion: with-schema
 
+      # region: parsed
+      # focus: parsed
       Result.new(
         parsed: answer.parsed,
         roles: chat.messages.map(&:role),
+      # endregion: parsed
         finish: answer.finish_reason,
         input_tokens: answer.tokens.input,
         cost: answer.cost.total

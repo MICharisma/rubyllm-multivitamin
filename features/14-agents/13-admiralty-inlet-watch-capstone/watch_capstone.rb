@@ -8,10 +8,7 @@
 # - A second ask keeps that board and answers the lens question.
 
 require "json"
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module AdmiraltyInletWatchCapstone
   class PostedTideBoard < RubyLLM::Tool
@@ -36,11 +33,14 @@ module AdmiraltyInletWatchCapstone
     end
   end
 
+  # region: tools
+  # focus: tools
   class WatchDesk < RubyLLM::Agent
     model Multivitamin::Models::OPENAI_CHAT, provider: :openai
     tools PostedTideBoard
     tool_options choice: PostedTideBoard
     temperature 0.2
+  # endregion: tools
 
     instructions <<~TEXT.strip
       You are the watch clerk for Admiralty Inlet at Point Wilson Light Station.
@@ -50,12 +50,15 @@ module AdmiraltyInletWatchCapstone
       Do not invent a tide height.
     TEXT
 
+    # region: schema
+    # focus: schema
     schema do
       string :station, description: "Light station name"
       string :alden_clears, description: "Clock time Alden clears the kelp ledge"
       string :retort_float, description: "Clock time Retort can use the float"
       string :lens_until, description: "Clock time the lens cabinet must stay shut"
     end
+    # endregion: schema
   end
 
   class WatchCard
@@ -79,12 +82,20 @@ module AdmiraltyInletWatchCapstone
     def self.conduct
       configure
       agent = open_agent
+      # region: ask
+      # focus: ask
       opening = agent.ask(BOARD_QUESTION)
+      # endregion: ask
+      # region: with-schema
+      # focus: nil
       agent.with_schema(nil)
       follow_up = agent.ask(LENS_QUESTION)
       tool_message = agent.messages.find { |message| message.role == :tool }
+      # endregion: with-schema
 
       Result.new(
+        # region: parsed
+        # focus: parsed
         parsed: opening.parsed,
         follow_up: follow_up.content,
         roles: agent.messages.map(&:role),
@@ -92,26 +103,18 @@ module AdmiraltyInletWatchCapstone
         input_tokens: follow_up.tokens.input,
         cost: follow_up.cost.total
       )
+        # endregion: parsed
     end
 
     def self.open_agent
       chosen = Multivitamin::Models.chat(provider: :openai)
-      kwargs = { provider: chosen[:provider] }
-      kwargs[:assume_model_exists] = true if chosen[:assume_model_exists]
-      agent = WatchDesk.new(model: chosen[:model], **kwargs)
+      options = chosen.slice(:model, :provider, :assume_model_exists)
+      agent = WatchDesk.new(**options)
       Multivitamin::Models.quiet_thinking(agent, provider: :openai)
       agent
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 180)
   end
 end
 

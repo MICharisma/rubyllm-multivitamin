@@ -1,0 +1,58 @@
+{
+  "title": "Bergen Fløyen closure",
+  "source": "floyen_closure.rb",
+  "steps": [
+    {
+      "label": "Make accidental reopening fail visibly",
+      "api": "execute",
+      "regions": [
+        {
+          "name": "execute",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request a change while the wind closure is active",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "execute",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match the ranger’s denial and persist it from another record",
+      "api": "deny",
+      "regions": [
+        {
+          "name": "deny",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the resumed answer and refusal",
+      "api": "drain",
+      "regions": [
+        {
+          "name": "drain",
+          "role": "primary"
+        },
+        {
+          "name": "deny",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

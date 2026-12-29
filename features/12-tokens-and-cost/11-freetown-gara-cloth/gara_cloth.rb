@@ -8,10 +8,7 @@
 # - chat.tokens includes the tool-call attempt, not only the spoken turn.
 # - cost.total is still the provider's reported number.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module FreetownGaraCloth
   # The posted dye card is not in the question. The gara clerk at the
@@ -71,23 +68,32 @@ module FreetownGaraCloth
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openrouter)
+      # region: with-tool-options
+      # focus: with_tool_options
       chat.with_tools(PostedGaraCard)
       chat.with_tool_options(choice: PostedGaraCard)
 
       answer = chat.ask(DYE_QUESTION)
       tool_contents = chat.messages.select { |message| message.role == :tool }.map(&:content)
+      # endregion: with-tool-options
 
       Result.new(
         answer: answer.content,
         roles: chat.messages.map(&:role),
         tool_contents: tool_contents,
+        # region: message-tokens
+        # focus: answer.tokens
         answer_input: answer.tokens.input,
         answer_output: answer.tokens.output,
         answer_cost: answer.cost.total,
+        # endregion: message-tokens
+        # region: usage-entries
+        # focus: usage_entries
         chat_input: chat.tokens.input,
         chat_output: chat.tokens.output,
         chat_cost: chat.cost.total,
         attempts: chat.usage_entries.size
+        # endregion: usage-entries
       )
     end
 
@@ -95,15 +101,7 @@ module FreetownGaraCloth
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openrouter))
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openrouter)
-        config.max_retries = 0
-        config.request_timeout = 180
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openrouter, timeout: 180)
   end
 end
 

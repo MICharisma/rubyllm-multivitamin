@@ -1,6 +1,8 @@
 # Durable agents and Rails · 05 · Bergen Fløyen closure
 
-A web-process denial persists; the resumed worker returns a denial result without running the tool.
+Wind has closed the upper Fløyen path. A ranger denies the request to lift the
+closure. Follow the refusal from the web record to the resumed job and check
+that the path stays closed.
 
 **What it teaches**
 

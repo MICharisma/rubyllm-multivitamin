@@ -46,31 +46,46 @@ module KaohsiungFabLogger
     )
 
     def self.conduct
+      # region: logger-new
+      # focus: Logger.new
       log = StringIO.new
       station_logger = Logger.new(log)
       station_logger.level = Logger::DEBUG
       station_logger.formatter = proc { |_severity, _time, _progname, message| "#{message}\n" }
+      # endregion: logger-new
 
+      # region: equal
+      # focus: equal?
       configure(station_logger)
       previous_logger = RubyLLM.logger
       memoized_same_object = previous_logger.equal?(station_logger)
       RubyLLM.instance_variable_set(:@logger, nil) unless previous_logger.equal?(station_logger)
       after_clear = RubyLLM.logger.equal?(station_logger)
+      # endregion: equal
 
+      # region: ask
+      # focus: ask
       chat = open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       round = chat.ask(ROUND_QUESTION)
+      # endregion: ask
 
+      # region: stringio-string
+      # focus: log.string
       Result.new(
         round: round.content,
         log_text: log.string,
         memoized_same_object: memoized_same_object,
         after_clear_uses_station_logger: after_clear
       )
+      # endregion: stringio-string
+    # region: ensure
+    # focus: ensure
     ensure
       RubyLLM.instance_variable_set(:@logger, nil)
     end
+    # endregion: ensure
 
     def self.open_chat
       ConfigurationPaidOpenrouter.prepare(

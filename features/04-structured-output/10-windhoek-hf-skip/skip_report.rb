@@ -15,9 +15,12 @@ module WindhoekHfSkip
     title "skip_report"
     description "HF skip at the Windhoek radio club"
 
+    # region: integer
+    # focus: integer
     string :direction, description: "Skip direction word from the board"
     integer :mhz, description: "Sustained frequency in megahertz"
     integer :peaks, description: "Peak frequency in megahertz"
+    # endregion: integer
   end
 
   class SkipBoard
@@ -41,17 +44,26 @@ module WindhoekHfSkip
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-schema
+      # focus: with_schema
       chat.with_schema(SkipReport)
+      # endregion: with-schema
 
       pieces = []
+      # region: chunk-content
+      # focus: chunk.content
       answer = chat.ask(BOARD) do |chunk|
         pieces << chunk.content
       end
+      # endregion: chunk-content
 
+      # region: parsed
+      # focus: parsed
       Result.new(
         content: answer.content,
         parsed: answer.parsed,
         pieces: pieces,
+      # endregion: parsed
         roles: chat.messages.map(&:role),
         finish: answer.finish_reason,
         input_tokens: answer.tokens.input,

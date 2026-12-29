@@ -33,18 +33,31 @@ module BoboShea
     def self.conduct
       configure
 
+      # region: embedding-models
+      # focus: embedding_models
       chats = RubyLLM.models.chat_models
       embeddings = RubyLLM.models.embedding_models
-      chat_keys = chats.map { |model| [model.id, model.provider] }
-      embedding_keys = embeddings.map { |model| [model.id, model.provider] }
+      # endregion: embedding-models
+      # region: lambda
+      # focus: &key
+      key = ->(model) { [model.id, model.provider] }
+      chat_keys = chats.map(&key)
+      embedding_keys = embeddings.map(&key)
+      # endregion: lambda
+      # region: find
+      # focus: find
       embedding = RubyLLM.models.find("text-embedding-3-small")
       chat = RubyLLM.models.find("gpt-4.1-mini", provider: :openai)
+      # endregion: find
 
+      # region: array
+      # focus: & embedding_keys
       Result.new(
         chat_count: chats.count,
         embedding_count: embeddings.count,
         overlap: (chat_keys & embedding_keys),
         id_only_overlap: (chats.map(&:id) & embeddings.map(&:id)),
+      # endregion: array
         embedding_sample_id: embedding.id,
         embedding_sample_type: embedding.type,
         embedding_sample_provider: embedding.provider,

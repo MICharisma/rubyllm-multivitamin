@@ -7,10 +7,7 @@
 # - Each request names the voice that was asked for.
 # - Both recordings stay on tts-1.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module OakBayNovaVsAlloy
   # The range keeper at Oak Bay files the same bearing hail in nova for
@@ -23,26 +20,28 @@ module OakBayNovaVsAlloy
 
     def self.conduct
       configure
-      nova = RubyLLM.speak(HAIL, **Multivitamin::Models.speech(voice: "nova"))
-      alloy = RubyLLM.speak(HAIL, **Multivitamin::Models.speech(voice: "alloy"))
+      # region: map
+      # focus: map
+      nova, alloy = %w[nova alloy].map do |voice|
+      # endregion: map
+        # region: rubyllm-speak
+        # focus: voice:
+        RubyLLM.speak(HAIL, **Multivitamin::Models.speech(voice:))
+      end
+        # endregion: rubyllm-speak
 
+      # region: voice
+      # focus: voice
       Result.new(
         nova_voice: nova.voice,
         alloy_voice: alloy.voice,
         nova_model: nova.model,
         alloy_model: alloy.model
       )
+      # endregion: voice
     end
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 60
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai, timeout: 60)
   end
 end
 

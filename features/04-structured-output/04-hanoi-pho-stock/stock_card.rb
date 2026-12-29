@@ -14,21 +14,30 @@ module HanoiPhoStock
     title "stock_card"
     description "Morning kettle for the Hanoi phở house"
 
+    # region: object
+    # focus: object
     object :stock, description: "The kettle on the range" do
       string :kettle, description: "Kettle number as written"
       string :bones, description: "What is in the kettle"
       integer :minutes, description: "Simmer minutes"
     end
+    # endregion: object
 
+    # region: object-2
+    # focus: object
     object :vessel, description: "Which stockpot is firing" do
       string :name, description: "Stockpot name"
       string :house, description: "Kitchen house"
     end
+    # endregion: object-2
 
+    # region: object-3
+    # focus: object
     object :temperatures, description: "Come-up and simmer, degrees Celsius" do
       integer :come_up_c, description: "Come-up temperature in Celsius"
       integer :simmer_c, description: "Simmer temperature in Celsius"
     end
+    # endregion: object-3
   end
 
   class MorningStock
@@ -55,11 +64,17 @@ module HanoiPhoStock
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-schema
+      # focus: with_schema
       chat.with_schema(StockCard)
       answer = chat.ask(CARD)
+      # endregion: with-schema
 
+      # region: parsed
+      # focus: parsed
       Result.new(
         parsed: answer.parsed,
+      # endregion: parsed
         roles: chat.messages.map(&:role),
         finish: answer.finish_reason,
         input_tokens: answer.tokens.input,

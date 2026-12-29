@@ -7,10 +7,7 @@
 # - report.passed? is false when any trial fails.
 # - The fail reason sits on the correctness evaluation.
 
-require "logger"
-require "ruby_llm"
-require_relative "../../../support/cassettes"
-require_relative "../../../support/models"
+require_relative "../../../support/runtime"
 
 module BujumburaDrumSkin
   class SkinCount < RubyLLM::Evaluation
@@ -24,6 +21,8 @@ module BujumburaDrumSkin
       Do not correct the card.
     TEXT
 
+    # region: heredoc
+    # focus: card
     def perform(input)
       card = <<~TEXT.strip
         Bujumbura drum-loft card, Friday 16 October 2026.
@@ -31,26 +30,25 @@ module BujumburaDrumSkin
         The yard book, which you must not use, still lists 14.
         #{input}
       TEXT
+    # endregion: heredoc
+      # region: ask
+      # focus: ask
       chat = self.class.open_chat
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       chat.ask(card)
     end
+      # endregion: ask
 
+    # region: run
+    # focus: run
     def self.conduct
       configure
       run
     end
+    # endregion: run
 
-    def self.configure
-      RubyLLM.configure do |config|
-        Multivitamin::Models.configure(config, provider: :openai)
-        config.max_retries = 0
-        config.request_timeout = 120
-        config.model_registry_file = File.expand_path("../../../tmp/ruby_llm_models.json", __dir__)
-        config.logger = Logger.new(File::NULL) unless ENV["RUBYLLM_DEBUG"] == "true"
-      end
-    end
+    def self.configure = Multivitamin::Runtime.configure(provider: :openai)
 
     def self.open_chat
       chat = RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))

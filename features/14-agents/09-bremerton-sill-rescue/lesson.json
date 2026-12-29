@@ -1,0 +1,44 @@
+{
+  "title": "Bremerton sill rescue",
+  "source": "sill_rescue.rb",
+  "steps": [
+    {
+      "label": "Give the dry dock clerk a handler for a refused card",
+      "api": "rescue_from",
+      "regions": [
+        {
+          "name": "rescue-from",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the instance’s recovery message",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "rescue-from",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Repeat on the underlying chat and capture the raw refusal",
+      "api": "chat",
+      "regions": [
+        {
+          "name": "chat",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "New Dungeness lens cabinet",
+  "source": "lens_cabinet.rb",
+  "steps": [
+    {
+      "label": "Return the posted lens card",
+      "api": "execute",
+      "regions": [
+        {
+          "name": "execute",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Install the drawer tool as the required choice",
+      "api": "tool_options",
+      "regions": [
+        {
+          "name": "tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "execute",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find the drawer response in the agent history",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the saved result with the registered tool names",
+      "api": "tools",
+      "regions": [
+        {
+          "name": "tools",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

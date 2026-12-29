@@ -1,6 +1,8 @@
 # Durable agents and Rails · 06 · Iguazú catwalk cancel
 
-Persisted cancellation reaches a streaming worker; cleanup removes the unfinished assistant.
+The Iguazú watch starts reading four closures. After the first words arrive, a
+second copy of the watch requests a stop. Check which entries survive the
+interrupted stream.
 
 **What it teaches**
 

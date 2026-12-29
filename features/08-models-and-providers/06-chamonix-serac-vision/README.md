@@ -7,7 +7,7 @@ the paper route card.
 **What it teaches**
 
 - `RubyLLM.models.by_provider(:openai).chat_models` is chainable.
-- `select { |model| model.supports?(:vision) }` keeps only vision models.
+- `partition { |model| model.supports?(:vision) }` builds both crews in one pass.
 - The complement on the same provider is non-empty: not every OpenAI chat
   model reads an image.
 - `gpt-4.1-mini` is in the vision set.

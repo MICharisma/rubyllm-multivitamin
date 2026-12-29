@@ -15,10 +15,13 @@ class HotanJadeBudgetTest < Minitest::Test
 
     assert_includes result.openai_brief, "Gulnisa"
     assert_includes result.openrouter_brief, "Gulnisa"
+    # region: assert-includes
+    # focus: assert_includes
     assert_equal 1024, result.openai_budget[:budget]
     assert_equal 1024, result.openrouter_budget[:budget]
     refute_includes openai_body, "1024"
     assert_includes openrouter_body, '"max_tokens":1024'
+    # endregion: assert-includes
   end
 
   def test_cassette_does_not_carry_a_live_key

@@ -22,6 +22,8 @@ module AddisAbabaAuctionBoard
       "posted_lot_board"
     end
 
+    # region: heredoc
+    # focus: <<~TEXT
     BOARD = <<~TEXT.strip
       ECX auction chalkboard for Thursday 15 October 2026, Addis Ababa.
       Yirgacheffe washed Grade 2 sample, 06:42, 0.4 bags remaining.
@@ -29,10 +31,14 @@ module AddisAbabaAuctionBoard
       Halima presents the Yirgacheffe at 10:46.
       Tadesse can use the cupping table at 08:57.
     TEXT
+    # endregion: heredoc
 
+    # region: execute
+    # focus: execute
     def execute
       BOARD
     end
+    # endregion: execute
   end
 
   class AuctionWindow
@@ -59,9 +65,14 @@ module AddisAbabaAuctionBoard
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-tools
+      # focus: with_tools
       chat.with_tools(PostedLotBoard)
       chat.with_tool_options(choice: PostedLotBoard)
+      # endregion: with-tools
 
+      # region: message-role
+      # focus: message.role
       answer = chat.ask(WINDOW_QUESTION)
       tool_message = chat.messages.find { |message| message.role == :tool }
 
@@ -69,6 +80,7 @@ module AddisAbabaAuctionBoard
         answer: answer.content,
         roles: chat.messages.map(&:role),
         tool_content: tool_message&.content,
+      # endregion: message-role
         finish: answer.finish_reason,
         input_tokens: answer.tokens.input,
         cost: answer.cost.total

@@ -1,0 +1,58 @@
+{
+  "title": "Lae copra sheet",
+  "source": "copra_sheet.rb",
+  "steps": [
+    {
+      "label": "Choose the small kiln sheet",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep automatic uploads enabled",
+      "api": "auto_upload_large_files",
+      "regions": [
+        {
+          "name": "auto-upload-large-files",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass the local path directly",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "auto-upload-large-files",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the sheet size with the upload policy",
+      "api": "File.size",
+      "regions": [
+        {
+          "name": "file-size",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

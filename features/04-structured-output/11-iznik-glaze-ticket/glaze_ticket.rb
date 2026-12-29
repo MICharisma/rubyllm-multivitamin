@@ -16,17 +16,23 @@ module IznikGlazeTicket
     title "glaze_ticket"
     description "A handwritten glaze ticket from the Iznik tile workshop"
 
+    # region: string
+    # focus: string
     string :kiln, description: "The kiln named on the ticket. Not the workshop, and not a kiln that was crossed out."
     string :glaze, description: "The glaze that is still wanted. Ignore a colour marked not or crossed out."
     number :bowls, description: "Bowl count as a number"
     string :due_for, description: "Who the firing is for. Ignore a name that was crossed out."
+    # endregion: string
   end
 
   class FridayCall < RubyLLM::Judge
     model Multivitamin::Models::OPENAI_JUDGMENT, provider: :openai
 
+    # region: probability
+    # focus: probability
     probability :kiln_before_friday,
                 "Does this firing have to be in the kiln before Friday? Yes when the ticket is due Friday or sooner."
+    # endregion: probability
   end
 
   class HandwrittenTicket
@@ -62,14 +68,23 @@ module IznikGlazeTicket
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
       Multivitamin::Models.quiet_thinking(chat, provider: :openai)
+      # region: with-schema
+      # focus: with_schema
       chat.with_schema(GlazeTicket)
       answer = chat.ask(TICKET)
+      # endregion: with-schema
 
+      # region: judge
+      # focus: judge
       judgment = FridayCall.judge(JUDGMENT_INPUT)
+      # endregion: judge
 
+      # region: probability-5
+      # focus: probability
       Result.new(
         parsed: answer.parsed,
         probability: judgment.kiln_before_friday.probability,
+      # endregion: probability-5
         roles: chat.messages.map(&:role),
         finish: answer.finish_reason,
         input_tokens: answer.tokens.input,

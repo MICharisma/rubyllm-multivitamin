@@ -32,16 +32,25 @@ module FukuokaYataiBurner
       error_class = nil
       message = nil
       superclass = nil
+      # region: find
+      # focus: find
       caught_as_provider_error = false
       begin
         RubyLLM.models.find(DROPPED)
+      # endregion: find
+      # region: rubyllm-error
+      # focus: RubyLLM::Error
       rescue RubyLLM::Error
         caught_as_provider_error = true
+      # endregion: rubyllm-error
+      # region: modelnotfounderror
+      # focus: ModelNotFoundError
       rescue RubyLLM::ModelNotFoundError => error
         error_class = error.class.name
         message = error.message
         superclass = error.class.superclass.name
       end
+      # endregion: modelnotfounderror
 
       Result.new(
         error_class: error_class,

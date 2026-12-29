@@ -32,15 +32,26 @@ module NairobiTicket
     def self.conduct
       configure
 
-      bare = RubyLLM.models.find("gpt-4.1-mini")
-      openai = RubyLLM.models.find("gpt-4.1-mini", provider: :openai)
-      azure = RubyLLM.models.find("gpt-4.1-mini", provider: :azure)
-
-      openrouter = RubyLLM.models.find("gpt-4.1-mini", provider: :openrouter)
-      carriers = RubyLLM.models.all.select { |model| model.id == "gpt-4.1-mini" }.map(&:provider)
+      # region: find
+      # focus: find
+      slug = "gpt-4.1-mini"
+      bare = RubyLLM.models.find(slug)
+      # endregion: find
+      # region: map
+      # focus: map
+      openai, azure, openrouter = %i[openai azure openrouter].map do |provider|
+        RubyLLM.models.find(slug, provider:)
+      end
+      # endregion: map
+      # region: filter-map
+      # focus: filter_map
+      carriers = RubyLLM.models.all.filter_map { |model| model.provider if model.id == slug }
+      # endregion: filter-map
 
       Result.new(
         bare_id: bare.id,
+        # region: provider
+        # focus: provider
         bare_provider: bare.provider,
         openai_id: openai.id,
         openai_provider: openai.provider,
@@ -48,6 +59,7 @@ module NairobiTicket
         azure_provider: azure.provider,
         openrouter_id: openrouter.id,
         openrouter_provider: openrouter.provider,
+        # endregion: provider
         carriers: carriers
       )
     end

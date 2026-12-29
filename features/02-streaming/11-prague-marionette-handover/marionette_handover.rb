@@ -53,28 +53,40 @@ module PragueMarionetteHandover
       chat.with_instructions(INSTRUCTIONS)
       chat.with_temperature(0.2)
 
+      # region: ask
+      # focus: ask
       brief_pieces = []
       brief = chat.ask(BOARDS_QUESTION) { |chunk| keep(brief_pieces, chunk) }
+      # endregion: ask
+      # region: ask-3
+      # focus: ask
       cabinet_pieces = []
       cabinet = chat.ask(LOFT_QUESTION) { |chunk| keep(cabinet_pieces, chunk) }
+      # endregion: ask-3
 
       Result.new(
         brief: brief.content,
         cabinet: cabinet.content,
         brief_pieces: brief_pieces,
         cabinet_pieces: cabinet_pieces,
+        # region: chat-messages
+        # focus: chat.messages
         roles: chat.messages.map(&:role),
         brief_finish: brief.finish_reason,
         cabinet_finish: cabinet.finish_reason,
         brief_input_tokens: brief.tokens.input,
         cabinet_input_tokens: cabinet.tokens.input
+        # endregion: chat-messages
       )
     end
 
+    # region: keep
+    # focus: keep
     def self.keep(pieces, chunk)
       piece = chunk.content.to_s
       pieces << piece unless piece.empty?
     end
+    # endregion: keep
 
     def self.open_chat
       RubyLLM.chat(**Multivitamin::Models.chat(provider: :openai))
