@@ -54,12 +54,12 @@ module SmithIslandWeatherLoop
       complete_after_later = agent.complete?
       # endregion: ask-later
       # region: step
-      # focus: step
+      # focus: agent.step
       step_message = agent.step
       complete_after_step = agent.complete?
       # endregion: step
       # region: step-4
-      # focus: step
+      # focus: agent.step
       second_step = agent.step
       # endregion: step-4
 
@@ -69,7 +69,7 @@ module SmithIslandWeatherLoop
         complete_after_later: complete_after_later,
         later_class: later.class.name,
         # region: complete-5
-        # focus: complete_after_step
+        # focus: agent.messages.map(&:role)
         step_role: step_message&.role,
         complete_after_step: complete_after_step,
         second_step: second_step,

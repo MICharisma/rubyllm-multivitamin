@@ -70,7 +70,7 @@ module DoubleBluffCitationsOff
       Result.new(
         nil_error: nil_error&.message,
         # region: citations
-        # focus: citations
+        # focus: chat.citations
         citations_flag: chat.citations,
         brief: brief.content,
         citation_urls: brief.citations.map(&:url),

@@ -46,7 +46,7 @@ module AyacuchoRetabloLot
 
       Result.new(
         # region: roles
-        # focus: roles
+        # focus: chat.messages.map(&:role)
         file_id: file.id,
         boxes: boxes.content,
         clock: clock.content,

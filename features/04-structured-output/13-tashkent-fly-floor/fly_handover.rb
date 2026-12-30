@@ -129,7 +129,7 @@ module TashkentFlyFloor
         roles: chat.messages.map(&:role),
         tool_content: tool_message&.content,
         # region: probabilities
-        # focus: probabilities
+        # focus: judgment.company.probabilities
         deck_clear: judgment.deck_clear.probability,
         company: judgment.company.choice,
         company_probabilities: judgment.company.probabilities

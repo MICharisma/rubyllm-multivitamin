@@ -33,7 +33,7 @@ module TbilisiSulfurBathPrompt
       # endregion: rubyllm-paint
 
       # region: revised-prompt
-      # focus: revised_prompt
+      # focus: image.revised_prompt
       Result.new(
         revised_prompt: image.revised_prompt,
         original_prompt: PROMPT,

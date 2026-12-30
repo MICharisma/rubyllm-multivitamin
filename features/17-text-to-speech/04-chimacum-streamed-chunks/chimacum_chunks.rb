@@ -26,13 +26,13 @@ module ChimacumStreamedChunks
       # endregion: method-to-proc
 
       # region: speech
-      # focus: speech
+      # focus: speech: speech
       Result.new(
         speech: speech,
         chunks: chunks,
       # endregion: speech
         # region: join
-        # focus: join
+        # focus: chunks.map(&:to_blob).join
         joined: chunks.map(&:to_blob).join
       )
         # endregion: join

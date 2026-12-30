@@ -71,7 +71,7 @@ module EdizHookMcpResource
         answer: answer.content,
         roles: chat.messages.map(&:role),
         # region: filename
-        # focus: filename
+        # focus: attachment&.filename
         uri: card.uri,
         mime_type: card.mime_type,
         filename: attachment&.filename,

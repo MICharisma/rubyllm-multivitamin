@@ -40,7 +40,7 @@ module BaselFasnachtLantern
       Result.new(
         brief: brief.content,
         # region: cache-read
-        # focus: cache_read
+        # focus: brief.tokens.cache_read
         cache_read: brief.tokens.cache_read,
         input_tokens: brief.tokens.input
       )

@@ -42,7 +42,7 @@ module AntananarivoVanillaCellar
 
       Result.new(
         # region: vectors
-        # focus: vectors
+        # focus: embedding.vectors
         vectors: embedding.vectors,
         model_id: embedding.model,
         sparse_vectors: embedding.sparse_vectors,

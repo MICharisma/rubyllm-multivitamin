@@ -41,7 +41,7 @@ module LomeWaxPrintBlock
       # endregion: ask
 
     # region: run
-    # focus: trial
+    # focus: progress << trial.test_case.name
     def self.conduct
       configure
       progress = []

@@ -71,7 +71,7 @@ module HongKongSteamerTemp
         siu_mai: siu_mai.content,
         har_gow: har_gow.content,
         # region: temperature
-        # focus: temperature
+        # focus: held_temperature: held_temperature
         held_temperature: held_temperature,
         cleared_temperature: cleared_temperature,
         roles: chat.messages.map(&:role)

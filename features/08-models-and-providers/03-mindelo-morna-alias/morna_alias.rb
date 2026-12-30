@@ -46,7 +46,7 @@ module MindeloMorna
       # endregion: find-2
 
       # region: provider
-      # focus: provider
+      # focus: bare.provider
       Result.new(
         bare_id: bare.id,
         bare_provider: bare.provider,

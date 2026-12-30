@@ -57,7 +57,7 @@ module PalembangSongket
         opening: opening.content,
         follow_up: follow_up.content,
         # region: cache-write
-        # focus: cache_write
+        # focus: follow_up.tokens.cache_write
         cache_read: follow_up.tokens.cache_read,
         cache_write: follow_up.tokens.cache_write,
         input_tokens: follow_up.tokens.input,

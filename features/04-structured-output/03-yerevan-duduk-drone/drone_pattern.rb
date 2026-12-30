@@ -82,7 +82,7 @@ module YerevanDudukDrone
       # endregion: judge
 
       # region: probabilities
-      # focus: probabilities
+      # focus: pattern.probabilities
       Result.new(
         parsed: answer.parsed,
         choice: pattern.choice,

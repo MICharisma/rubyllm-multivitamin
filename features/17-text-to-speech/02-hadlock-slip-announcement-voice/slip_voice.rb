@@ -28,7 +28,7 @@ module HadlockSlipAnnouncementVoice
       # endregion: rubyllm-speak
 
       # region: voice
-      # focus: voice
+      # focus: speech.voice
       Result.new(
         voice: speech.voice,
         model: speech.model,

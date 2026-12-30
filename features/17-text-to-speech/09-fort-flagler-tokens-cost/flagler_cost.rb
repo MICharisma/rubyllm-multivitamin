@@ -34,12 +34,12 @@ module FortFlaglerTokensCost
 
       Result.new(
         # region: tokens
-        # focus: tokens
+        # focus: speech.tokens.input
         input_tokens: speech.tokens.input,
         output_tokens: speech.tokens.output,
         # endregion: tokens
         # region: cost
-        # focus: cost
+        # focus: speech.cost.total
         cost_total: speech.cost.total,
         cost_input: speech.cost.input,
         cost_output: speech.cost.output,

@@ -40,7 +40,7 @@ module ArequipaSillarQuarry
 
       Result.new(
         # region: bay
-        # focus: bay
+        # focus: block.bay
         index: winner.index,
         bay: block.bay,
         stone: block.stone,

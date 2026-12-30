@@ -59,7 +59,7 @@ module VigevanoShoeLast
       # endregion: find-by
       Result.new(
         # region: chat-ids
-        # focus: chat_ids
+        # focus: row.chat_ids
         batch_id: batch.id,
         row_id: row.id,
         chat_ids: row.chat_ids,

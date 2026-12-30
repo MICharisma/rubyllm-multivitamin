@@ -52,12 +52,12 @@ module WroclawNadodrzeNeon
       Result.new(
         brief: brief.content,
         # region: cache-read
-        # focus: cache_read
+        # focus: brief.tokens.cache_read
         cache_read: brief.tokens.cache_read,
         cache_write: brief.tokens.cache_write,
         # endregion: cache-read
         # region: cache-write-by-ttl
-        # focus: cache_write_by_ttl
+        # focus: brief.tokens.cache_write_by_ttl
         cache_write_by_ttl: brief.tokens.cache_write_by_ttl,
         input_tokens: brief.tokens.input
       )

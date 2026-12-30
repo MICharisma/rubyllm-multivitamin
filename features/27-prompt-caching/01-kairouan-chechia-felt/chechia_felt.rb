@@ -54,7 +54,7 @@ module KairouanChechiaFelt
         follow_up: follow_up.content,
         roles: chat.messages.map(&:role),
         # region: cache-read
-        # focus: cache_read
+        # focus: follow_up.tokens.cache_read
         cache_read: follow_up.tokens.cache_read,
         input_tokens: follow_up.tokens.input
         # endregion: cache-read

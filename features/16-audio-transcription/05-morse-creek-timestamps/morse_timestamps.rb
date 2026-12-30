@@ -40,7 +40,7 @@ module MorseCreekTimestamps
 
       Result.new(
         # region: duration
-        # focus: duration
+        # focus: tape.duration
         text: tape.text,
         model: tape.model,
         duration: tape.duration,

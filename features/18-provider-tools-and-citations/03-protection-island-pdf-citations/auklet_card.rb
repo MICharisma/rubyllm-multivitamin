@@ -63,7 +63,7 @@ module ProtectionIslandPdfCitations
       # endregion: with-citations
 
       # region: citations
-      # focus: citations
+      # focus: brief.citations
       Result.new(
         brief: brief.content,
         citations: brief.citations,

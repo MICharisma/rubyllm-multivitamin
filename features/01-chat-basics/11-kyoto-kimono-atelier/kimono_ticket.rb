@@ -106,6 +106,7 @@ module KyotoKimonoAtelier
         after_the_hail: hail.content,
         bride: bride_reply.content,
         # region: compare-histories
+        # focus: dresser.messages.any?
         dresser_lengths: [after_first, after_hail],
         bride_length: bride.messages.length,
         dresser_roles: dresser.messages.map(&:role),

@@ -34,7 +34,7 @@ module MandalayLacquerDrawers
 
       Result.new(
         # region: vectors
-        # focus: vectors
+        # focus: embedding.vectors
         vectors: embedding.vectors,
         model_id: embedding.model,
         input_tokens: embedding.tokens.input,

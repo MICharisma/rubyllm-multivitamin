@@ -38,13 +38,13 @@ module BakuPumpjackCost
       # endregion: rubyllm-paint
 
       # region: tokens
-      # focus: tokens
+      # focus: image.tokens.input
       Result.new(
         input_tokens: image.tokens.input,
         output_tokens: image.tokens.output,
       # endregion: tokens
         # region: cost
-        # focus: cost
+        # focus: image.cost.total
         cost_total: image.cost.total,
         cost_input: image.cost.input,
         cost_output: image.cost.output

@@ -72,7 +72,7 @@ module GdanskAmberLathe
       # endregion: timeouterror
 
       # region: hits
-      # focus: hits
+      # focus: hits: hits
       Result.new(
         error: error,
         hits: hits,

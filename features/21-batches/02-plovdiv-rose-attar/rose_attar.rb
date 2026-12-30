@@ -43,7 +43,7 @@ module PlovdivRoseAttar
       # endregion: batch-find
       Result.new(
         # region: status
-        # focus: status
+        # focus: found.status
         submitted_id: submitted.id,
         found_id: found.id,
         found_status: found.status,

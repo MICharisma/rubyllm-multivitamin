@@ -72,7 +72,7 @@ module CotonouZemidjanFare
       Result.new(
         brief: brief.content,
         # region: cache-ttl
-        # focus: cache_ttl
+        # focus: system_row.cache_ttl
         cache_until_here: system_row.cache_until_here?,
         cache_ttl: system_row.cache_ttl,
         reloaded_ttl: reloaded_system.cache_ttl,

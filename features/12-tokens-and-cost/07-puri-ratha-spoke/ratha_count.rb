@@ -72,7 +72,7 @@ module PuriRathaSpoke
       Result.new(
         brief: brief.content,
         # region: reported-cost
-        # focus: reported_cost
+        # focus: brief.tokens.reported_cost
         cost_total: brief.cost.total,
         cost_input: brief.cost.input,
         cost_output: brief.cost.output,

@@ -63,7 +63,7 @@ module UbudSubakBoard
       # endregion: with-schema
 
       # region: parsed
-      # focus: parsed
+      # focus: answer.parsed
       Result.new(
         content: answer.content,
         parsed: answer.parsed,

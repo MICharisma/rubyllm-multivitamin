@@ -45,7 +45,7 @@ module LilongweMaizeCrib
         score_keys: moderation.category_scores.keys.sort,
         # endregion: category-scores
         # region: raw
-        # focus: raw
+        # focus: moderation.raw
         raw_keys: Array(moderation.raw&.[]("results")).fetch(0, {}).keys.sort
       )
         # endregion: raw

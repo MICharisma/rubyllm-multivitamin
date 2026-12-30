@@ -33,14 +33,14 @@ module ShineTidalTokens
       # endregion: rubyllm-transcribe
 
       # region: duration
-      # focus: duration
+      # focus: tape.duration
       Result.new(
         text: tape.text,
         model: tape.model,
         duration: tape.duration,
       # endregion: duration
         # region: cost
-        # focus: cost
+        # focus: tape.cost.total
         input_tokens: tape.tokens.input,
         output_tokens: tape.tokens.output,
         cost_total: tape.cost.total

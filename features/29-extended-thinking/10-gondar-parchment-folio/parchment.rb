@@ -40,13 +40,13 @@ module GondarParchmentFolio
       # endregion: with-thinking
       Result.new(
         # region: tokens
-        # focus: tokens
+        # focus: brief.tokens.thinking
         brief: brief.content,
         thinking_tokens: brief.tokens.thinking,
         output_tokens: brief.tokens.output,
         # endregion: tokens
         # region: cost
-        # focus: cost
+        # focus: brief.cost.thinking
         thinking_cost: brief.cost.thinking,
         total_cost: brief.cost.total
       )

@@ -52,7 +52,7 @@ module ShillongBambooSplit
         # endregion: content
       Result.new(
         # region: thinking
-        # focus: thinking
+        # focus: brief.thinking&.text
         brief: brief.content,
         thinking_text: brief.thinking&.text,
         thinking_pieces: thinking_pieces,

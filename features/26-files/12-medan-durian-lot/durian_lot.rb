@@ -29,7 +29,7 @@ module MedanDurianLot
 
       Result.new(
         # region: byte-size
-        # focus: byte_size
+        # focus: found.byte_size
         file_id: file.id,
         filename: found.filename,
         purpose: found.purpose,

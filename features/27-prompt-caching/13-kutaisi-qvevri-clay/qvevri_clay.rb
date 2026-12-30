@@ -58,7 +58,7 @@ module KutaisiQvevriClay
 
       Result.new(
         # region: cache-read
-        # focus: cache_read
+        # focus: follow_up.tokens.cache_read
         opening: opening.content,
         follow_up: follow_up.content,
         cache_read: follow_up.tokens.cache_read,

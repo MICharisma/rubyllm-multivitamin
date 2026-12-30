@@ -71,7 +71,7 @@ module HanoiPhoStock
       # endregion: with-schema
 
       # region: parsed
-      # focus: parsed
+      # focus: answer.parsed
       Result.new(
         parsed: answer.parsed,
       # endregion: parsed

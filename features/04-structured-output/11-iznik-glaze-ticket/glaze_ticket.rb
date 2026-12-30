@@ -80,7 +80,7 @@ module IznikGlazeTicket
       # endregion: judge
 
       # region: probability-5
-      # focus: probability
+      # focus: judgment.kiln_before_friday.probability
       Result.new(
         parsed: answer.parsed,
         probability: judgment.kiln_before_friday.probability,

@@ -31,7 +31,7 @@ module DungenessSpitSrt
       # endregion: format
 
       # region: text
-      # focus: text
+      # focus: tape.text
       Result.new(text: tape.text, model: tape.model)
       # endregion: text
     end

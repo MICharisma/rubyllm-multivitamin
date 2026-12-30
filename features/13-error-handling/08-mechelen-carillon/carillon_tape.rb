@@ -52,7 +52,7 @@ module MechelenCarillon
       # endregion: ask
 
       # region: response
-      # focus: response
+      # focus: error&.response
       Result.new(
         error: error,
         message: error&.message,

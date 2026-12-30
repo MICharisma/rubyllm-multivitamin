@@ -55,7 +55,7 @@ module BushPointCodeExecution
         call_types: brief.server_tool_calls.map(&:type),
       # endregion: server-tool-calls
         # region: server-tool-use
-        # focus: server_tool_use
+        # focus: brief.tokens.server_tool_use
         server_tool_use: brief.tokens.server_tool_use,
         roles: chat.messages.map(&:role),
         cost: brief.cost.total

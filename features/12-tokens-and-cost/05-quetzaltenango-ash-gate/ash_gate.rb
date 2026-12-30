@@ -67,7 +67,7 @@ module QuetzaltenangoAshGate
         max_tokens: note.max_tokens?,
       # endregion: max-tokens
         # region: tokens
-        # focus: thinking
+        # focus: note.tokens.thinking
         output_tokens: note.tokens.output,
         thinking_tokens: note.tokens.thinking,
         input_tokens: note.tokens.input,

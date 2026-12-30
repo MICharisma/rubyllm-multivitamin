@@ -63,7 +63,7 @@ module LyonJacquardOrders
       Result.new(
         brief: brief.content,
         # region: messages
-        # focus: first
+        # focus: chat.messages.first.role
         roles: chat.messages.map(&:role),
         first_role: chat.messages.first.role,
         first_content: chat.messages.first.content,

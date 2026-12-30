@@ -79,7 +79,7 @@ module LaPazRadiosonde
       # endregion: judge
 
       # region: levels
-      # focus: levels
+      # focus: launch.levels
       Result.new(
         parsed: answer.parsed,
         score: launch.score,

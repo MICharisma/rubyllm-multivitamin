@@ -65,7 +65,7 @@ module SquamishHarborCapstone
         roles: chat.messages.map(&:role),
       # endregion: content
         # region: segments
-        # focus: segments
+        # focus: tape.segments
         words: tape.words,
         segments: tape.segments,
         duration: tape.duration,

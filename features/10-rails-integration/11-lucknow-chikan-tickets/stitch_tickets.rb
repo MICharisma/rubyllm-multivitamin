@@ -81,7 +81,7 @@ module LucknowChikanTickets
       Result.new(
         brief: brief.content,
         # region: count
-        # focus: count
+        # focus: log.llm_messages.count
         llm_roles: log.llm_messages.map { |entry| entry.role.to_sym },
         llm_count: log.llm_messages.count,
         ticket_count: log.stitch_tickets.count,

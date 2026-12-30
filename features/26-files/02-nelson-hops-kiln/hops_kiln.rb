@@ -28,7 +28,7 @@ module NelsonHopsKiln
 
       Result.new(
         # region: byte-size
-        # focus: byte_size
+        # focus: file.byte_size
         file_id: file.id,
         filename: file.filename,
         purpose: file.purpose,

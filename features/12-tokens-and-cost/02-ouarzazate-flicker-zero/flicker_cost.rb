@@ -51,7 +51,7 @@ module OuarzazateFlickerZero
       # endregion: ask
 
       # region: reported-cost
-      # focus: reported_cost
+      # focus: brief.tokens.reported_cost
       Result.new(
         brief: brief.content,
         cost_total: brief.cost.total,

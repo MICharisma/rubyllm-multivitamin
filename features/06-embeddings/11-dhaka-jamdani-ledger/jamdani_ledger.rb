@@ -73,7 +73,7 @@ module DhakaJamdaniLedger
       # endregion: json-parse
 
       # region: rank
-      # focus: rank
+      # focus: rank(query.vectors, reloaded.fetch("notes"))
       query = RubyLLM.embed(QUERY, **args)
       ranking = rank(query.vectors, reloaded.fetch("notes"))
       # endregion: rank

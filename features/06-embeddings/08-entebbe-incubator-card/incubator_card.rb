@@ -48,7 +48,7 @@ module EntebbeIncubatorCard
         # endregion: with
 
       # region: vectors
-      # focus: vectors
+      # focus: embedding.vectors
       Result.new(
         vectors: embedding.vectors,
         model_id: embedding.model,

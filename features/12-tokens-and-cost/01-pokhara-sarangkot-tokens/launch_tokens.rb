@@ -54,7 +54,7 @@ module PokharaSarangkotTokens
       # endregion: ask
 
       # region: tokens
-      # focus: tokens
+      # focus: brief.tokens.input
       Result.new(
         brief: brief.content,
         input_tokens: brief.tokens.input,
@@ -62,7 +62,7 @@ module PokharaSarangkotTokens
         thinking_tokens: brief.tokens.thinking,
       # endregion: tokens
         # region: cost
-        # focus: cost
+        # focus: brief.cost.total
         cost_total: brief.cost.total,
         finish: brief.finish_reason,
         roles: chat.messages.map(&:role)

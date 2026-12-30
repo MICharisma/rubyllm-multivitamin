@@ -44,28 +44,28 @@ module CebuPinaInvoice
       configure
       chat = open_chat
       # region: ask
-      # focus: ask
+      # focus: chat.ask(METRES_QUESTION)
       chat.with_instructions(INSTRUCTIONS)
       bolt = chat.ask(BOLT_QUESTION, with: INVOICE)
       metres = chat.ask(METRES_QUESTION)
       # endregion: ask
       # region: attachments
-      # focus: attachments
-      users = chat.messages.select { |message| message.role == :user }
-      invoice = users.first.attachments.first
+      # focus: filter_map
+      per_turn = chat.messages.filter_map { |message| message.attachments if message.role == :user }
+      invoice = per_turn.fetch(0).fetch(0)
       # endregion: attachments
 
-      # region: byte-size
-      # focus: byte_size
+      # region: count-per-turn
+      # focus: per_turn.map(&:length)
       Result.new(
         bolt: bolt.content,
         metres: metres.content,
-        attachment_counts: users.map { |message| message.attachments.length },
+        attachment_counts: per_turn.map(&:length),
         byte_size: invoice.byte_size,
         finish: metres.finish_reason,
-      # endregion: byte-size
         cost: metres.cost.total
       )
+      # endregion: count-per-turn
     end
 
     def self.open_chat

@@ -39,7 +39,7 @@ module LautokaSugarCrush
       )
         # endregion: assume-model-exists
       # region: first
-      # focus: first
+      # focus: ranked.results.first
       first = ranked.results.first
 
       Result.new(

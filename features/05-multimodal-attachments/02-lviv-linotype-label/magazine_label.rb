@@ -43,7 +43,7 @@ module LvivMagazineLabel
       # endregion: ask
 
       # region: resolution
-      # focus: resolution
+      # focus: label.resolution
       Result.new(
         reading: reading.content,
         resolution: label.resolution,

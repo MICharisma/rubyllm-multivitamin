@@ -78,7 +78,7 @@ module LuangPrabangBoatReceipt
     end
     CargoReceipt.reset_column_information
     # region: step
-    # focus: step
+    # focus: LandingKeeper.find(watch.id).step
     watch = LandingKeeper.create!
     watch.ask_later("Receive LP-86 at the Mekong steps: 18 sacks of rice.")
     watch.step

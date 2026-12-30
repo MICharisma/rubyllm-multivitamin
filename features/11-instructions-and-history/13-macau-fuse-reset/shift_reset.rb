@@ -88,7 +88,7 @@ module MacauFuseReset
         night: night.content,
         morning: morning.content,
         # region: roles
-        # focus: roles
+        # focus: chat.messages.map(&:role)
         roles_after_reset: roles_after_reset,
         roles: chat.messages.map(&:role),
         night_finish: night.finish_reason,

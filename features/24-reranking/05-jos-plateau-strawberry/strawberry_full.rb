@@ -34,13 +34,13 @@ module JosPlateauStrawberry
       )
       # endregion: rubyllm-rerank
       # region: first
-      # focus: first
+      # focus: ranked.results.first
       first = ranked.results.first
       # endregion: first
 
       Result.new(
         # region: model
-        # focus: model
+        # focus: ranked.model
         index: first.index,
         document: first.document,
         model: ranked.model,

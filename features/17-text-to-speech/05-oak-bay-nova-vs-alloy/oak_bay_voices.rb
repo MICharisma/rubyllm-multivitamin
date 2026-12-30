@@ -31,7 +31,7 @@ module OakBayNovaVsAlloy
         # endregion: rubyllm-speak
 
       # region: voice
-      # focus: voice
+      # focus: nova.voice
       Result.new(
         nova_voice: nova.voice,
         alloy_voice: alloy.voice,

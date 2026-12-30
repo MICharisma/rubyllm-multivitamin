@@ -75,7 +75,7 @@ module ColomboGemParcelSlug
       # endregion: modelnotfounderror
 
       # region: model-id
-      # focus: model_id
+      # focus: log.model_id
       assumed_model_id = log.model_id
       assumed_provider = log.provider
       assumed_class = log.model.class.name

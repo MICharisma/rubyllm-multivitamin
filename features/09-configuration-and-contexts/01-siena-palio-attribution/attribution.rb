@@ -65,7 +65,7 @@ module SienaPalioAttribution
       # endregion: ask
 
       # region: headers
-      # focus: headers
+      # focus: chat.headers
       Result.new(
         brief: brief.content,
         headers: chat.headers,

@@ -83,7 +83,7 @@ module DuckabushChoiceNoneThenAuto
 
       Result.new(
         # region: closed-roles
-        # focus: closed_roles
+        # focus: closed_roles: closed_roles
         closed_answer: closed.content,
         closed_roles: closed_roles,
         open_answer: opened.content,

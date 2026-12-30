@@ -23,7 +23,7 @@ module GhentBobbinLace
       file = RubyLLM.upload(LOT, provider: :openai, purpose: "batch")
       # endregion: rubyllm-upload
       # region: download
-      # focus: download
+      # focus: RubyLLM.download
       downloaded = RubyLLM.download(file.id, provider: :openai)
       # endregion: download
 

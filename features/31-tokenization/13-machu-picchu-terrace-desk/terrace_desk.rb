@@ -55,7 +55,7 @@ module MachuPicchuTerraceDesk
       end
         # endregion: ask-later
       # region: usage-entries
-      # focus: usage_entries
+      # focus: chat.usage_entries.length
       { admissions: admissions, briefs: briefs, roles: chat.messages.map(&:role),
         input_ceiling: INPUT_CEILING, usage_entries: chat.usage_entries.length }
       # endregion: usage-entries

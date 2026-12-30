@@ -61,7 +61,7 @@ module RotoruaHangiPit
 
       Result.new(
         # region: tokens
-        # focus: tokens
+        # focus: ranked.tokens.input
         index: winner.index,
         pit: pit.pit,
         kai: pit.kai,

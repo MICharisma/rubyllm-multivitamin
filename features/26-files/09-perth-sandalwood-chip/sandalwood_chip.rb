@@ -34,7 +34,7 @@ module PerthSandalwoodChip
       # endregion: filename
 
       # region: filename-3
-      # focus: filename
+      # focus: file.filename
       Result.new(
         file_id: file.id,
         filename: file.filename,

@@ -49,7 +49,7 @@ module NeahBayAgentMcp
     def self.conduct
       configure
       # region: chat
-      # focus: chat
+      # focus: PilotBoardingClerk.chat
       chat = PilotBoardingClerk.chat
       desk = chat.mcp.neah_bay_pilot_desk
       # endregion: chat

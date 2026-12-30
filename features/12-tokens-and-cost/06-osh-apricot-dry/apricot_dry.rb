@@ -59,7 +59,7 @@ module OshApricotDry
       Result.new(
         brief: brief.content,
         # region: cache-read
-        # focus: cache_read
+        # focus: brief.tokens.cache_read
         cache_read: brief.tokens.cache_read,
         cache_write: brief.tokens.cache_write,
         thinking_tokens: brief.tokens.thinking,

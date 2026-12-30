@@ -95,7 +95,7 @@ module AdmiraltyInletWatchCapstone
 
       Result.new(
         # region: parsed
-        # focus: parsed
+        # focus: opening.parsed
         parsed: opening.parsed,
         follow_up: follow_up.content,
         roles: agent.messages.map(&:role),

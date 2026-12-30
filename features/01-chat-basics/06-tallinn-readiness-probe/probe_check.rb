@@ -87,6 +87,7 @@ module TallinnReadinessProbe
       Result.new(
         mini: mini_reply.content,
         # region: returned-models
+        # focus: mini_reply.model
         mini_model_id: mini_reply.model,
         spare: spare_reply.content,
         spare_model_id: spare_reply.model,

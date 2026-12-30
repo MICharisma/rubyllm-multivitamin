@@ -58,7 +58,7 @@ module WindhoekHfSkip
       # endregion: chunk-content
 
       # region: parsed
-      # focus: parsed
+      # focus: answer.parsed
       Result.new(
         content: answer.content,
         parsed: answer.parsed,

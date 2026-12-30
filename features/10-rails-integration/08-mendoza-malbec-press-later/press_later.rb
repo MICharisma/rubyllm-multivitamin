@@ -72,7 +72,7 @@ module MendozaMalbecPressLater
       brief = log.complete
       # endregion: complete
       # region: count
-      # focus: count
+      # focus: log.press_entries.count
       Result.new(
         brief: brief.content,
         count_after_later: count_after_later,

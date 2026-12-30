@@ -54,7 +54,7 @@ module SalvadorAcarajeStall
 
       Result.new(
         # region: index
-        # focus: index
+        # focus: winner.index
         index: winner.index,
         brief: message.content,
         roles: chat.messages.map(&:role)

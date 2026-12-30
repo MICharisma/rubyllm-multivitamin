@@ -54,14 +54,14 @@ module CordobaGuadameciLeather
       # endregion: ask
       Result.new(
         # region: signature
-        # focus: signature
+        # focus: opening.thinking&.signature
         opening: opening.content,
         follow_up: follow_up.content,
         opening_thinking: opening.thinking&.text,
         opening_signature: opening.thinking&.signature,
         # endregion: signature
         # region: tokens
-        # focus: tokens
+        # focus: opening.tokens.thinking
         opening_tokens: opening.tokens.thinking,
         follow_tokens: follow_up.tokens.thinking,
         roles: chat.messages.map(&:role)

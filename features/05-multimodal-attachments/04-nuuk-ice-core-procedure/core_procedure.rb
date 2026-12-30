@@ -47,7 +47,7 @@ module NuukIceCoreProcedure
       # endregion: attachments
 
       # region: byte-size
-      # focus: byte_size
+      # focus: attachment.byte_size
       Result.new(
         card: card.content,
         byte_size: attachment.byte_size,

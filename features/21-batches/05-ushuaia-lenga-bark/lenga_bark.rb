@@ -31,7 +31,7 @@ module UshuaiaLengaBark
       # endregion: rubyllm-batch
       Result.new(
         # region: results
-        # focus: results
+        # focus: batch.results
         batch_id: batch.id,
         status: batch.status,
         request_count: batch.requests.size,

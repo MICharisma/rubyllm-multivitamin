@@ -88,7 +88,7 @@ module TahuyaTenStepBudget
       # endregion: times
 
       # region: count
-      # focus: count
+      # focus: chat.messages.count
       marks = SoundingPole.mark
       settled = chat.complete?
       tool_count = chat.messages.count { |message| message.role == :tool }

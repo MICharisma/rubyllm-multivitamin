@@ -66,7 +66,7 @@ module ViennaPitSheet
       # endregion: find
 
       # region: length
-      # focus: length
+      # focus: system_message.content.length
       Result.new(
         assignment: assignment.content,
         system_length: system_message.content.length,

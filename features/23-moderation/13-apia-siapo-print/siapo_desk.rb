@@ -50,7 +50,7 @@ module ApiaSiapoPrint
       result = Result.new(outer_flagged: moderation.flagged?, flags: flags, roles: [])
     # endregion: map
       # region: index
-      # focus: index
+      # focus: flags.index
       index = flags.index(false)
       return result unless index
       # endregion: index

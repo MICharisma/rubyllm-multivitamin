@@ -33,7 +33,7 @@ module RapaNuiMoaiSurvey
     estimate = chat.count_tokens
     # endregion: count-tokens
     # region: attachments
-    # focus: attachments
+    # focus: chat.messages.last.attachments
     { estimate: estimate, roles: chat.messages.map(&:role), complete: chat.complete?,
       attachments: chat.messages.last.attachments.map(&:filename) }
     # endregion: attachments

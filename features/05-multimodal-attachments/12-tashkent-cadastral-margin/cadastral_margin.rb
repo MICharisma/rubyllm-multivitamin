@@ -46,7 +46,7 @@ module TashkentCadastralMargin
       # endregion: ask
 
       # region: mime-type
-      # focus: mime_type
+      # focus: scan.mime_type
       Result.new(
         notice: notice.content,
         mime_type: scan.mime_type,

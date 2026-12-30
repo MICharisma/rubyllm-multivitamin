@@ -46,7 +46,7 @@ module AbidjanCacaoLot
       # endregion: dimensions
 
       # region: length
-      # focus: length
+      # focus: archive.vectors.length
       Result.new(
         archive_length: archive.vectors.length,
         pocket_length: pocket.vectors.length,

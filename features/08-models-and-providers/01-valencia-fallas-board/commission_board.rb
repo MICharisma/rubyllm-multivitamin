@@ -32,7 +32,7 @@ module ValenciaFallas
       configure
 
       # region: chat-models
-      # focus: chat_models
+      # focus: RubyLLM.models.chat_models
       chat_models = RubyLLM.models.chat_models
       # endregion: chat-models
       # region: by-provider

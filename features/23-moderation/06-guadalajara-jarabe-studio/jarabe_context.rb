@@ -42,7 +42,7 @@ module GuadalajaraJarabeStudio
 
       Result.new(
         # region: model
-        # focus: model
+        # focus: moderation.model
         flagged: moderation.flagged?,
         model: moderation.model,
         global_default: global_default

@@ -64,7 +64,7 @@ module EvoraCorkPlank
 
       Result.new(
         # region: thinking-signature
-        # focus: thinking_signature
+        # focus: assistant.thinking_signature
         brief: brief.content,
         thinking_text: assistant.thinking_text,
         thinking_signature: assistant.thinking_signature,
@@ -72,7 +72,7 @@ module EvoraCorkPlank
         reloaded_signature: reloaded_assistant.thinking_signature,
         # endregion: thinking-signature
         # region: count
-        # focus: count
+        # focus: log.cork_entries.where(role: "assistant").count
         assistant_count: log.cork_entries.where(role: "assistant").count
       )
         # endregion: count

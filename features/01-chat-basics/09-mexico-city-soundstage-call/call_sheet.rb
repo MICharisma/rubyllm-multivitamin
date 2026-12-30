@@ -75,6 +75,7 @@ module MexicoCitySoundstage
         patio_on_the_same_chat: patio_same.content,
         patio_on_a_fresh_chat: patio_fresh.content,
         # region: compare-transcripts
+        # focus: reused.messages.any?
         reused_roles: reused.messages.map(&:role),
         fresh_roles: fresh.messages.map(&:role),
         fresh_user_text: fresh.messages.find { |message| message.role == :user }.content,

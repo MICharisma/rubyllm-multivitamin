@@ -13,7 +13,7 @@
       ]
     },
     {
-      "label": "Send the invoice once and ask a follow-up about metres",
+      "label": "Ask for metres on the same chat without attaching the invoice again",
       "api": "ask",
       "regions": [
         {
@@ -27,8 +27,8 @@
       ]
     },
     {
-      "label": "Recover the invoice from the first user turn",
-      "api": "attachments",
+      "label": "Keep one attachment list per user turn, including the empty list",
+      "api": "filter_map",
       "regions": [
         {
           "name": "attachments",
@@ -41,15 +41,29 @@
       ]
     },
     {
-      "label": "Compare the counts and original invoice size",
-      "api": "byte_size",
+      "label": "Count one attachment, then zero, while keeping the original byte size",
+      "api": "map",
       "regions": [
         {
-          "name": "byte-size",
+          "name": "count-per-turn",
           "role": "primary"
         },
         {
           "name": "attachments",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that both requests still carry the PDF bytes",
+      "api": "assert_includes",
+      "regions": [
+        {
+          "name": "pina_invoice_test.rb#repeated-data",
+          "role": "primary"
+        },
+        {
+          "name": "count-per-turn",
           "role": "setup"
         }
       ]

@@ -41,7 +41,7 @@ module YogyakartaWayangKulit
         # endregion: ask
         Result.new(
           # region: first
-          # focus: first
+          # focus: agent.messages.first.role
           brief: brief.content,
           roles: agent.messages.map(&:role),
           first_role: agent.messages.first.role,

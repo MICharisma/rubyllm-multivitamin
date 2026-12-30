@@ -40,7 +40,7 @@ module SaltaEmpanadaPress
       brief = chat.ask(QUESTION, with: file)
       # endregion: ask
       # region: download
-      # focus: download
+      # focus: RubyLLM.download
       download_error = nil
       begin
         RubyLLM.download(file.id, provider: :openai)
@@ -51,7 +51,7 @@ module SaltaEmpanadaPress
 
       Result.new(
         # region: download-error
-        # focus: download_error
+        # focus: download_error: download_error
         file_id: file.id,
         found_id: found.id,
         brief: brief.content,

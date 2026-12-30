@@ -59,7 +59,7 @@ module LagoonPointFileSearch
         # endregion: badrequesterror
 
       # region: upload
-      # focus: upload
+      # focus: RubyLLM.upload
       uploaded = RubyLLM.upload(
         CARD,
         provider: :openai,
@@ -82,7 +82,7 @@ module LagoonPointFileSearch
         missing_ids_error: missing&.message,
         brief: brief.content,
         # region: source-id
-        # focus: source_id
+        # focus: brief.citations.map(&:source_id)
         citation_titles: brief.citations.map(&:title),
         citation_source_ids: brief.citations.map(&:source_id),
         call_types: brief.server_tool_calls.map(&:type),

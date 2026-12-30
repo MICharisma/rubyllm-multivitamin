@@ -36,7 +36,7 @@ module PortLouisSegaTokens
         index: ranked.results.first.index,
         # endregion: first
         # region: tokens
-        # focus: tokens
+        # focus: ranked.tokens.input
         input_tokens: ranked.tokens.input,
         cost: ranked.cost.total,
         model: ranked.model

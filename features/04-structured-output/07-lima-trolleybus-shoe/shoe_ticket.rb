@@ -68,7 +68,7 @@ module LimaTrolleybusShoe
       # endregion: with-schema
 
       # region: parsed
-      # focus: parsed
+      # focus: answer.parsed
       Result.new(
         parsed: answer.parsed,
         roles: chat.messages.map(&:role),

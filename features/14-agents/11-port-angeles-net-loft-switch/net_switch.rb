@@ -66,7 +66,7 @@ module PortAngelesNetLoftSwitch
         opening: opening.content,
         follow_up: follow_up.content,
         # region: model
-        # focus: model
+        # focus: opening.model
         opening_model: opening.model,
         follow_up_model: follow_up.model,
         switched_chat_model: agent.model.id,

@@ -112,7 +112,7 @@ module AlexandriaPapyrusReject
       # endregion: with-schema
 
       # region: parsed
-      # focus: parsed
+      # focus: answer.parsed
       Result.new(
         rejection_class: rejection&.class,
         rejection_message: rejection&.message,

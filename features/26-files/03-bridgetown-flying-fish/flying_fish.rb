@@ -29,7 +29,7 @@ module BridgetownFlyingFish
 
       Result.new(
         # region: expires-at
-        # focus: expires_at
+        # focus: file.expires_at
         file_id: file.id,
         expires_at: file.expires_at,
         purpose: file.purpose

@@ -41,7 +41,7 @@ module IndianIslandSpeakers
       # endregion: filter-map
 
       # region: segments
-      # focus: segments
+      # focus: tape.segments
       Result.new(text: tape.text, model: tape.model, segments: tape.segments, speakers: speakers)
       # endregion: segments
     end

@@ -36,7 +36,7 @@ module CuencaToquillaHat
 
       Result.new(
         # region: score
-        # focus: score
+        # focus: first.score
         index: first.index,
         document: first.document,
         score: first.score

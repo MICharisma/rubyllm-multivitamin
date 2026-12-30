@@ -67,7 +67,7 @@ module LahoreTruckArtClerk
       Result.new(
         brief: brief.content,
         # region: price
-        # focus: price
+        # focus: unlisted.price
         live_cost: brief.cost.total,
         live_reported: brief.tokens.reported_cost,
         unlisted_id: unlisted.id,

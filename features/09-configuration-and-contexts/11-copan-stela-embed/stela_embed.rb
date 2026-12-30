@@ -49,7 +49,7 @@ module CopanStelaEmbed
       # endregion: default-embedding-model
 
       # region: embed
-      # focus: embed
+      # focus: park.embed
       context_embedding = park.embed(NOTICE, **ConfigurationPaidOpenrouter.embed_args)
       # endregion: embed
       # region: rubyllm-embed

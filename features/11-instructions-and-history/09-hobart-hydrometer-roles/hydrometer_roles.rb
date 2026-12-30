@@ -64,7 +64,7 @@ module HobartHydrometerRoles
         user_content: user.content,
         # endregion: map
         # region: content
-        # focus: content
+        # focus: assistant.content
         assistant_content: assistant.content,
         assistant_role: assistant.role
       )

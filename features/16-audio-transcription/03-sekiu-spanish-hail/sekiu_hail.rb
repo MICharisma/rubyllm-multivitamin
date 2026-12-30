@@ -31,7 +31,7 @@ module SekiuSpanishHail
       # endregion: language
 
       # region: language-3
-      # focus: language
+      # focus: tape.language
       Result.new(text: tape.text, language: tape.language, model: tape.model)
       # endregion: language-3
     end

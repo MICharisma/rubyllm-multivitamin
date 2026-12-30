@@ -88,7 +88,7 @@ module MarrowstoneSearchResults
         brief: brief.content,
         tool_content: tool_message&.content,
         # region: citations
-        # focus: citations
+        # focus: brief.citations
         parsed_titles: parsed&.results&.map { |entry| entry[:title] } || [],
         citations: brief.citations,
         roles: chat.messages.map(&:role),

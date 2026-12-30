@@ -51,7 +51,7 @@ module NairobiTicket
       Result.new(
         bare_id: bare.id,
         # region: provider
-        # focus: provider
+        # focus: bare.provider
         bare_provider: bare.provider,
         openai_id: openai.id,
         openai_provider: openai.provider,

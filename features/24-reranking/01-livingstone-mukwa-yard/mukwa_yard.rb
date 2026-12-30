@@ -33,13 +33,13 @@ module LivingstoneMukwaYard
       ranked = RubyLLM.rerank(QUERY, DOCUMENTS, **Multivitamin::Models.rerank)
       # endregion: rubyllm-rerank
       # region: first
-      # focus: first
+      # focus: ranked.results.first
       first = ranked.results.first
       # endregion: first
 
       Result.new(
         # region: score
-        # focus: score
+        # focus: first.score
         index: first.index,
         document: first.document,
         score: first.score,

@@ -38,7 +38,7 @@ module BandungBatikStamp
         # endregion: promptnotfounderror
       Result.new(
         # region: superclass
-        # focus: superclass
+        # focus: error&.class&.superclass&.name
         error: error,
         message: error&.message,
         superclass: error&.class&.superclass&.name,

@@ -24,7 +24,7 @@ module ValparaisoFunicular
       found = RubyLLM::UploadedFile.find(file.id, provider: :openai)
       # endregion: uploadedfile-find
       # region: download
-      # focus: download
+      # focus: RubyLLM.download
       download_error = nil
       begin
         RubyLLM.download(file.id, provider: :openai)
@@ -35,7 +35,7 @@ module ValparaisoFunicular
 
       Result.new(
         # region: purpose
-        # focus: purpose
+        # focus: found.purpose
         file_id: file.id,
         found_filename: found.filename,
         same_id: found.id == file.id,

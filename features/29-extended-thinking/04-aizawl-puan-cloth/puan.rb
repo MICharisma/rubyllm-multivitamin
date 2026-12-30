@@ -36,7 +36,7 @@ module AizawlPuanCloth
       # endregion: ask
       Result.new(
         # region: signature
-        # focus: signature
+        # focus: brief.thinking&.signature
         brief: brief.content,
         thinking_text: brief.thinking&.text,
         signature: brief.thinking&.signature,

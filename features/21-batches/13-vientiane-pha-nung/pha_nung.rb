@@ -61,7 +61,7 @@ module VientianePhaNung
       # endregion: refresh
       Result.new(
         # region: statuses
-        # focus: statuses
+        # focus: submitted.statuses
         submitted_id: submitted.id,
         found_id: found.id,
         status: submitted.status,

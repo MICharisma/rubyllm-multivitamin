@@ -41,7 +41,7 @@ module KalaPointSpeedInstructions
 
       Result.new(
         # region: format
-        # focus: format
+        # focus: speech.format
         model: speech.model,
         voice: speech.voice,
         format: speech.format

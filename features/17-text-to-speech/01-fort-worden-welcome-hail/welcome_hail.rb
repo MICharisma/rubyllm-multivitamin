@@ -29,7 +29,7 @@ module FortWordenWelcomeHail
       # endregion: rubyllm-speak
 
       # region: mime-type
-      # focus: mime_type
+      # focus: speech.mime_type
       Result.new(
         speech: speech,
         model: speech.model,

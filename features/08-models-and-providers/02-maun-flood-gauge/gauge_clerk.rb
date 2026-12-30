@@ -43,7 +43,7 @@ module MaunFloodGauge
       Result.new(
         id: model.id,
         # region: context-window
-        # focus: context_window
+        # focus: model.context_window
         name: model.name,
         provider: model.provider,
         family: model.family,
@@ -58,7 +58,7 @@ module MaunFloodGauge
         structured_output: model.supports?(:structured_output),
         # endregion: supports
         # region: price
-        # focus: price
+        # focus: model.price
         input_price: model.price(:input),
         output_price: model.price(:output)
       )

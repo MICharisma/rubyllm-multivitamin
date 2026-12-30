@@ -41,7 +41,7 @@ module TimbuktuSaltLedger
 
       Result.new(
         # region: purpose
-        # focus: purpose
+        # focus: file.purpose
         file_id: file.id,
         filename: file.filename,
         purpose: file.purpose,

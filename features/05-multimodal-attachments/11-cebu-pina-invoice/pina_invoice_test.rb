@@ -21,12 +21,15 @@ class PinaInvoiceTest < Minitest::Test
     assert_equal :stop, result.finish
     assert_operator result.cost, :>, 0
 
+    # region: repeated-data
+    # focus: "file_data":"data:application/pdf;base64,
     bodies = request_bodies
     assert_equal 2, bodies.length
     bodies.each do |body|
       assert_includes body, '"file_data":"data:application/pdf;base64,'
       refute_includes body, "file_id"
     end
+    # endregion: repeated-data
     assert_operator bodies.fetch(1).bytesize, :>, bodies.fetch(0).bytesize
     assert_equal ["https://api.openai.com/v1/responses", "https://api.openai.com/v1/responses"], request_uris
   end

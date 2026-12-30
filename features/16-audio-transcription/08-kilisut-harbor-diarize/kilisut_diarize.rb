@@ -31,7 +31,7 @@ module KilisutHarborDiarize
       # endregion: rubyllm-transcribe
 
       # region: segments
-      # focus: segments
+      # focus: tape.segments
       Result.new(text: tape.text, model: tape.model, segments: tape.segments)
       # endregion: segments
     end

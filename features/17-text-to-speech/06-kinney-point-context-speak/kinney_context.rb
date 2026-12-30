@@ -41,7 +41,7 @@ module KinneyPointContextSpeak
       # endregion: speak
 
       # region: voice
-      # focus: voice
+      # focus: speech.voice
       Result.new(
         context_model: speech.model,
         context_voice: speech.voice,

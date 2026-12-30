@@ -59,7 +59,7 @@ module OmdurmanToubCloth
       # endregion: with-thinking-3
       Result.new(
         # region: signature
-        # focus: signature
+        # focus: opening.thinking&.signature
         opening: opening.content,
         follow_up: follow_up.content,
         opening_signature: opening.thinking&.signature,

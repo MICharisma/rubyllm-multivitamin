@@ -81,6 +81,7 @@ module BengaluruInverterBoard
         roles: chat.messages.map(&:role),
         # endregion: read-roles
         # region: read-usage
+        # focus: opening.cost.total
         opening_finish: opening.finish_reason,
         follow_up_finish: follow_up.finish_reason,
         opening_input_tokens: opening.tokens.input,
