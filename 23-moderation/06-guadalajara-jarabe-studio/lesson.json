@@ -1,0 +1,44 @@
+{
+  "title": "Guadalajara jarabe studio",
+  "source": "jarabe_context.rb",
+  "steps": [
+    {
+      "label": "Set the dance studio’s moderation default",
+      "api": "RubyLLM.context",
+      "regions": [
+        {
+          "name": "rubyllm-context",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Use it without a model argument",
+      "api": "moderate",
+      "regions": [
+        {
+          "name": "moderate",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-context",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the returned model with the global default",
+      "api": "model",
+      "regions": [
+        {
+          "name": "model",
+          "role": "primary"
+        },
+        {
+          "name": "moderate",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

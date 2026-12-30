@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "scald_and_vat.rb": {
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "startLine": 20,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 12,
+            "endLine": 20,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 43,
+          "endLine": 44,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 45,
+            "endLine": 44,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "chat-messages",
+          "startLine": 45,
+          "endLine": 45,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 13,
+            "endLine": 45,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 47,
+          "endLine": 50,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 47,
+            "endLine": 49,
+            "endColumn": 53
+          }
+        }
+      ]
+    }
+  }
+}

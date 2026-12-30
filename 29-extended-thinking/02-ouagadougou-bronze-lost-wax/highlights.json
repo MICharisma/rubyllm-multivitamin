@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "bronze.rb": {
+      "regions": [
+        {
+          "name": "with-thinking",
+          "startLine": 27,
+          "endLine": 28,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 33,
+            "endLine": 28,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 29,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 19,
+            "endLine": 30,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "thinking",
+          "startLine": 32,
+          "endLine": 36,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 8,
+            "endLine": 33,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

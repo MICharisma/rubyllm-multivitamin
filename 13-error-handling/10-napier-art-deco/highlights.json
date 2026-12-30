@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "cancelled_brief.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 47,
+          "endLine": 49,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 13,
+            "endLine": 47,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "cancel",
+          "startLine": 51,
+          "endLine": 53,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 15,
+            "endLine": 52,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "cancellederror",
+          "startLine": 54,
+          "endLine": 56,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 22,
+            "endLine": 54,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "is-a",
+          "startLine": 59,
+          "endLine": 62,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 28,
+            "endLine": 62,
+            "endColumn": 33
+          }
+        }
+      ]
+    }
+  }
+}

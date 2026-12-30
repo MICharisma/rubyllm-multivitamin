@@ -1,0 +1,58 @@
+{
+  "title": "Zomba exam-rubric drawer",
+  "source": "default_model.rb",
+  "steps": [
+    {
+      "label": "Set the exam drawer’s usual clerk",
+      "api": "default_model",
+      "regions": [
+        {
+          "name": "default-model",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Omit the model from the first request",
+      "api": "except",
+      "regions": [
+        {
+          "name": "except",
+          "role": "primary"
+        },
+        {
+          "name": "default-model",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Supply the named clerk on the second request",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "except",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the models that answered",
+      "api": "Message#model",
+      "regions": [
+        {
+          "name": "message-model",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

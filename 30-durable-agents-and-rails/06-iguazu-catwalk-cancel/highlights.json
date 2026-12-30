@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "catwalk_cancel.rb": {
+      "regions": [
+        {
+          "name": "complete",
+          "startLine": 38,
+          "endLine": 43,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 13,
+            "endLine": 40,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "cancel",
+          "startLine": 45,
+          "endLine": 49,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 32,
+            "endLine": 45,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "cancellederror",
+          "startLine": 50,
+          "endLine": 52,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 20,
+            "endLine": 50,
+            "endColumn": 34
+          }
+        }
+      ]
+    }
+  }
+}

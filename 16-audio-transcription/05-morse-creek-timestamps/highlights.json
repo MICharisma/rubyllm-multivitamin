@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "morse_timestamps.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-transcribe",
+          "startLine": 29,
+          "endLine": 31,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 13,
+            "endLine": 29,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "timestamps",
+          "startLine": 32,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 8,
+            "endLine": 32,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "duration",
+          "startLine": 36,
+          "endLine": 40,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 8,
+            "endLine": 38,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

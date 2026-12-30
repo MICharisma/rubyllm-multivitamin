@@ -1,0 +1,58 @@
+{
+  "title": "Kandy tea loft and factory lab",
+  "source": "tenant_models.rb",
+  "steps": [
+    {
+      "label": "Give the hook its own default clerk",
+      "api": "default_model",
+      "regions": [
+        {
+          "name": "default-model",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask the hook without naming a model",
+      "api": "except",
+      "regions": [
+        {
+          "name": "except",
+          "role": "primary"
+        },
+        {
+          "name": "default-model",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the lab question on a separate default",
+      "api": "default_model",
+      "regions": [
+        {
+          "name": "default-model-3",
+          "role": "primary"
+        },
+        {
+          "name": "except",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the answering IDs with both defaults and the global one",
+      "api": "Message#model",
+      "regions": [
+        {
+          "name": "message-model",
+          "role": "primary"
+        },
+        {
+          "name": "default-model-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

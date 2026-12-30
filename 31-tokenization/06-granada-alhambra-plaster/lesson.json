@@ -1,0 +1,58 @@
+{
+  "title": "Granada Alhambra plaster",
+  "source": "plaster_card.rb",
+  "steps": [
+    {
+      "label": "Define the nested plaster repair record",
+      "api": "object",
+      "regions": [
+        {
+          "name": "object",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Count the slip without a schema",
+      "api": "count_tokens",
+      "regions": [
+        {
+          "name": "count-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "object",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count again with the repair shape attached",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        },
+        {
+          "name": "count-tokens",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare estimates and inspect the history",
+      "api": "messages",
+      "regions": [
+        {
+          "name": "messages",
+          "role": "primary"
+        },
+        {
+          "name": "with-schema",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

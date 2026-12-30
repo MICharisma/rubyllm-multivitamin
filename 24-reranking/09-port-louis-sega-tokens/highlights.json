@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "sega_tokens.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-rerank",
+          "startLine": 28,
+          "endLine": 28,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 15,
+            "endLine": 28,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "first",
+          "startLine": 31,
+          "endLine": 31,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 30,
+            "endLine": 31,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "tokens",
+          "startLine": 32,
+          "endLine": 35,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 14,
+            "endLine": 32,
+            "endColumn": 20
+          }
+        }
+      ]
+    }
+  }
+}

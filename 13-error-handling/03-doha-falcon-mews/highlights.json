@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "rejected_key.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-chat",
+          "startLine": 50,
+          "endLine": 54,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 13,
+            "endLine": 50,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "rubyllm-error",
+          "startLine": 59,
+          "endLine": 63,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 13,
+            "endLine": 61,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "request-shape",
+          "startLine": 65,
+          "endLine": 71,
+          "focus": {
+            "startLine": 68,
+            "startColumn": 22,
+            "endLine": 68,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Chichicastenango huipil",
+  "source": "huipil.rb",
+  "steps": [
+    {
+      "label": "Hold the huipil lot constant",
+      "api": "in_root",
+      "regions": [
+        {
+          "name": "in-root",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the tone template the weaver’s name",
+      "api": "render_prompt",
+      "regions": [
+        {
+          "name": "render-prompt",
+          "role": "primary"
+        },
+        {
+          "name": "in-root",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Omit the optional local on the second pass",
+      "api": "render_prompt",
+      "regions": [
+        {
+          "name": "render-prompt-3",
+          "role": "primary"
+        },
+        {
+          "name": "in-root",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare both salutations",
+      "api": "Result.new",
+      "regions": [
+        {
+          "name": "result-new",
+          "role": "primary"
+        },
+        {
+          "name": "render-prompt-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

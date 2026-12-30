@@ -1,0 +1,54 @@
+{
+  "title": "Reykjavík heat cancel",
+  "source": "heat_cancel.rb",
+  "steps": [
+    {
+      "label": "Record a job’s identity and state",
+      "api": "SNAPSHOT",
+      "regions": [
+        {
+          "name": "snapshot",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Start the Reykjavík pipe archive search",
+      "api": "research_later",
+      "regions": [
+        {
+          "name": "research-later",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Compare snapshots on either side of cancellation",
+      "api": "cancel",
+      "regions": [
+        {
+          "name": "cancel",
+          "role": "primary"
+        },
+        {
+          "name": "research-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Catch an attempt to read the cancelled report",
+      "api": "RubyLLM::ResearchJob::Error",
+      "regions": [
+        {
+          "name": "rubyllm-researchjob-error",
+          "role": "primary"
+        },
+        {
+          "name": "cancel",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

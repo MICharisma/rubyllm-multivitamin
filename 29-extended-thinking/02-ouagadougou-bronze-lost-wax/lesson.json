@@ -1,0 +1,44 @@
+{
+  "title": "Ouagadougou bronze lost-wax",
+  "source": "bronze.rb",
+  "steps": [
+    {
+      "label": "Request low effort for the foundry card",
+      "api": "with_thinking",
+      "regions": [
+        {
+          "name": "with-thinking",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the bronze clerk’s response",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-thinking",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the resolved effort and optional summary",
+      "api": "thinking",
+      "regions": [
+        {
+          "name": "thinking",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

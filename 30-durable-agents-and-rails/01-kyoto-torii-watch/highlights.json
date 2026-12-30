@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "torii_watch.rb": {
+      "regions": [
+        {
+          "name": "step",
+          "startLine": 43,
+          "endLine": 49,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 12,
+            "endLine": 46,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "gatekeeper-create",
+          "startLine": 53,
+          "endLine": 53,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 15,
+            "endLine": 53,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "ask-later",
+          "startLine": 56,
+          "endLine": 58,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 13,
+            "endLine": 57,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "drain",
+          "startLine": 59,
+          "endLine": 62,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 35,
+            "endLine": 59,
+            "endColumn": 40
+          }
+        }
+      ]
+    }
+  }
+}

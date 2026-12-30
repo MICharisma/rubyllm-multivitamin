@@ -1,0 +1,58 @@
+{
+  "title": "Christchurch Alpine Fault warning",
+  "source": "fault_warning.rb",
+  "steps": [
+    {
+      "label": "Start a clock immune to wall-time changes",
+      "api": "CLOCK_MONOTONIC",
+      "regions": [
+        {
+          "name": "clock-monotonic",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Skip silence and all later speech for the timing sample",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "clock-monotonic",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Note the first spoken time and chunk index",
+      "api": "clock_gettime",
+      "regions": [
+        {
+          "name": "clock-gettime",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Mark completion separately from the first warning",
+      "api": "clock_gettime",
+      "regions": [
+        {
+          "name": "clock-gettime-4",
+          "role": "primary"
+        },
+        {
+          "name": "clock-monotonic",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

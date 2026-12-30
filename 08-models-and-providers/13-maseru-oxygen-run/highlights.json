@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "oxygen_question.rb": {
+      "regions": [
+        {
+          "name": "supports",
+          "startLine": 56,
+          "endLine": 58,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 14,
+            "endLine": 57,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "find",
+          "startLine": 59,
+          "endLine": 62,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 31,
+            "endLine": 60,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "rubyllm-chat",
+          "startLine": 64,
+          "endLine": 68,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 13,
+            "endLine": 64,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "metadata",
+          "startLine": 73,
+          "endLine": 75,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 36,
+            "endLine": 75,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "gara_cloth.rb": {
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "startLine": 71,
+          "endLine": 75,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 11,
+            "endLine": 72,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "message-tokens",
+          "startLine": 81,
+          "endLine": 83,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 22,
+            "endLine": 81,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "usage-entries",
+          "startLine": 84,
+          "endLine": 87,
+          "focus": {
+            "startLine": 87,
+            "startColumn": 23,
+            "endLine": 87,
+            "endColumn": 36
+          }
+        }
+      ]
+    }
+  }
+}

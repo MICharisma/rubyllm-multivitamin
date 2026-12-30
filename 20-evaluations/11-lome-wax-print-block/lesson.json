@@ -1,0 +1,44 @@
+{
+  "title": "Lomé wax-print progress callback",
+  "source": "wax_print_block.rb",
+  "steps": [
+    {
+      "label": "Set the east table’s block count",
+      "api": "heredoc",
+      "regions": [
+        {
+          "name": "heredoc",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request the wax printer’s reading",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "heredoc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record each case name as its trial finishes",
+      "api": "run",
+      "regions": [
+        {
+          "name": "run",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

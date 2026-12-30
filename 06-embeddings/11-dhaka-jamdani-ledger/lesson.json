@@ -1,0 +1,72 @@
+{
+  "title": "Dhaka jamdani ledger",
+  "source": "jamdani_ledger.rb",
+  "steps": [
+    {
+      "label": "Embed the loom notes together",
+      "api": "RubyLLM.embed",
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Store the model and vector width beside the rows",
+      "api": "each_with_index",
+      "regions": [
+        {
+          "name": "each-with-index",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-embed",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reload a serialized ledger",
+      "api": "JSON.parse",
+      "regions": [
+        {
+          "name": "json-parse",
+          "role": "primary"
+        },
+        {
+          "name": "each-with-index",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Search the reloaded notes with a fresh question",
+      "api": "rank",
+      "regions": [
+        {
+          "name": "rank",
+          "role": "primary"
+        },
+        {
+          "name": "json-parse",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reject a foreign model before embedding the question",
+      "api": "ArgumentError",
+      "regions": [
+        {
+          "name": "argumenterror",
+          "role": "primary"
+        },
+        {
+          "name": "rank",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Cartagena tinto stream usage",
+  "source": "tinto_stream.rb",
+  "steps": [
+    {
+      "label": "Log the tinto call as it arrives",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Store the counters and cost for each chunk",
+      "api": "Chunk#tokens",
+      "regions": [
+        {
+          "name": "chunk-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare those notes with the finished message",
+      "api": "Message#tokens",
+      "regions": [
+        {
+          "name": "message-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "chunk-tokens",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

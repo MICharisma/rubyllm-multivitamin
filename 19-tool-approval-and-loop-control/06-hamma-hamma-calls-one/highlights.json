@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "falls_gauge.rb": {
+      "regions": [
+        {
+          "name": "execute",
+          "startLine": 28,
+          "endLine": 28,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 8,
+            "endLine": 28,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "with-tool-options",
+          "startLine": 63,
+          "endLine": 64,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 55,
+            "endLine": 64,
+            "endColumn": 59
+          }
+        },
+        {
+          "name": "tool-call",
+          "startLine": 66,
+          "endLine": 67,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 45,
+            "endLine": 67,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "tool-calls",
+          "startLine": 70,
+          "endLine": 73,
+          "focus": {
+            "startLine": 70,
+            "startColumn": 43,
+            "endLine": 70,
+            "endColumn": 53
+          }
+        }
+      ]
+    }
+  }
+}

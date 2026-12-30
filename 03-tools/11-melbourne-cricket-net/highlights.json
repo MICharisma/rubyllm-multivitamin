@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "ball_stock.rb": {
+      "regions": [
+        {
+          "name": "parameter",
+          "startLine": 21,
+          "endLine": 24,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 4,
+            "endLine": 21,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "with-tools",
+          "startLine": 65,
+          "endLine": 65,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 11,
+            "endLine": 65,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "with-tool-options",
+          "startLine": 66,
+          "endLine": 68,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 37,
+            "endLine": 66,
+            "endColumn": 46
+          }
+        }
+      ]
+    }
+  }
+}

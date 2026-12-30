@@ -1,0 +1,58 @@
+{
+  "title": "Paramaribo pantry key copy",
+  "source": "key_copy.rb",
+  "steps": [
+    {
+      "label": "Take a local reference to the original key",
+      "api": "RubyLLM.config",
+      "regions": [
+        {
+          "name": "rubyllm-config",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Assign the spare only to the copy",
+      "api": "RubyLLM.context",
+      "regions": [
+        {
+          "name": "rubyllm-context",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-config",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask the working pantry to assign a shelf",
+      "api": "RubyLLM.context",
+      "regions": [
+        {
+          "name": "rubyllm-context-3",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-config",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check isolation without returning either key",
+      "api": "==",
+      "regions": [
+        {
+          "name": "expression",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-context-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

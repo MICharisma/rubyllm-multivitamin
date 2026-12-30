@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "gauge_clerk.rb": {
+      "regions": [
+        {
+          "name": "find",
+          "startLine": 38,
+          "endLine": 38,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 29,
+            "endLine": 38,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "context-window",
+          "startLine": 42,
+          "endLine": 47,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 8,
+            "endLine": 46,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "supports",
+          "startLine": 48,
+          "endLine": 50,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 32,
+            "endLine": 48,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "price",
+          "startLine": 51,
+          "endLine": 53,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 14,
+            "endLine": 51,
+            "endColumn": 19
+          }
+        }
+      ]
+    }
+  }
+}

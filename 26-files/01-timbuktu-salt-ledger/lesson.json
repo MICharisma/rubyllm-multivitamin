@@ -1,0 +1,44 @@
+{
+  "title": "Timbuktu salt ledger",
+  "source": "salt_ledger.rb",
+  "steps": [
+    {
+      "label": "Store the salt ledger as user data",
+      "api": "RubyLLM.upload",
+      "regions": [
+        {
+          "name": "rubyllm-upload",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Attach the uploaded record to the clerk’s question",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-upload",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the upload identity with the resulting brief",
+      "api": "purpose",
+      "regions": [
+        {
+          "name": "purpose",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

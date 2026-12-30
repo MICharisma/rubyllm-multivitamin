@@ -1,0 +1,40 @@
+{
+  "title": "Valparaíso funicular sources",
+  "source": "funicular_sources.rb",
+  "steps": [
+    {
+      "label": "Give citations a local title and URL format",
+      "api": "refine",
+      "regions": [
+        {
+          "name": "refine",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Separate the lift’s history from its operating status",
+      "api": "research",
+      "regions": [
+        {
+          "name": "research",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep every label attached to a shared URL",
+      "api": "each_with_object",
+      "regions": [
+        {
+          "name": "each-with-object",
+          "role": "primary"
+        },
+        {
+          "name": "research",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

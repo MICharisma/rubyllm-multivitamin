@@ -1,0 +1,58 @@
+{
+  "title": "Gyumri khachkar carving",
+  "source": "khachkar.rb",
+  "steps": [
+    {
+      "label": "Read a separate template for the standing instructions",
+      "api": "render_prompt",
+      "regions": [
+        {
+          "name": "render-prompt",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Supply Aram’s lot to the question template",
+      "api": "render_prompt",
+      "regions": [
+        {
+          "name": "render-prompt-2",
+          "role": "primary"
+        },
+        {
+          "name": "render-prompt",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send each rendering in its own role",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "render-prompt-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the exact question for checking",
+      "api": "Result.new",
+      "regions": [
+        {
+          "name": "result-new",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

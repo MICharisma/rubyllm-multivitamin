@@ -1,0 +1,58 @@
+{
+  "title": "Kutaisi qvevri clay",
+  "source": "qvevri_clay.rb",
+  "steps": [
+    {
+      "label": "Give both questions a common work order",
+      "api": "CACHE_KEY",
+      "regions": [
+        {
+          "name": "cache-key",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Apply the pottery desk’s cache key",
+      "api": "with_caching",
+      "regions": [
+        {
+          "name": "with-caching",
+          "role": "primary"
+        },
+        {
+          "name": "cache-key",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask about sealing and mixing in sequence",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "with-caching",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare follow-up counters with the turn history",
+      "api": "cache_read",
+      "regions": [
+        {
+          "name": "cache-read",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

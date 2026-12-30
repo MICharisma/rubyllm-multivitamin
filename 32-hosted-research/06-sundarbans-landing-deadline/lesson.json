@@ -1,0 +1,58 @@
+{
+  "title": "Sundarbans landing deadline",
+  "source": "landing_deadline.rb",
+  "steps": [
+    {
+      "label": "Commission a landing study before the tide changes",
+      "api": "research_later",
+      "regions": [
+        {
+          "name": "research-later",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Limit how long the desk stays on the line",
+      "api": "wait",
+      "regions": [
+        {
+          "name": "wait",
+          "role": "primary"
+        },
+        {
+          "name": "research-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Save the unfinished job when time runs out",
+      "api": "TimeoutError",
+      "regions": [
+        {
+          "name": "timeouterror",
+          "role": "primary"
+        },
+        {
+          "name": "wait",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Resume the same study with a longer deadline",
+      "api": "wait",
+      "regions": [
+        {
+          "name": "wait-4",
+          "role": "primary"
+        },
+        {
+          "name": "research-later",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

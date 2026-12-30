@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "fado_append.rb": {
+      "regions": [
+        {
+          "name": "with-instructions",
+          "startLine": 54,
+          "endLine": 54,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 11,
+            "endLine": 54,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "with-instructions-2",
+          "startLine": 55,
+          "endLine": 55,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 44,
+            "endLine": 55,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 56,
+          "endLine": 57,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 19,
+            "endLine": 57,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "filter-map",
+          "startLine": 61,
+          "endLine": 62,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 36,
+            "endLine": 62,
+            "endColumn": 46
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "river_gauge.rb": {
+      "regions": [
+        {
+          "name": "ask-later",
+          "startLine": 70,
+          "endLine": 73,
+          "focus": {
+            "startLine": 73,
+            "startColumn": 11,
+            "endLine": 73,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "generate",
+          "startLine": 74,
+          "endLine": 75,
+          "focus": {
+            "startLine": 74,
+            "startColumn": 11,
+            "endLine": 74,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "run-tools",
+          "startLine": 76,
+          "endLine": 76,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 11,
+            "endLine": 76,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "reverse-each",
+          "startLine": 79,
+          "endLine": 83,
+          "focus": {
+            "startLine": 82,
+            "startColumn": 28,
+            "endLine": 82,
+            "endColumn": 40
+          }
+        }
+      ]
+    }
+  }
+}

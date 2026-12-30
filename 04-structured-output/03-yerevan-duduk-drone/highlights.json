@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "drone_pattern.rb": {
+      "regions": [
+        {
+          "name": "enum",
+          "startLine": 21,
+          "endLine": 24,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 11,
+            "endLine": 22,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "choice",
+          "startLine": 32,
+          "endLine": 36,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 4,
+            "endLine": 32,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "with-schema",
+          "startLine": 66,
+          "endLine": 67,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 11,
+            "endLine": 66,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "judge",
+          "startLine": 69,
+          "endLine": 70,
+          "focus": {
+            "startLine": 69,
+            "startColumn": 29,
+            "endLine": 69,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "probabilities",
+          "startLine": 72,
+          "endLine": 75,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 8,
+            "endLine": 75,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

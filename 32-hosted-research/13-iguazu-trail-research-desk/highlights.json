@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "trail_desk.rb": {
+      "regions": [
+        {
+          "name": "study-new",
+          "startLine": 12,
+          "endLine": 19,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "research-later",
+          "startLine": 25,
+          "endLine": 29,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 17,
+            "endLine": 27,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "zip",
+          "startLine": 30,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 36,
+            "endLine": 30,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "group-by",
+          "startLine": 31,
+          "endLine": 33,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 53,
+            "endLine": 31,
+            "endColumn": 61
+          }
+        },
+        {
+          "name": "job-wait",
+          "startLine": 36,
+          "endLine": 41,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 6,
+            "endLine": 37,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

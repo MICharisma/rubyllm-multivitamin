@@ -1,0 +1,58 @@
+{
+  "title": "Toledo damascene-wire tool",
+  "source": "damascene_wire.rb",
+  "steps": [
+    {
+      "label": "Give the grader a posted wire card to consult",
+      "api": "execute",
+      "regions": [
+        {
+          "name": "execute",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Locate the wire-count evaluation",
+      "api": "dataset",
+      "regions": [
+        {
+          "name": "dataset",
+          "role": "primary"
+        },
+        {
+          "name": "execute",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Set up the case chat",
+      "api": "perform",
+      "regions": [
+        {
+          "name": "perform",
+          "role": "primary"
+        },
+        {
+          "name": "dataset",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Require the wire lookup before answering",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "perform",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

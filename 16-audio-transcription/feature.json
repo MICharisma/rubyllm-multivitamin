@@ -1,0 +1,31 @@
+{
+  "feature": "audio-transcription",
+  "title": "Audio transcription",
+  "covers": [
+    "File.expand_path",
+    "RubyLLM.transcribe",
+    "class",
+    "RubyLLM.context",
+    "transcribe",
+    "default_transcription_model",
+    "language",
+    "VOCABULARY",
+    "prompt",
+    "Transcription#text",
+    "timestamps",
+    "duration",
+    "format",
+    "text",
+    "delta?",
+    "filter_map",
+    "segments",
+    "each",
+    "Hash",
+    "speaker_references",
+    "empty?",
+    "cost",
+    "with_instructions",
+    "ask",
+    "content"
+  ]
+}

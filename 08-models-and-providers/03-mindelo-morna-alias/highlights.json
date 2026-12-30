@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "morna_alias.rb": {
+      "regions": [
+        {
+          "name": "find",
+          "startLine": 38,
+          "endLine": 38,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 28,
+            "endLine": 38,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "find-2",
+          "startLine": 39,
+          "endLine": 40,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 45,
+            "endLine": 39,
+            "endColumn": 54
+          }
+        },
+        {
+          "name": "provider",
+          "startLine": 42,
+          "endLine": 50,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 13,
+            "endLine": 44,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

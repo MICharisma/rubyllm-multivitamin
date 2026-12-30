@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "cistern_board.rb": {
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "startLine": 16,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 12,
+            "endLine": 16,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 35,
+          "endLine": 36,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 39,
+            "endLine": 36,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "message-tokens",
+          "startLine": 38,
+          "endLine": 43,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 22,
+            "endLine": 42,
+            "endColumn": 34
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "icon_price.rb": {
+      "regions": [
+        {
+          "name": "image-models",
+          "startLine": 36,
+          "endLine": 37,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 30,
+            "endLine": 36,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "find",
+          "startLine": 38,
+          "endLine": 38,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 29,
+            "endLine": 38,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "price",
+          "startLine": 40,
+          "endLine": 47,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 20,
+            "endLine": 43,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "price-4",
+          "startLine": 56,
+          "endLine": 60,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 27,
+            "endLine": 56,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

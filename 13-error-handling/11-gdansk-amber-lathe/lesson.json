@@ -1,0 +1,72 @@
+{
+  "title": "Gdansk amber lathe",
+  "source": "amber_retries.rb",
+  "steps": [
+    {
+      "label": "Point one context at a temporary local port",
+      "api": "with_timeout_server",
+      "regions": [
+        {
+          "name": "with-timeout-server",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Set two retries with deterministic delays",
+      "api": "max_retries",
+      "regions": [
+        {
+          "name": "max-retries",
+          "role": "primary"
+        },
+        {
+          "name": "with-timeout-server",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try to read the spindle card",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "max-retries",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Rescue the transport timeout specifically",
+      "api": "TimeoutError",
+      "regions": [
+        {
+          "name": "timeouterror",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count the first request and both repeats",
+      "api": "hits",
+      "regions": [
+        {
+          "name": "hits",
+          "role": "primary"
+        },
+        {
+          "name": "timeouterror",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

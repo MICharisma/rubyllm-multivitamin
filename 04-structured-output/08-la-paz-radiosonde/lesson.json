@@ -1,0 +1,68 @@
+{
+  "title": "La Paz radiosonde clipboard",
+  "source": "balloon_round.rb",
+  "steps": [
+    {
+      "label": "Keep wind speed integral beside two decimal readings",
+      "api": "integer",
+      "regions": [
+        {
+          "name": "integer",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Order launch conditions from calm to too rough",
+      "api": "score",
+      "regions": [
+        {
+          "name": "score",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read instruments from the clipboard",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        },
+        {
+          "name": "integer",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask for a separate launch assessment",
+      "api": "judge",
+      "regions": [
+        {
+          "name": "judge",
+          "role": "primary"
+        },
+        {
+          "name": "score",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the score, level names and confidence",
+      "api": "levels",
+      "regions": [
+        {
+          "name": "levels",
+          "role": "primary"
+        },
+        {
+          "name": "judge",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

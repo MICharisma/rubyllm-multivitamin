@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "oil_core.rb": {
+      "regions": [
+        {
+          "name": "with-caching",
+          "startLine": 33,
+          "endLine": 33,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 11,
+            "endLine": 33,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "cache-until-here",
+          "startLine": 34,
+          "endLine": 34,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 43,
+            "endLine": 34,
+            "endColumn": 59
+          }
+        },
+        {
+          "name": "badrequesterror",
+          "startLine": 37,
+          "endLine": 42,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 22,
+            "endLine": 40,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "result-new",
+          "startLine": 44,
+          "endLine": 44,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 6,
+            "endLine": 44,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

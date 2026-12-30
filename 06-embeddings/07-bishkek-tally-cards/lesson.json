@@ -1,0 +1,44 @@
+{
+  "title": "Bishkek precinct tally cards",
+  "source": "tally_cards.rb",
+  "steps": [
+    {
+      "label": "Send one blank card",
+      "api": "RubyLLM.embed",
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Handle a stack containing no cards",
+      "api": "BadRequestError",
+      "regions": [
+        {
+          "name": "badrequesterror",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-embed",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the blank vector with the empty-stack error",
+      "api": "all?",
+      "regions": [
+        {
+          "name": "all",
+          "role": "primary"
+        },
+        {
+          "name": "badrequesterror",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

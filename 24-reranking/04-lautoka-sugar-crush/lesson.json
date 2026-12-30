@@ -1,0 +1,44 @@
+{
+  "title": "Lautoka sugar crush",
+  "source": "sugar_crush.rb",
+  "steps": [
+    {
+      "label": "Set the sugar mill question beside its cards",
+      "api": "RubyLLM.rerank",
+      "regions": [
+        {
+          "name": "rubyllm-rerank",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Route through OpenRouter with the specified model",
+      "api": "assume_model_exists",
+      "regions": [
+        {
+          "name": "assume-model-exists",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-rerank",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Retrieve the leading crush card and model",
+      "api": "first",
+      "regions": [
+        {
+          "name": "first",
+          "role": "primary"
+        },
+        {
+          "name": "assume-model-exists",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

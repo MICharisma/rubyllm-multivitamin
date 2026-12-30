@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "shift_reset.rb": {
+      "regions": [
+        {
+          "name": "with-instructions",
+          "startLine": 66,
+          "endLine": 68,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 11,
+            "endLine": 66,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "messages",
+          "startLine": 70,
+          "endLine": 70,
+          "focus": {
+            "startLine": 70,
+            "startColumn": 11,
+            "endLine": 70,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "with-instructions-3",
+          "startLine": 71,
+          "endLine": 72,
+          "focus": {
+            "startLine": 71,
+            "startColumn": 11,
+            "endLine": 71,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 73,
+          "endLine": 73,
+          "focus": {
+            "startLine": 73,
+            "startColumn": 21,
+            "endLine": 73,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "roles",
+          "startLine": 78,
+          "endLine": 82,
+          "focus": {
+            "startLine": 78,
+            "startColumn": 8,
+            "endLine": 78,
+            "endColumn": 13
+          }
+        }
+      ]
+    }
+  }
+}

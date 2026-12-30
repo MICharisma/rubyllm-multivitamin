@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "cape_george_answer.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 29,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 20,
+            "endLine": 32,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "rubyllm-speak",
+          "startLine": 33,
+          "endLine": 33,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 29,
+            "endLine": 33,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "to-blob",
+          "startLine": 35,
+          "endLine": 40,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 29,
+            "endLine": 39,
+            "endColumn": 36
+          }
+        }
+      ]
+    }
+  }
+}

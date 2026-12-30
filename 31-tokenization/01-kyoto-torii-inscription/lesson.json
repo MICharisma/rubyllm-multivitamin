@@ -1,0 +1,58 @@
+{
+  "title": "Kyoto torii inscription",
+  "source": "torii_inscription.rb",
+  "steps": [
+    {
+      "label": "Combine Japanese and Latin text on Akiko’s label",
+      "api": "inscription",
+      "regions": [
+        {
+          "name": "inscription",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Obtain token IDs for the inscription",
+      "api": "RubyLLM.tokenize",
+      "regions": [
+        {
+          "name": "rubyllm-tokenize",
+          "role": "primary"
+        },
+        {
+          "name": "inscription",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Attach the label allowance to the result",
+      "api": "Inscription.new",
+      "regions": [
+        {
+          "name": "inscription-new",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-tokenize",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check whether it fits and how much space remains",
+      "api": "remaining",
+      "regions": [
+        {
+          "name": "remaining",
+          "role": "primary"
+        },
+        {
+          "name": "inscription-new",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Canberra mint blank",
+  "source": "mint_blank.rb",
+  "steps": [
+    {
+      "label": "Set the mint’s window in seconds",
+      "api": "HOUR",
+      "regions": [
+        {
+          "name": "hour",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Store the blank card for one hour",
+      "api": "expires_in",
+      "regions": [
+        {
+          "name": "expires-in",
+          "role": "primary"
+        },
+        {
+          "name": "hour",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read both the deadline and the current state",
+      "api": "expired?",
+      "regions": [
+        {
+          "name": "expired",
+          "role": "primary"
+        },
+        {
+          "name": "expires-in",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Replay the card inside its original window",
+      "api": "Time.stub",
+      "regions": [
+        {
+          "name": "mint_blank_test.rb#time-stub",
+          "role": "primary"
+        },
+        {
+          "name": "expired",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the unexpired state at that instant",
+      "api": "refute",
+      "regions": [
+        {
+          "name": "mint_blank_test.rb#refute",
+          "role": "primary"
+        },
+        {
+          "name": "mint_blank_test.rb#time-stub",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

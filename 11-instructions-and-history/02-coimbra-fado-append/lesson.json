@@ -1,0 +1,58 @@
+{
+  "title": "Coimbra fado humidity rule appended",
+  "source": "fado_append.rb",
+  "steps": [
+    {
+      "label": "Post the hall card",
+      "api": "with_instructions",
+      "regions": [
+        {
+          "name": "with-instructions",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep the card and add the humidity rule",
+      "api": "with_instructions",
+      "regions": [
+        {
+          "name": "with-instructions-2",
+          "role": "primary"
+        },
+        {
+          "name": "with-instructions",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Request the instrument reading",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-instructions-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Collect only the system text from the transcript",
+      "api": "filter_map",
+      "regions": [
+        {
+          "name": "filter-map",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Shine Tidal tokens",
+  "source": "shine_tokens.rb",
+  "steps": [
+    {
+      "label": "Read the tide watch tape",
+      "api": "RubyLLM.transcribe",
+      "regions": [
+        {
+          "name": "rubyllm-transcribe",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Record the length in seconds",
+      "api": "duration",
+      "regions": [
+        {
+          "name": "duration",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-transcribe",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare it with input, output and cost",
+      "api": "cost",
+      "regions": [
+        {
+          "name": "cost",
+          "role": "primary"
+        },
+        {
+          "name": "duration",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

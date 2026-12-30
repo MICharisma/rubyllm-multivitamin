@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "retort_inputs.rb": {
+      "regions": [
+        {
+          "name": "inputs",
+          "startLine": 13,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "model",
+          "startLine": 17,
+          "endLine": 23,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 4,
+            "endLine": 17,
+            "endColumn": 9
+          }
+        },
+        {
+          "name": "instructions",
+          "startLine": 26,
+          "endLine": 33,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 4,
+            "endLine": 26,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "retort-new",
+          "startLine": 56,
+          "endLine": 58,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 15,
+            "endLine": 56,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

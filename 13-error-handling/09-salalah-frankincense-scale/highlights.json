@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "scale_error.rb": {
+      "regions": [
+        {
+          "name": "execute",
+          "startLine": 29,
+          "endLine": 31,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 8,
+            "endLine": 29,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "raise",
+          "startLine": 41,
+          "endLine": 43,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 6,
+            "endLine": 42,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "with-tools",
+          "startLine": 79,
+          "endLine": 82,
+          "focus": {
+            "startLine": 79,
+            "startColumn": 11,
+            "endLine": 79,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "rescue",
+          "startLine": 85,
+          "endLine": 92,
+          "focus": {
+            "startLine": 90,
+            "startColumn": 6,
+            "endLine": 90,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "is-a",
+          "startLine": 95,
+          "endLine": 99,
+          "focus": {
+            "startLine": 99,
+            "startColumn": 38,
+            "endLine": 99,
+            "endColumn": 43
+          }
+        }
+      ]
+    }
+  }
+}

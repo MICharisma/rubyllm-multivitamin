@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "lantern_watch.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-chat",
+          "startLine": 15,
+          "endLine": 19,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 14,
+            "endLine": 17,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "opentelemetry-enable",
+          "startLine": 22,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 17,
+            "endLine": 23,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 25,
+          "endLine": 25,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 8,
+            "endLine": 25,
+            "endColumn": 17
+          }
+        }
+      ]
+    },
+    "lantern_watch_test.rb": {
+      "regions": [
+        {
+          "name": "capture-spans",
+          "startLine": 15,
+          "endLine": 18,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 40,
+            "endLine": 15,
+            "endColumn": 53
+          }
+        }
+      ]
+    }
+  }
+}

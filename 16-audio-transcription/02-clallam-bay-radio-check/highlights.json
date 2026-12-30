@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "clallam_radio.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-context",
+          "startLine": 30,
+          "endLine": 34,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 12,
+            "endLine": 30,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "transcribe",
+          "startLine": 36,
+          "endLine": 36,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 17,
+            "endLine": 36,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "default-transcription-model",
+          "startLine": 39,
+          "endLine": 43,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 36,
+            "endLine": 41,
+            "endColumn": 63
+          }
+        }
+      ]
+    }
+  }
+}

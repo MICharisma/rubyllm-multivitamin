@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "tide_steps.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-tool",
+          "startLine": 14,
+          "endLine": 21,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 22,
+            "endLine": 14,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "workflow-step",
+          "startLine": 33,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 8,
+            "endLine": 35,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "with-tool-options",
+          "startLine": 36,
+          "endLine": 38,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 15,
+            "endLine": 38,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "run-tools",
+          "startLine": 39,
+          "endLine": 42,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 15,
+            "endLine": 41,
+            "endColumn": 24
+          }
+        }
+      ]
+    },
+    "tide_steps_test.rb": {
+      "regions": [
+        {
+          "name": "parent-span-id",
+          "startLine": 19,
+          "endLine": 23,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 36,
+            "endLine": 20,
+            "endColumn": 50
+          }
+        }
+      ]
+    }
+  }
+}

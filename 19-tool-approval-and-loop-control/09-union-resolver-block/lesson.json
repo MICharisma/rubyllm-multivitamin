@@ -1,0 +1,58 @@
+{
+  "title": "Union resolver block",
+  "source": "bridge_opening.rb",
+  "steps": [
+    {
+      "label": "Index bridge decisions by tool call ID",
+      "api": "status",
+      "regions": [
+        {
+          "name": "status",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask the ledger to resolve each request",
+      "api": "requires_approval",
+      "regions": [
+        {
+          "name": "requires-approval",
+          "role": "primary"
+        },
+        {
+          "name": "status",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the bridge before the tender decides",
+      "api": "awaiting_approval?",
+      "regions": [
+        {
+          "name": "awaiting-approval",
+          "role": "primary"
+        },
+        {
+          "name": "requires-approval",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Enter the decision and let the resolver read it",
+      "api": "complete",
+      "regions": [
+        {
+          "name": "complete",
+          "role": "primary"
+        },
+        {
+          "name": "awaiting-approval",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

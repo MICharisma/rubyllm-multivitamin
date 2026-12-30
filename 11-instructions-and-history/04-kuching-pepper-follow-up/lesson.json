@@ -1,0 +1,58 @@
+{
+  "title": "Kuching late-rack follow-up",
+  "source": "rack_follow_up.rb",
+  "steps": [
+    {
+      "label": "Find the drying rack that ran late",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Refer back to that rack in a short follow-up",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask-2",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Locate the latest user question without reversing the array",
+      "api": "reverse_each",
+      "regions": [
+        {
+          "name": "reverse-each",
+          "role": "primary"
+        },
+        {
+          "name": "ask-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm the full card is still present",
+      "api": "any?",
+      "regions": [
+        {
+          "name": "any",
+          "role": "primary"
+        },
+        {
+          "name": "reverse-each",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

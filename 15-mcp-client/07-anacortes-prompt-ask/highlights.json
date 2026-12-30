@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "cook_prompt.rb": {
+      "regions": [
+        {
+          "name": "prompt",
+          "startLine": 33,
+          "endLine": 34,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 19,
+            "endLine": 34,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 39,
+          "endLine": 39,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 20,
+            "endLine": 39,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "messages",
+          "startLine": 41,
+          "endLine": 46,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 20,
+            "endLine": 43,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "gate_latch.rb": {
+      "regions": [
+        {
+          "name": "requires-approval",
+          "startLine": 36,
+          "endLine": 36,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 4,
+            "endLine": 36,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "ask-later",
+          "startLine": 93,
+          "endLine": 94,
+          "focus": {
+            "startLine": 93,
+            "startColumn": 10,
+            "endLine": 93,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "pending-approvals",
+          "startLine": 96,
+          "endLine": 99,
+          "focus": {
+            "startLine": 96,
+            "startColumn": 20,
+            "endLine": 96,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "find",
+          "startLine": 101,
+          "endLine": 103,
+          "focus": {
+            "startLine": 101,
+            "startColumn": 27,
+            "endLine": 101,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "toolcall-first",
+          "startLine": 104,
+          "endLine": 104,
+          "focus": {
+            "startLine": 104,
+            "startColumn": 38,
+            "endLine": 104,
+            "endColumn": 52
+          }
+        }
+      ]
+    }
+  }
+}

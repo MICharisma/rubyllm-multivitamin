@@ -1,0 +1,29 @@
+{
+  "feature": "image-generation",
+  "title": "Image generation",
+  "covers": [
+    "heredoc",
+    "RubyLLM.paint",
+    "base64?",
+    "image_paint",
+    "fetch",
+    "Dir.mktmpdir",
+    "save",
+    "byteslice",
+    "safe navigation",
+    "provider_options",
+    "to_blob",
+    "revised_prompt",
+    "Hash",
+    "transform_values",
+    "keyword splat",
+    "Result.new",
+    "tokens",
+    "cost",
+    "File.binread",
+    "BadRequestError",
+    "File.binwrite",
+    "ask",
+    "Message#content"
+  ]
+}

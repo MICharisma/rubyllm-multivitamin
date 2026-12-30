@@ -1,0 +1,58 @@
+{
+  "title": "Dubrovnik wall watch",
+  "source": "wall_watch.rb",
+  "steps": [
+    {
+      "label": "Start the crew’s walk around Dubrovnik",
+      "api": "Tracing.capture",
+      "regions": [
+        {
+          "name": "tracing-capture",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Turn off RubyLLM spans at the second gate",
+      "api": "OpenTelemetry.disable",
+      "regions": [
+        {
+          "name": "opentelemetry-disable",
+          "role": "primary"
+        },
+        {
+          "name": "tracing-capture",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Archive the route with the crew’s own tracer",
+      "api": "in_span",
+      "regions": [
+        {
+          "name": "in-span",
+          "role": "primary"
+        },
+        {
+          "name": "opentelemetry-disable",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that all three gates were walked and the archive survived",
+      "api": "instrumentation_scope",
+      "regions": [
+        {
+          "name": "wall_watch_test.rb#instrumentation-scope",
+          "role": "primary"
+        },
+        {
+          "name": "in-span",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

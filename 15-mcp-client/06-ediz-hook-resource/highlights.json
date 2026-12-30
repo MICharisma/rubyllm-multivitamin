@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "buoy_card.rb": {
+      "regions": [
+        {
+          "name": "resource",
+          "startLine": 50,
+          "endLine": 53,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 18,
+            "endLine": 53,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 58,
+          "endLine": 58,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 39,
+            "endLine": 58,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "attachments",
+          "startLine": 59,
+          "endLine": 59,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 74,
+            "endLine": 59,
+            "endColumn": 85
+          }
+        },
+        {
+          "name": "filename",
+          "startLine": 64,
+          "endLine": 67,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 8,
+            "endLine": 66,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

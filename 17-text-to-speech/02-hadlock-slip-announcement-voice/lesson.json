@@ -1,0 +1,44 @@
+{
+  "title": "Hadlock slip announcement voice",
+  "source": "slip_voice.rb",
+  "steps": [
+    {
+      "label": "Name slip four and the inbound boat",
+      "api": "HAIL",
+      "regions": [
+        {
+          "name": "hail",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Choose a voice for the apron",
+      "api": "RubyLLM.speak",
+      "regions": [
+        {
+          "name": "rubyllm-speak",
+          "role": "primary"
+        },
+        {
+          "name": "hail",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Confirm which voice and model returned the announcement",
+      "api": "voice",
+      "regions": [
+        {
+          "name": "voice",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-speak",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

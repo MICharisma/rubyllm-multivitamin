@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "lens_cabinet.rb": {
+      "regions": [
+        {
+          "name": "execute",
+          "startLine": 26,
+          "endLine": 28,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 8,
+            "endLine": 26,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "tool-options",
+          "startLine": 31,
+          "endLine": 35,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 4,
+            "endLine": 34,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 65,
+          "endLine": 67,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 21,
+            "endLine": 66,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "tools",
+          "startLine": 69,
+          "endLine": 73,
+          "focus": {
+            "startLine": 73,
+            "startColumn": 26,
+            "endLine": 73,
+            "endColumn": 31
+          }
+        }
+      ]
+    }
+  }
+}

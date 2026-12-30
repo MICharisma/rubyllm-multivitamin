@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "retablo_lot.rb": {
+      "regions": [
+        {
+          "name": "upload",
+          "startLine": 30,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 21,
+            "endLine": 30,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 35,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 37,
+            "endLine": 35,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "ask-3",
+          "startLine": 36,
+          "endLine": 36,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 38,
+            "endLine": 36,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "roles",
+          "startLine": 39,
+          "endLine": 43,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 8,
+            "endLine": 42,
+            "endColumn": 13
+          }
+        }
+      ]
+    }
+  }
+}

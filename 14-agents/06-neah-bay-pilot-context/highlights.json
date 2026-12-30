@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "pilot_context.rb": {
+      "regions": [
+        {
+          "name": "context",
+          "startLine": 29,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 4,
+            "endLine": 32,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "rubyllm-context",
+          "startLine": 33,
+          "endLine": 38,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 6,
+            "endLine": 33,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 64,
+          "endLine": 67,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 20,
+            "endLine": 67,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "request-timeout",
+          "startLine": 69,
+          "endLine": 75,
+          "focus": {
+            "startLine": 73,
+            "startColumn": 45,
+            "endLine": 73,
+            "endColumn": 60
+          }
+        }
+      ]
+    }
+  }
+}

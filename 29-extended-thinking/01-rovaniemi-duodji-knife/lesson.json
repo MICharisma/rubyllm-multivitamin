@@ -1,0 +1,44 @@
+{
+  "title": "Rovaniemi duodji knife",
+  "source": "duodji.rb",
+  "steps": [
+    {
+      "label": "Accept the model’s default controls for the knife card",
+      "api": "with_thinking",
+      "regions": [
+        {
+          "name": "with-thinking",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request the hone time",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-thinking",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the answer and the resolved setting separately",
+      "api": "thinking",
+      "regions": [
+        {
+          "name": "thinking",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

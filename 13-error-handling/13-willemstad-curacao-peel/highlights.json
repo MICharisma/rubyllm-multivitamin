@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "peel_desk.rb": {
+      "regions": [
+        {
+          "name": "with-schema",
+          "startLine": 73,
+          "endLine": 78,
+          "focus": {
+            "startLine": 73,
+            "startColumn": 11,
+            "endLine": 73,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 80,
+          "endLine": 84,
+          "focus": {
+            "startLine": 84,
+            "startColumn": 20,
+            "endLine": 84,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "request-shape",
+          "startLine": 86,
+          "endLine": 90,
+          "focus": {
+            "startLine": 89,
+            "startColumn": 27,
+            "endLine": 89,
+            "endColumn": 40
+          }
+        }
+      ]
+    }
+  }
+}

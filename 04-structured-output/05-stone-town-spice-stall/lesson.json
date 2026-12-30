@@ -1,0 +1,72 @@
+{
+  "title": "Stone Town spice stall",
+  "source": "spice_stall.rb",
+  "steps": [
+    {
+      "label": "Build a raw schema for the spice stall",
+      "api": "Hash",
+      "regions": [
+        {
+          "name": "hash",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Constrain the aisle to left or right",
+      "api": "enum",
+      "regions": [
+        {
+          "name": "enum",
+          "role": "primary"
+        },
+        {
+          "name": "hash",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Close the object and require all four fields",
+      "api": "required",
+      "regions": [
+        {
+          "name": "required",
+          "role": "primary"
+        },
+        {
+          "name": "enum",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Supply the hash directly",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        },
+        {
+          "name": "required",
+          "role": "setup"
+        },
+        {
+          "name": "parsed",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Read the assigned stall",
+      "api": "parsed",
+      "regions": [
+        {
+          "name": "parsed",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

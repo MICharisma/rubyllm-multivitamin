@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "toquilla_brim.rb": {
+      "regions": [
+        {
+          "name": "dataset",
+          "startLine": 12,
+          "endLine": 14,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 4,
+            "endLine": 13,
+            "endColumn": 11
+          }
+        }
+      ]
+    },
+    "toquilla_brim_test.rb": {
+      "regions": [
+        {
+          "name": "evaluates",
+          "startLine": 8,
+          "endLine": 11,
+          "focus": {
+            "startLine": 10,
+            "startColumn": 6,
+            "endLine": 10,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "grep",
+          "startLine": 13,
+          "endLine": 15,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 54,
+            "endLine": 13,
+            "endColumn": 58
+          }
+        },
+        {
+          "name": "passed",
+          "startLine": 24,
+          "endLine": 26,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 30,
+            "endLine": 24,
+            "endColumn": 37
+          }
+        }
+      ]
+    }
+  }
+}

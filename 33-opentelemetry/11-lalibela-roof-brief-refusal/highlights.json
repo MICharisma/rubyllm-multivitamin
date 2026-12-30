@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "roof_refusal.rb": {
+      "regions": [
+        {
+          "name": "workflow-step",
+          "startLine": 16,
+          "endLine": 19,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 10,
+            "endLine": 19,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "with-temperature",
+          "startLine": 20,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 15,
+            "endLine": 21,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "badrequesterror",
+          "startLine": 25,
+          "endLine": 27,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 22,
+            "endLine": 25,
+            "endColumn": 37
+          }
+        }
+      ]
+    },
+    "roof_refusal_test.rb": {
+      "regions": [
+        {
+          "name": "error-type",
+          "startLine": 13,
+          "endLine": 20,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 70,
+            "endLine": 15,
+            "endColumn": 80
+          }
+        }
+      ]
+    }
+  }
+}

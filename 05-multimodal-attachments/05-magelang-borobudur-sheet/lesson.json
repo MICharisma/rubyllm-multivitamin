@@ -1,0 +1,54 @@
+{
+  "title": "Magelang Borobudur sheet",
+  "source": "borobudur_sheet.rb",
+  "steps": [
+    {
+      "label": "Pin the public survey photograph",
+      "api": "URL",
+      "regions": [
+        {
+          "name": "url",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask for a single sentence grounded in the photograph",
+      "api": "heredoc",
+      "regions": [
+        {
+          "name": "heredoc",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Let the survey clerk read the posted URL",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "heredoc",
+          "role": "setup"
+        },
+        {
+          "name": "message-content",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Review the identification and input usage",
+      "api": "Message#content",
+      "regions": [
+        {
+          "name": "message-content",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

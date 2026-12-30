@@ -1,0 +1,58 @@
+{
+  "title": "Kairouan chechia felt",
+  "source": "chechia_felt.rb",
+  "steps": [
+    {
+      "label": "Assemble the felt shop’s repeated standing orders",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Enable caching before adding that prefix",
+      "api": "with_caching",
+      "regions": [
+        {
+          "name": "with-caching",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the prefix stable across the follow-up",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-caching",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read back the cache and input counters",
+      "api": "cache_read",
+      "regions": [
+        {
+          "name": "cache-read",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

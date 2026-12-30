@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "alabaster_vase.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-batch",
+          "startLine": 30,
+          "endLine": 33,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 14,
+            "endLine": 33,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "refresh",
+          "startLine": 34,
+          "endLine": 34,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 12,
+            "endLine": 34,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "tokens",
+          "startLine": 36,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 27,
+            "endLine": 38,
+            "endColumn": 33
+          }
+        }
+      ]
+    }
+  }
+}

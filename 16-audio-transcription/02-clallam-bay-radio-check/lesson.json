@@ -1,0 +1,44 @@
+{
+  "title": "Clallam Bay radio check",
+  "source": "clallam_radio.rb",
+  "steps": [
+    {
+      "label": "Give the bay its own transcription default and timeout",
+      "api": "RubyLLM.context",
+      "regions": [
+        {
+          "name": "rubyllm-context",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Run the radio check through that context",
+      "api": "transcribe",
+      "regions": [
+        {
+          "name": "transcribe",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-context",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the chosen model against both defaults",
+      "api": "default_transcription_model",
+      "regions": [
+        {
+          "name": "default-transcription-model",
+          "role": "primary"
+        },
+        {
+          "name": "transcribe",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

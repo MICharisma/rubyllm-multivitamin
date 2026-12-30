@@ -1,0 +1,72 @@
+{
+  "title": "Colombo gem-parcel slug",
+  "source": "parcel_slug.rb",
+  "steps": [
+    {
+      "label": "Create a parcel log with an assumed slug",
+      "api": "assume_model_exists",
+      "regions": [
+        {
+          "name": "assume-model-exists",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check for a separate registry entry",
+      "api": "ModelNotFoundError",
+      "regions": [
+        {
+          "name": "modelnotfounderror",
+          "role": "primary"
+        },
+        {
+          "name": "assume-model-exists",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the identity stored on the log",
+      "api": "model_id",
+      "regions": [
+        {
+          "name": "model-id",
+          "role": "primary"
+        },
+        {
+          "name": "assume-model-exists",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Switch to the request model",
+      "api": "with_model",
+      "regions": [
+        {
+          "name": "with-model",
+          "role": "primary"
+        },
+        {
+          "name": "model-id",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the gem parcel after the switch",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-model",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "potato_comments.rb": {
+      "regions": [
+        {
+          "name": "array",
+          "startLine": 17,
+          "endLine": 21,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 4,
+            "endLine": 17,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "rubyllm-moderate",
+          "startLine": 34,
+          "endLine": 34,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 19,
+            "endLine": 34,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "results",
+          "startLine": 37,
+          "endLine": 40,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 26,
+            "endLine": 38,
+            "endColumn": 33
+          }
+        }
+      ]
+    }
+  }
+}

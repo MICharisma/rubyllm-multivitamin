@@ -1,0 +1,58 @@
+{
+  "title": "Mendoza malbec-press later",
+  "source": "press_later.rb",
+  "steps": [
+    {
+      "label": "Save the must question without completing it",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Count user and assistant entries at that instant",
+      "api": "where",
+      "regions": [
+        {
+          "name": "where",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Let the press clerk answer now",
+      "api": "complete",
+      "regions": [
+        {
+          "name": "complete",
+          "role": "primary"
+        },
+        {
+          "name": "where",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare row counts on either side of completion",
+      "api": "count",
+      "regions": [
+        {
+          "name": "count",
+          "role": "primary"
+        },
+        {
+          "name": "complete",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

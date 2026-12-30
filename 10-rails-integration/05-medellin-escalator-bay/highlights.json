@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "bay_tool.rb": {
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "startLine": 74,
+          "endLine": 76,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 10,
+            "endLine": 75,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "find-by",
+          "startLine": 78,
+          "endLine": 78,
+          "focus": {
+            "startLine": 78,
+            "startColumn": 35,
+            "endLine": 78,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "tool-call",
+          "startLine": 79,
+          "endLine": 80,
+          "focus": {
+            "startLine": 79,
+            "startColumn": 51,
+            "endLine": 79,
+            "endColumn": 61
+          }
+        },
+        {
+          "name": "toolcall-count",
+          "startLine": 85,
+          "endLine": 88,
+          "focus": {
+            "startLine": 87,
+            "startColumn": 48,
+            "endLine": 87,
+            "endColumn": 62
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "title": "Smith Island bearer and OAuth",
+  "source": "weather_token.rb",
+  "steps": [
+    {
+      "label": "Read a bearer token when the desk opens",
+      "api": "bearer_token",
+      "regions": [
+        {
+          "name": "bearer-token",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Configure a second client for the credentials grant",
+      "api": "oauth",
+      "regions": [
+        {
+          "name": "oauth",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Discover the OAuth tools through the recorded challenge",
+      "api": "tools",
+      "regions": [
+        {
+          "name": "tools",
+          "role": "primary"
+        },
+        {
+          "name": "oauth",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask the bearer desk for Alden’s glass reading",
+      "api": "with_mcp",
+      "regions": [
+        {
+          "name": "with-mcp",
+          "role": "primary"
+        },
+        {
+          "name": "bearer-token",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Close both clients and any live fixture",
+      "api": "ensure",
+      "regions": [
+        {
+          "name": "ensure",
+          "role": "primary"
+        },
+        {
+          "name": "with-mcp",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Kyoto temple paths",
+  "source": "temple_paths.rb",
+  "steps": [
+    {
+      "label": "Separate Kyoto’s walking paths from temple grounds",
+      "api": "<<",
+      "regions": [
+        {
+          "name": "expression",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the researcher a search tool and a deadline",
+      "api": "RubyLLM.research",
+      "regions": [
+        {
+          "name": "rubyllm-research",
+          "role": "primary"
+        },
+        {
+          "name": "expression",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the answer and its sources together",
+      "api": "RouteCard.new",
+      "regions": [
+        {
+          "name": "routecard-new",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-research",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

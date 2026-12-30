@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "ferry_ledger.rb": {
+      "regions": [
+        {
+          "name": "after-message",
+          "startLine": 22,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 9,
+            "endLine": 22,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "count-tokens",
+          "startLine": 24,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 20,
+            "endLine": 24,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "complete",
+          "startLine": 26,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 20,
+            "endLine": 26,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "sum",
+          "startLine": 28,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 26,
+            "endLine": 29,
+            "endColumn": 29
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Rotterdam gouda warehouse",
+  "source": "rate_limit.rb",
+  "steps": [
+    {
+      "label": "Ask for the warehouse model by slug",
+      "api": "RubyLLM.chat",
+      "regions": [
+        {
+          "name": "rubyllm-chat",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep the request small",
+      "api": "with_max_output_tokens",
+      "regions": [
+        {
+          "name": "with-max-output-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-chat",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Catch the rejected warehouse card",
+      "api": "rescue",
+      "regions": [
+        {
+          "name": "rescue",
+          "role": "primary"
+        },
+        {
+          "name": "with-max-output-tokens",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the response body alongside the original slug",
+      "api": "response",
+      "regions": [
+        {
+          "name": "response",
+          "role": "primary"
+        },
+        {
+          "name": "rescue",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "sill_rescue.rb": {
+      "regions": [
+        {
+          "name": "rescue-from",
+          "startLine": 28,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 4,
+            "endLine": 28,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 52,
+          "endLine": 53,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 25,
+            "endLine": 53,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "chat",
+          "startLine": 55,
+          "endLine": 62,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 8,
+            "endLine": 58,
+            "endColumn": 22
+          }
+        }
+      ]
+    }
+  }
+}

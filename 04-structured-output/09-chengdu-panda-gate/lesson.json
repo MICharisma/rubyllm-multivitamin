@@ -1,0 +1,54 @@
+{
+  "title": "Chengdu panda enclosure",
+  "source": "gate_state.rb",
+  "steps": [
+    {
+      "label": "Pin the gate to open or shut",
+      "api": "enum",
+      "regions": [
+        {
+          "name": "enum",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the crew note a separate vocabulary",
+      "api": "enum",
+      "regions": [
+        {
+          "name": "enum-2",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Switch to prose between two schemas in one chat",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        },
+        {
+          "name": "enum-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read each turn through the appropriate accessor",
+      "api": "parsed",
+      "regions": [
+        {
+          "name": "parsed",
+          "role": "primary"
+        },
+        {
+          "name": "with-schema",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

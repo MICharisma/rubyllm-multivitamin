@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "miang_leaf.rb": {
+      "regions": [
+        {
+          "name": "dataset",
+          "startLine": 12,
+          "endLine": 14,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 4,
+            "endLine": 13,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "fetch-values",
+          "startLine": 22,
+          "endLine": 23,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 35,
+            "endLine": 23,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "heredoc",
+          "startLine": 24,
+          "endLine": 28,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 6,
+            "endLine": 24,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 29,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 11,
+            "endLine": 32,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

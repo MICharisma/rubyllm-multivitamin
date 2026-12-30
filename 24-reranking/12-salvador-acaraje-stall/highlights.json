@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "acaraje_stall.rb": {
+      "regions": [
+        {
+          "name": "top-n",
+          "startLine": 37,
+          "endLine": 37,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 76,
+            "endLine": 37,
+            "endColumn": 81
+          }
+        },
+        {
+          "name": "pattern-matching",
+          "startLine": 38,
+          "endLine": 38,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 21,
+            "endLine": 38,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 40,
+          "endLine": 44,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 21,
+            "endLine": 44,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "index",
+          "startLine": 47,
+          "endLine": 50,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 8,
+            "endLine": 47,
+            "endColumn": 13
+          }
+        }
+      ]
+    }
+  }
+}

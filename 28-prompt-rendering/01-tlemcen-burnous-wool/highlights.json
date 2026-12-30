@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "burnous.rb": {
+      "regions": [
+        {
+          "name": "in-root",
+          "startLine": 21,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 28,
+            "endLine": 21,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "render-prompt",
+          "startLine": 22,
+          "endLine": 26,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 27,
+            "endLine": 22,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "with-instructions",
+          "startLine": 27,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 13,
+            "endLine": 28,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "result-new",
+          "startLine": 31,
+          "endLine": 31,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 8,
+            "endLine": 31,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "kelp_cards.rb": {
+      "regions": [
+        {
+          "name": "searchresults-new",
+          "startLine": 38,
+          "endLine": 43,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 15,
+            "endLine": 42,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "with-tools",
+          "startLine": 71,
+          "endLine": 74,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 11,
+            "endLine": 72,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "from-content",
+          "startLine": 75,
+          "endLine": 76,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 38,
+            "endLine": 76,
+            "endColumn": 50
+          }
+        },
+        {
+          "name": "citations",
+          "startLine": 81,
+          "endLine": 83,
+          "focus": {
+            "startLine": 82,
+            "startColumn": 8,
+            "endLine": 82,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

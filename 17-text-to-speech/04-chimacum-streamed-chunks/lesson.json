@@ -1,0 +1,44 @@
+{
+  "title": "Chimacum streamed chunks",
+  "source": "chimacum_chunks.rb",
+  "steps": [
+    {
+      "label": "Collect speech chunks with the array’s append method",
+      "api": "Method#to_proc",
+      "regions": [
+        {
+          "name": "method-to-proc",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep the completed recording and its chunks",
+      "api": "speech",
+      "regions": [
+        {
+          "name": "speech",
+          "role": "primary"
+        },
+        {
+          "name": "method-to-proc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Join the decoded bytes in arrival order",
+      "api": "join",
+      "regions": [
+        {
+          "name": "join",
+          "role": "primary"
+        },
+        {
+          "name": "speech",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "horn_latch.rb": {
+      "regions": [
+        {
+          "name": "requires-approval",
+          "startLine": 48,
+          "endLine": 48,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 4,
+            "endLine": 48,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "pending-approvals",
+          "startLine": 125,
+          "endLine": 132,
+          "focus": {
+            "startLine": 132,
+            "startColumn": 27,
+            "endLine": 132,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "pendingtoolcallserror",
+          "startLine": 134,
+          "endLine": 139,
+          "focus": {
+            "startLine": 137,
+            "startColumn": 22,
+            "endLine": 137,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "approve",
+          "startLine": 141,
+          "endLine": 145,
+          "focus": {
+            "startLine": 144,
+            "startColumn": 11,
+            "endLine": 144,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "with-tool-options",
+          "startLine": 147,
+          "endLine": 148,
+          "focus": {
+            "startLine": 147,
+            "startColumn": 37,
+            "endLine": 147,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  }
+}

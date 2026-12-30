@@ -1,0 +1,44 @@
+{
+  "title": "Anacortes prompt through ask",
+  "source": "cook_prompt.rb",
+  "steps": [
+    {
+      "label": "Request the retort brief for basket three",
+      "api": "prompt",
+      "regions": [
+        {
+          "name": "prompt",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pass the server prompt directly to the chat",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "prompt",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the prompt roles with the resulting exchange",
+      "api": "messages",
+      "regions": [
+        {
+          "name": "messages",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

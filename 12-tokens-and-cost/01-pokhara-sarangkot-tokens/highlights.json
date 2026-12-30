@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "launch_tokens.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 51,
+          "endLine": 51,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 19,
+            "endLine": 51,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "tokens",
+          "startLine": 53,
+          "endLine": 57,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 14,
+            "endLine": 55,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "cost",
+          "startLine": 58,
+          "endLine": 61,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 8,
+            "endLine": 58,
+            "endColumn": 12
+          }
+        }
+      ]
+    }
+  }
+}

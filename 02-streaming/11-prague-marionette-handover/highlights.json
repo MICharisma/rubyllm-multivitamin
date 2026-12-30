@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "marionette_handover.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 56,
+          "endLine": 57,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 19,
+            "endLine": 57,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "ask-3",
+          "startLine": 58,
+          "endLine": 59,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 21,
+            "endLine": 59,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "chat-messages",
+          "startLine": 66,
+          "endLine": 70,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 15,
+            "endLine": 66,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "keep",
+          "startLine": 74,
+          "endLine": 77,
+          "focus": {
+            "startLine": 74,
+            "startColumn": 13,
+            "endLine": 74,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

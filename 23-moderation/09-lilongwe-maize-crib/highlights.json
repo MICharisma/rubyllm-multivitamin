@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "maize_scores.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-moderate",
+          "startLine": 35,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 19,
+            "endLine": 35,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "category-scores",
+          "startLine": 38,
+          "endLine": 40,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 31,
+            "endLine": 40,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "raw",
+          "startLine": 41,
+          "endLine": 42,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 8,
+            "endLine": 41,
+            "endColumn": 11
+          }
+        }
+      ]
+    }
+  }
+}

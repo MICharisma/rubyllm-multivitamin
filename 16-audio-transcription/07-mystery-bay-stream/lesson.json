@@ -1,0 +1,44 @@
+{
+  "title": "Mystery Bay streamed deltas",
+  "source": "mystery_stream.rb",
+  "steps": [
+    {
+      "label": "Open a stream for Mystery Bay",
+      "api": "RubyLLM.transcribe",
+      "regions": [
+        {
+          "name": "rubyllm-transcribe",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish fragments from completion events",
+      "api": "delta?",
+      "regions": [
+        {
+          "name": "delta",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-transcribe",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Join only the text fragments and keep the finished transcript",
+      "api": "filter_map",
+      "regions": [
+        {
+          "name": "filter-map",
+          "role": "primary"
+        },
+        {
+          "name": "delta",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

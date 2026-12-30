@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "irondale_wav.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-speak",
+          "startLine": 23,
+          "endLine": 23,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 65,
+            "endLine": 23,
+            "endColumn": 72
+          }
+        },
+        {
+          "name": "save",
+          "startLine": 24,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 24,
+            "endLine": 25,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "byteslice",
+          "startLine": 28,
+          "endLine": 32,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 21,
+            "endLine": 31,
+            "endColumn": 30
+          }
+        }
+      ]
+    }
+  }
+}

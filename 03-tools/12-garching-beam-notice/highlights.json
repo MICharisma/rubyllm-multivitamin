@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "beam_stream.rb": {
+      "regions": [
+        {
+          "name": "progress",
+          "startLine": 33,
+          "endLine": 36,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 6,
+            "endLine": 34,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "with-tool-options",
+          "startLine": 74,
+          "endLine": 75,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 11,
+            "endLine": 75,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "after-tool-progress",
+          "startLine": 79,
+          "endLine": 82,
+          "focus": {
+            "startLine": 82,
+            "startColumn": 11,
+            "endLine": 82,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "tool-calls",
+          "startLine": 84,
+          "endLine": 91,
+          "focus": {
+            "startLine": 88,
+            "startColumn": 16,
+            "endLine": 88,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "chunk-content",
+          "startLine": 93,
+          "endLine": 94,
+          "focus": {
+            "startLine": 93,
+            "startColumn": 16,
+            "endLine": 93,
+            "endColumn": 29
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "tadelakt.rb": {
+      "regions": [
+        {
+          "name": "render-prompt",
+          "startLine": 20,
+          "endLine": 24,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 23,
+            "endLine": 20,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "render-prompt-2",
+          "startLine": 25,
+          "endLine": 25,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 52,
+            "endLine": 25,
+            "endColumn": 57
+          }
+        },
+        {
+          "name": "result-new",
+          "startLine": 26,
+          "endLine": 26,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 8,
+            "endLine": 26,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

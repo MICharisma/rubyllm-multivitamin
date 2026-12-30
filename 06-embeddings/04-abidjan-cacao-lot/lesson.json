@@ -1,0 +1,44 @@
+{
+  "title": "Abidjan cacao lot",
+  "source": "cacao_vectors.rb",
+  "steps": [
+    {
+      "label": "File the cacao report at the model’s default width",
+      "api": "RubyLLM.embed",
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request a smaller copy for the pocket ledger",
+      "api": "dimensions",
+      "regions": [
+        {
+          "name": "dimensions",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-embed",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare both widths and both input counts",
+      "api": "length",
+      "regions": [
+        {
+          "name": "length",
+          "role": "primary"
+        },
+        {
+          "name": "dimensions",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

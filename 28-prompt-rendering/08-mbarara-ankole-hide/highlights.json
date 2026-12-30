@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "ankole_hide.rb": {
+      "regions": [
+        {
+          "name": "instructions",
+          "startLine": 14,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 19,
+            "endLine": 16,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "new",
+          "startLine": 25,
+          "endLine": 29,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 10,
+            "endLine": 29,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "promptnotfounderror",
+          "startLine": 30,
+          "endLine": 32,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 24,
+            "endLine": 30,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "result-new",
+          "startLine": 34,
+          "endLine": 34,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 6,
+            "endLine": 34,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

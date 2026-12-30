@@ -1,0 +1,44 @@
+{
+  "title": "Jos plateau strawberry",
+  "source": "strawberry_full.rb",
+  "steps": [
+    {
+      "label": "Ask the full model to rank the strawberry beds",
+      "api": "RubyLLM.rerank",
+      "regions": [
+        {
+          "name": "rubyllm-rerank",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Take the leading field note",
+      "api": "first",
+      "regions": [
+        {
+          "name": "first",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-rerank",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the answering model with the requested version",
+      "api": "model",
+      "regions": [
+        {
+          "name": "model",
+          "role": "primary"
+        },
+        {
+          "name": "first",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

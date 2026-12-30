@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "tomb_glass.rb": {
+      "regions": [
+        {
+          "name": "raise",
+          "startLine": 26,
+          "endLine": 28,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 6,
+            "endLine": 27,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "with-tool-options",
+          "startLine": 52,
+          "endLine": 53,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 11,
+            "endLine": 53,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "rescue",
+          "startLine": 55,
+          "endLine": 60,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 13,
+            "endLine": 58,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "tool-call",
+          "startLine": 62,
+          "endLine": 66,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 42,
+            "endLine": 65,
+            "endColumn": 52
+          }
+        }
+      ]
+    }
+  }
+}

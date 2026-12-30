@@ -1,0 +1,58 @@
+{
+  "title": "Prague marionette handover",
+  "source": "marionette_handover.rb",
+  "steps": [
+    {
+      "label": "Use one rule for both sets of lines",
+      "api": "keep",
+      "regions": [
+        {
+          "name": "keep",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Stream the call board into its own buffer",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "keep",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Use the same chat but a fresh buffer for the loft",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask-3",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect turn order and the cost in input tokens",
+      "api": "Chat#messages",
+      "regions": [
+        {
+          "name": "chat-messages",
+          "role": "primary"
+        },
+        {
+          "name": "ask-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

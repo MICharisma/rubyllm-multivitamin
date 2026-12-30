@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "didgeridoo_tape.rb": {
+      "regions": [
+        {
+          "name": "attachment-new",
+          "startLine": 24,
+          "endLine": 24,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 22,
+            "endLine": 24,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "rubyllm-moderate",
+          "startLine": 26,
+          "endLine": 30,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 8,
+            "endLine": 27,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "mime-type",
+          "startLine": 32,
+          "endLine": 36,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 19,
+            "endLine": 34,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

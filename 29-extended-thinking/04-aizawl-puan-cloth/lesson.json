@@ -1,0 +1,44 @@
+{
+  "title": "Aizawl puan cloth",
+  "source": "puan.rb",
+  "steps": [
+    {
+      "label": "Request a summary alongside the cloth brief",
+      "api": "with_thinking",
+      "regions": [
+        {
+          "name": "with-thinking",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask for the loom card",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-thinking",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the text and signature fields independently",
+      "api": "signature",
+      "regions": [
+        {
+          "name": "signature",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

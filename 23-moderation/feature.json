@@ -1,0 +1,33 @@
+{
+  "feature": "moderation",
+  "title": "Moderation",
+  "covers": [
+    "RubyLLM.moderate",
+    "flagged?",
+    "category_scores",
+    "flagged_categories",
+    "Array",
+    "results",
+    "File.expand_path",
+    "OPENAI_MODERATION_PINNED",
+    "RubyLLM.context",
+    "moderate",
+    "model",
+    "heredoc",
+    "Attachment.new",
+    "mime_type",
+    "raw",
+    "ask",
+    "Result.new",
+    "create!",
+    "find",
+    "update!",
+    "reload",
+    "persisted?",
+    "category_applied_input_types",
+    "map",
+    "index",
+    "fetch",
+    "messages"
+  ]
+}

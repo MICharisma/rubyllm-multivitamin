@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "ngoni_call.rb": {
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "startLine": 16,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 16,
+            "endLine": 16,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 31,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 41,
+            "endLine": 32,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "chat-messages",
+          "startLine": 33,
+          "endLine": 33,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 13,
+            "endLine": 33,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "attachments",
+          "startLine": 35,
+          "endLine": 38,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 30,
+            "endLine": 38,
+            "endColumn": 41
+          }
+        }
+      ]
+    }
+  }
+}

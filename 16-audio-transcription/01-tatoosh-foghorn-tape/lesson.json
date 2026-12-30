@@ -1,0 +1,44 @@
+{
+  "title": "Tatoosh foghorn tape",
+  "source": "tatoosh_foghorn.rb",
+  "steps": [
+    {
+      "label": "Locate the Tatoosh foghorn recording",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Transcribe one local file",
+      "api": "RubyLLM.transcribe",
+      "regions": [
+        {
+          "name": "rubyllm-transcribe",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the text, model and returned object type",
+      "api": "class",
+      "regions": [
+        {
+          "name": "class",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-transcribe",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

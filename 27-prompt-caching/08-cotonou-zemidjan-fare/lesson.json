@@ -1,0 +1,58 @@
+{
+  "title": "Cotonou zémidjan fare",
+  "source": "zemidjan_fare.rb",
+  "steps": [
+    {
+      "label": "Put a one-hour boundary on the fare rule",
+      "api": "cache_until_here",
+      "regions": [
+        {
+          "name": "cache-until-here",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Disable automatic caching for the request",
+      "api": "with_caching",
+      "regions": [
+        {
+          "name": "with-caching",
+          "role": "primary"
+        },
+        {
+          "name": "cache-until-here",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Locate the original and reloaded system rows",
+      "api": "find_by!",
+      "regions": [
+        {
+          "name": "find-by",
+          "role": "primary"
+        },
+        {
+          "name": "with-caching",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare stored metadata despite the disabled request option",
+      "api": "cache_ttl",
+      "regions": [
+        {
+          "name": "cache-ttl",
+          "role": "primary"
+        },
+        {
+          "name": "find-by",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

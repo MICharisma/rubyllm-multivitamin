@@ -1,0 +1,58 @@
+{
+  "title": "Sarajevo anvil handover",
+  "source": "anvil_handover.rb",
+  "steps": [
+    {
+      "label": "Send the anvil plate to a temporary file",
+      "api": "save",
+      "regions": [
+        {
+          "name": "save",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Substitute the tiny fixture used by both live and replay",
+      "api": "File.binwrite",
+      "regions": [
+        {
+          "name": "file-binwrite",
+          "role": "primary"
+        },
+        {
+          "name": "save",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give the relief chat the saved path",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "file-binwrite",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the handover reply and conversation roles",
+      "api": "Message#content",
+      "regions": [
+        {
+          "name": "message-content",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

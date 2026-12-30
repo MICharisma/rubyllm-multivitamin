@@ -1,0 +1,44 @@
+{
+  "title": "Chiang Mai umbrella blob",
+  "source": "umbrella_blob.rb",
+  "steps": [
+    {
+      "label": "Keep the lotus plate in memory",
+      "api": "to_blob",
+      "regions": [
+        {
+          "name": "to-blob",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Save a second copy inside a temporary directory",
+      "api": "Dir.mktmpdir",
+      "regions": [
+        {
+          "name": "dir-mktmpdir",
+          "role": "primary"
+        },
+        {
+          "name": "to-blob",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read it back before the directory closes and check the header",
+      "api": "File.binread",
+      "regions": [
+        {
+          "name": "file-binread",
+          "role": "primary"
+        },
+        {
+          "name": "dir-mktmpdir",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

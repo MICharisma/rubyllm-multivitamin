@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "firing_plate.rb": {
+      "regions": [
+        {
+          "name": "acts-as-message",
+          "startLine": 22,
+          "endLine": 27,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 4,
+            "endLine": 24,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 47,
+          "endLine": 51,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 38,
+            "endLine": 51,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "find",
+          "startLine": 52,
+          "endLine": 52,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 31,
+            "endLine": 52,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "content",
+          "startLine": 54,
+          "endLine": 59,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 21,
+            "endLine": 55,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

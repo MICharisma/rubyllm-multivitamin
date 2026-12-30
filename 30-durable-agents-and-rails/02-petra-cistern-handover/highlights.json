@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "cistern_handover.rb": {
+      "regions": [
+        {
+          "name": "question",
+          "startLine": 30,
+          "endLine": 32,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 8,
+            "endLine": 31,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "tap",
+          "startLine": 43,
+          "endLine": 45,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 26,
+            "endLine": 44,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "then",
+          "startLine": 47,
+          "endLine": 50,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 33,
+            "endLine": 48,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "find",
+          "startLine": 51,
+          "endLine": 54,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 59,
+            "endLine": 51,
+            "endColumn": 63
+          }
+        },
+        {
+          "name": "then-5",
+          "startLine": 59,
+          "endLine": 60,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 16,
+            "endLine": 60,
+            "endColumn": 20
+          }
+        }
+      ]
+    }
+  }
+}

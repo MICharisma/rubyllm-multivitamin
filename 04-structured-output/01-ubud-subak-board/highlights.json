@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "subak_heights.rb": {
+      "regions": [
+        {
+          "name": "number",
+          "startLine": 21,
+          "endLine": 27,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 12,
+            "endLine": 23,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "with-schema",
+          "startLine": 55,
+          "endLine": 57,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 11,
+            "endLine": 55,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "parsed",
+          "startLine": 59,
+          "endLine": 61,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 8,
+            "endLine": 61,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

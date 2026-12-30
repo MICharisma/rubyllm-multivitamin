@@ -1,0 +1,44 @@
+{
+  "title": "Okavango water ledger",
+  "source": "water_ledger.rb",
+  "steps": [
+    {
+      "label": "Trace the dates behind the flood maps",
+      "api": "research_later",
+      "regions": [
+        {
+          "name": "research-later",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Name the three token buckets",
+      "api": "zip",
+      "regions": [
+        {
+          "name": "zip",
+          "role": "primary"
+        },
+        {
+          "name": "research-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the job bill with the report’s cost",
+      "api": "job.cost",
+      "regions": [
+        {
+          "name": "job-cost",
+          "role": "primary"
+        },
+        {
+          "name": "zip",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

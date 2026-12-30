@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "drum_skin.rb": {
+      "regions": [
+        {
+          "name": "heredoc",
+          "startLine": 24,
+          "endLine": 30,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 6,
+            "endLine": 25,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 31,
+          "endLine": 35,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 11,
+            "endLine": 34,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "run",
+          "startLine": 37,
+          "endLine": 40,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 6,
+            "endLine": 39,
+            "endColumn": 9
+          }
+        }
+      ]
+    },
+    "drum_skin_test.rb": {
+      "regions": [
+        {
+          "name": "refute",
+          "startLine": 13,
+          "endLine": 18,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 4,
+            "endLine": 13,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "refute-match",
+          "startLine": 19,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 4,
+            "endLine": 21,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

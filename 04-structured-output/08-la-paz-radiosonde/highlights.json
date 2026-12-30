@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "balloon_round.rb": {
+      "regions": [
+        {
+          "name": "integer",
+          "startLine": 18,
+          "endLine": 21,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 4,
+            "endLine": 19,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "score",
+          "startLine": 27,
+          "endLine": 33,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 4,
+            "endLine": 27,
+            "endColumn": 9
+          }
+        },
+        {
+          "name": "with-schema",
+          "startLine": 63,
+          "endLine": 64,
+          "focus": {
+            "startLine": 63,
+            "startColumn": 11,
+            "endLine": 63,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "judge",
+          "startLine": 66,
+          "endLine": 67,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 28,
+            "endLine": 66,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "levels",
+          "startLine": 69,
+          "endLine": 74,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 8,
+            "endLine": 72,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Bangor horn latch capstone",
+  "source": "horn_latch.rb",
+  "steps": [
+    {
+      "label": "Put the simulated horn behind the latch",
+      "api": "requires_approval",
+      "regions": [
+        {
+          "name": "requires-approval",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check that the card ran while the horn waited",
+      "api": "pending_approvals",
+      "regions": [
+        {
+          "name": "pending-approvals",
+          "role": "primary"
+        },
+        {
+          "name": "requires-approval",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try the follow-up while a call is unresolved",
+      "api": "PendingToolCallsError",
+      "regions": [
+        {
+          "name": "pendingtoolcallserror",
+          "role": "primary"
+        },
+        {
+          "name": "pending-approvals",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Require exactly the expected horn call before granting it",
+      "api": "approve",
+      "regions": [
+        {
+          "name": "approve",
+          "role": "primary"
+        },
+        {
+          "name": "pendingtoolcallserror",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask again without inviting new tools",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "approve",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

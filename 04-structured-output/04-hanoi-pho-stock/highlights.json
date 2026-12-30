@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "stock_card.rb": {
+      "regions": [
+        {
+          "name": "object",
+          "startLine": 17,
+          "endLine": 21,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 4,
+            "endLine": 17,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "object-2",
+          "startLine": 23,
+          "endLine": 26,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 4,
+            "endLine": 23,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "object-3",
+          "startLine": 28,
+          "endLine": 31,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 4,
+            "endLine": 28,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "with-schema",
+          "startLine": 58,
+          "endLine": 59,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 11,
+            "endLine": 58,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "parsed",
+          "startLine": 61,
+          "endLine": 62,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 8,
+            "endLine": 62,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

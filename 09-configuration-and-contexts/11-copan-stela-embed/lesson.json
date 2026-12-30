@@ -1,0 +1,58 @@
+{
+  "title": "Copán stela context embed",
+  "source": "stela_embed.rb",
+  "steps": [
+    {
+      "label": "Configure a local model for the Copán notice",
+      "api": "default_embedding_model",
+      "regions": [
+        {
+          "name": "default-embedding-model",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Embed the notice through the park",
+      "api": "embed",
+      "regions": [
+        {
+          "name": "embed",
+          "role": "primary"
+        },
+        {
+          "name": "default-embedding-model",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Repeat through the global provider",
+      "api": "RubyLLM.embed",
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "role": "primary"
+        },
+        {
+          "name": "embed",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare dimensions, model IDs and attribution",
+      "api": "vectors",
+      "regions": [
+        {
+          "name": "vectors",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-embed",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "railway_archive.rb": {
+      "regions": [
+        {
+          "name": "proc",
+          "startLine": 12,
+          "endLine": 15,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 10,
+            "endLine": 12,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "provider-tools",
+          "startLine": 20,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 6,
+            "endLine": 23,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "then",
+          "startLine": 25,
+          "endLine": 28,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 5,
+            "endLine": 25,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

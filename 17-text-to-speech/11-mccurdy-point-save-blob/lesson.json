@@ -1,0 +1,44 @@
+{
+  "title": "McCurdy Point save vs to_blob",
+  "source": "mccurdy_blob.rb",
+  "steps": [
+    {
+      "label": "Keep a copy of the McCurdy hail in memory",
+      "api": "to_blob",
+      "regions": [
+        {
+          "name": "to-blob",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Write the same speech to a named path",
+      "api": "save",
+      "regions": [
+        {
+          "name": "save",
+          "role": "primary"
+        },
+        {
+          "name": "to-blob",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the returned path, file bytes and first byte",
+      "api": "File.binread",
+      "regions": [
+        {
+          "name": "file-binread",
+          "role": "primary"
+        },
+        {
+          "name": "save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

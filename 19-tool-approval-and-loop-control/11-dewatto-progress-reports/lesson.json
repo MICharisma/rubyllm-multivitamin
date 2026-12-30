@@ -1,0 +1,72 @@
+{
+  "title": "Dewatto progress reports",
+  "source": "log_boom.rb",
+  "steps": [
+    {
+      "label": "Report a count and total for each boom",
+      "api": "progress",
+      "regions": [
+        {
+          "name": "progress",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Record the call and final result independently",
+      "api": "before_tool_call",
+      "regions": [
+        {
+          "name": "before-tool-call",
+          "role": "primary"
+        },
+        {
+          "name": "progress",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep intermediate updates together",
+      "api": "after_tool_progress",
+      "regions": [
+        {
+          "name": "after-tool-progress",
+          "role": "primary"
+        },
+        {
+          "name": "before-tool-call",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Run the count and locate the tool turn",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "after-tool-progress",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read messages, fractions and counts from the same update sequence",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "after-tool-progress",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

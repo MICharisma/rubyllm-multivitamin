@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "sulfur_bath.rb": {
+      "regions": [
+        {
+          "name": "heredoc",
+          "startLine": 16,
+          "endLine": 21,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "rubyllm-paint",
+          "startLine": 27,
+          "endLine": 27,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 14,
+            "endLine": 27,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "revised-prompt",
+          "startLine": 29,
+          "endLine": 33,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 8,
+            "endLine": 30,
+            "endColumn": 22
+          }
+        }
+      ]
+    }
+  }
+}

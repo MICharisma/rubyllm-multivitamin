@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "pastizzi.rb": {
+      "regions": [
+        {
+          "name": "hash",
+          "startLine": 15,
+          "endLine": 17,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 9
+          }
+        },
+        {
+          "name": "argumenterror",
+          "startLine": 26,
+          "endLine": 32,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 15,
+            "endLine": 30,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 33,
+          "endLine": 37,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 21,
+            "endLine": 36,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "fetch",
+          "startLine": 41,
+          "endLine": 44,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 19,
+            "endLine": 42,
+            "endColumn": 24
+          }
+        }
+      ]
+    }
+  }
+}

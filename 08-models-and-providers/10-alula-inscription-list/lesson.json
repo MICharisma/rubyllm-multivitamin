@@ -1,0 +1,58 @@
+{
+  "title": "AlUla inscription-list refresh",
+  "source": "inscription_refresh.rb",
+  "steps": [
+    {
+      "label": "Count the inscription registry before refresh",
+      "api": "size",
+      "regions": [
+        {
+          "name": "size",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask for only the remote registry and resolve a sample",
+      "api": "refresh",
+      "regions": [
+        {
+          "name": "refresh",
+          "role": "primary"
+        },
+        {
+          "name": "size",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare entry counts and look for a written registry",
+      "api": "File.file?",
+      "regions": [
+        {
+          "name": "file-file",
+          "role": "primary"
+        },
+        {
+          "name": "refresh",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Restore the bundled copy even after an error",
+      "api": "load_from_json",
+      "regions": [
+        {
+          "name": "load-from-json",
+          "role": "primary"
+        },
+        {
+          "name": "file-file",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

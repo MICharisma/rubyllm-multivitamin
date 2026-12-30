@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "weather_loop.rb": {
+      "regions": [
+        {
+          "name": "complete",
+          "startLine": 46,
+          "endLine": 47,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 36,
+            "endLine": 47,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "ask-later",
+          "startLine": 48,
+          "endLine": 49,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 20,
+            "endLine": 48,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "step",
+          "startLine": 50,
+          "endLine": 51,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 6,
+            "endLine": 50,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "step-4",
+          "startLine": 52,
+          "endLine": 52,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 13,
+            "endLine": 52,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "complete-5",
+          "startLine": 59,
+          "endLine": 63,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 8,
+            "endLine": 60,
+            "endColumn": 27
+          }
+        }
+      ]
+    }
+  }
+}

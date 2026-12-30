@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "lacquer_drawers.rb": {
+      "regions": [
+        {
+          "name": "array",
+          "startLine": 16,
+          "endLine": 21,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 9
+          }
+        },
+        {
+          "name": "rubyllm-embed",
+          "startLine": 25,
+          "endLine": 27,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 18,
+            "endLine": 27,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "vectors",
+          "startLine": 30,
+          "endLine": 33,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 8,
+            "endLine": 30,
+            "endColumn": 15
+          }
+        }
+      ]
+    }
+  }
+}

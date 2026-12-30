@@ -1,0 +1,54 @@
+{
+  "title": "Petra Siq water gate",
+  "source": "water_gate.rb",
+  "steps": [
+    {
+      "label": "Add cached and uncached input without counting missing values",
+      "api": "zip",
+      "regions": [
+        {
+          "name": "zip",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Set a budget for the Siq gate report",
+      "api": "with_max_output_tokens",
+      "regions": [
+        {
+          "name": "with-max-output-tokens",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pair Salma’s message with the speaking order",
+      "api": "GateBrief.new",
+      "regions": [
+        {
+          "name": "gatebrief-new",
+          "role": "primary"
+        },
+        {
+          "name": "with-max-output-tokens",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the span’s request limits and input charge",
+      "api": "gen_ai.usage.input_tokens",
+      "regions": [
+        {
+          "name": "water_gate_test.rb#gen-ai-usage-input-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "gatebrief-new",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

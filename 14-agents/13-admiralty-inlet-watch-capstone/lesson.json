@@ -1,0 +1,72 @@
+{
+  "title": "Admiralty Inlet watch capstone",
+  "source": "watch_capstone.rb",
+  "steps": [
+    {
+      "label": "Require the tide board for the watch",
+      "api": "tools",
+      "regions": [
+        {
+          "name": "tools",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Define the three times the relief needs",
+      "api": "schema",
+      "regions": [
+        {
+          "name": "schema",
+          "role": "primary"
+        },
+        {
+          "name": "tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Fill the structured card",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "schema",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Clear the shape for a prose follow-up about the lens",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the first card, second answer and supporting tool turn",
+      "api": "parsed",
+      "regions": [
+        {
+          "name": "parsed",
+          "role": "primary"
+        },
+        {
+          "name": "with-schema",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

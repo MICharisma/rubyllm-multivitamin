@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "tanbur_ledger.rb": {
+      "regions": [
+        {
+          "name": "line-for",
+          "startLine": 71,
+          "endLine": 77,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 8,
+            "endLine": 75,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "tokens-new",
+          "startLine": 79,
+          "endLine": 82,
+          "focus": {
+            "startLine": 79,
+            "startColumn": 22,
+            "endLine": 79,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "find",
+          "startLine": 83,
+          "endLine": 84,
+          "focus": {
+            "startLine": 83,
+            "startColumn": 31,
+            "endLine": 83,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "cost-for",
+          "startLine": 85,
+          "endLine": 87,
+          "focus": {
+            "startLine": 85,
+            "startColumn": 29,
+            "endLine": 85,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "watch-budget",
+          "startLine": 95,
+          "endLine": 101,
+          "focus": {
+            "startLine": 100,
+            "startColumn": 43,
+            "endLine": 100,
+            "endColumn": 55
+          }
+        }
+      ]
+    }
+  }
+}

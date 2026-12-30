@@ -1,0 +1,58 @@
+{
+  "title": "Mbarara ankole hide",
+  "source": "ankole_hide.rb",
+  "steps": [
+    {
+      "label": "Require an instructions file explicitly",
+      "api": "instructions",
+      "regions": [
+        {
+          "name": "instructions",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Construct the hide clerk under the local root",
+      "api": "new",
+      "regions": [
+        {
+          "name": "new",
+          "role": "primary"
+        },
+        {
+          "name": "instructions",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Catch the missing template during construction",
+      "api": "PromptNotFoundError",
+      "regions": [
+        {
+          "name": "promptnotfounderror",
+          "role": "primary"
+        },
+        {
+          "name": "new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep its diagnostic",
+      "api": "Result.new",
+      "regions": [
+        {
+          "name": "result-new",
+          "role": "primary"
+        },
+        {
+          "name": "promptnotfounderror",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

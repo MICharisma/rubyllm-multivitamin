@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "sidama.rb": {
+      "regions": [
+        {
+          "name": "thinking",
+          "startLine": 13,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 31,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 20,
+            "endLine": 32,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "content",
+          "startLine": 34,
+          "endLine": 37,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 21,
+            "endLine": 34,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "mats_silence.rb": {
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "startLine": 15,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 16,
+            "endLine": 15,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "rubyllm-transcribe",
+          "startLine": 21,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 13,
+            "endLine": 21,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "empty",
+          "startLine": 23,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 36,
+            "endLine": 26,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  }
+}

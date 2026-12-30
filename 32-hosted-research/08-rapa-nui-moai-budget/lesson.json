@@ -1,0 +1,58 @@
+{
+  "title": "Rapa Nui moai budget",
+  "source": "moai_budget.rb",
+  "steps": [
+    {
+      "label": "Wait for the coastal erosion survey",
+      "api": "wait",
+      "regions": [
+        {
+          "name": "wait",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Match the job receipt against two outcomes",
+      "api": "job.status",
+      "regions": [
+        {
+          "name": "job-status",
+          "role": "primary"
+        },
+        {
+          "name": "wait",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the brief and a follow-up ID",
+      "api": ":incomplete",
+      "regions": [
+        {
+          "name": "incomplete",
+          "role": "primary"
+        },
+        {
+          "name": "job-status",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Close a finished study without a follow-up",
+      "api": ":completed",
+      "regions": [
+        {
+          "name": "completed",
+          "role": "primary"
+        },
+        {
+          "name": "job-status",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

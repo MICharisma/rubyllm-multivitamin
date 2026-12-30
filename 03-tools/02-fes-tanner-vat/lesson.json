@@ -1,0 +1,58 @@
+{
+  "title": "Fes tanner vat card",
+  "source": "vat_card.rb",
+  "steps": [
+    {
+      "label": "Read the three vat cards",
+      "api": "Hash",
+      "regions": [
+        {
+          "name": "hash",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Supply a useful answer for an unknown vat",
+      "api": "Hash#fetch",
+      "regions": [
+        {
+          "name": "hash-fetch",
+          "role": "primary"
+        },
+        {
+          "name": "hash",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Save the request with a proc",
+      "api": "before_tool_call",
+      "regions": [
+        {
+          "name": "before-tool-call",
+          "role": "primary"
+        },
+        {
+          "name": "hash-fetch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Save the reply before reading the final answer",
+      "api": "after_tool_result",
+      "regions": [
+        {
+          "name": "after-tool-result",
+          "role": "primary"
+        },
+        {
+          "name": "before-tool-call",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

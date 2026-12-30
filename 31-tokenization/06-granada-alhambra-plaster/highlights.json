@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "plaster_card.rb": {
+      "regions": [
+        {
+          "name": "object",
+          "startLine": 14,
+          "endLine": 20,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "count-tokens",
+          "startLine": 28,
+          "endLine": 31,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 20,
+            "endLine": 31,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "with-schema",
+          "startLine": 32,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 26,
+            "endLine": 32,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "messages",
+          "startLine": 33,
+          "endLine": 34,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 58,
+            "endLine": 33,
+            "endColumn": 66
+          }
+        }
+      ]
+    }
+  }
+}

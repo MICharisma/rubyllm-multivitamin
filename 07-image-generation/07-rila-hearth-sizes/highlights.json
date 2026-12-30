@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "hearth_sizes.rb": {
+      "regions": [
+        {
+          "name": "heredoc",
+          "startLine": 16,
+          "endLine": 20,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "heredoc-2",
+          "startLine": 22,
+          "endLine": 26,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 4,
+            "endLine": 22,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "hash",
+          "startLine": 32,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 6,
+            "endLine": 32,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "transform-values",
+          "startLine": 33,
+          "endLine": 35,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 21,
+            "endLine": 33,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "keyword-splat",
+          "startLine": 36,
+          "endLine": 36,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 17,
+            "endLine": 36,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

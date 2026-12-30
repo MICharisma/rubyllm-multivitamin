@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "tivaevae_square.rb": {
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "startLine": 17,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 13,
+            "endLine": 17,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "rubyllm-moderate",
+          "startLine": 24,
+          "endLine": 24,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 36,
+            "endLine": 24,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "flagged",
+          "startLine": 27,
+          "endLine": 30,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 28,
+            "endLine": 27,
+            "endColumn": 36
+          }
+        }
+      ]
+    }
+  }
+}

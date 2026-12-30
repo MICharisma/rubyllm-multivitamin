@@ -1,0 +1,58 @@
+{
+  "title": "Svalbard seed-vault timeout",
+  "source": "vault_timeout.rb",
+  "steps": [
+    {
+      "label": "Set the general timeout",
+      "api": "request_timeout",
+      "regions": [
+        {
+          "name": "request-timeout",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the seed vault its own time limit",
+      "api": "RubyLLM.context",
+      "regions": [
+        {
+          "name": "rubyllm-context",
+          "role": "primary"
+        },
+        {
+          "name": "request-timeout",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Request the card on the vault chat",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-context",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the two deadlines after the call",
+      "api": "request_timeout",
+      "regions": [
+        {
+          "name": "request-timeout-4",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

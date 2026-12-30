@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "cable_check_in.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 42,
+          "endLine": 42,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 36,
+            "endLine": 42,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "ask-2",
+          "startLine": 43,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 21,
+            "endLine": 43,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "select",
+          "startLine": 44,
+          "endLine": 44,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 28,
+            "endLine": 44,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "attachments",
+          "startLine": 46,
+          "endLine": 50,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 57,
+            "endLine": 50,
+            "endColumn": 68
+          }
+        }
+      ]
+    }
+  }
+}

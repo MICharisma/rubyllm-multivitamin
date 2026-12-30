@@ -1,0 +1,44 @@
+{
+  "title": "Chisinau sunflower-press one-model rule",
+  "source": "sunflower_press.rb",
+  "steps": [
+    {
+      "label": "Prepare the press count with the first model",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Change the model for the hopper question",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later-2",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect why the two requests cannot share one batch",
+      "api": "rescue",
+      "regions": [
+        {
+          "name": "rescue",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

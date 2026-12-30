@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "skip_report.rb": {
+      "regions": [
+        {
+          "name": "integer",
+          "startLine": 18,
+          "endLine": 20,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 4,
+            "endLine": 19,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "with-schema",
+          "startLine": 44,
+          "endLine": 44,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 11,
+            "endLine": 44,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "chunk-content",
+          "startLine": 47,
+          "endLine": 49,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 18,
+            "endLine": 48,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "parsed",
+          "startLine": 51,
+          "endLine": 54,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 8,
+            "endLine": 53,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

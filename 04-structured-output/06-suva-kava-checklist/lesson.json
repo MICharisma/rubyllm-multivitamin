@@ -1,0 +1,72 @@
+{
+  "title": "Suva kava checklist",
+  "source": "kava_checklist.rb",
+  "steps": [
+    {
+      "label": "Name the kava checklist and type the readiness flag",
+      "api": "schema",
+      "regions": [
+        {
+          "name": "schema",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Model each signed check as an array entry",
+      "api": "steps",
+      "regions": [
+        {
+          "name": "steps",
+          "role": "primary"
+        },
+        {
+          "name": "schema",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pair an item name with a boolean in every entry",
+      "api": "items",
+      "regions": [
+        {
+          "name": "items",
+          "role": "primary"
+        },
+        {
+          "name": "steps",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Chain the checklist onto the order",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        },
+        {
+          "name": "items",
+          "role": "setup"
+        },
+        {
+          "name": "parsed",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Retrieve the serving record",
+      "api": "parsed",
+      "regions": [
+        {
+          "name": "parsed",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

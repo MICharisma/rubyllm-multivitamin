@@ -1,0 +1,44 @@
+{
+  "title": "Middle Point refused format",
+  "source": "middle_refusal.rb",
+  "steps": [
+    {
+      "label": "Read the Middle Point request",
+      "api": "HAIL",
+      "regions": [
+        {
+          "name": "hail",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask for an AIFF recording",
+      "api": "RubyLLM.speak",
+      "regions": [
+        {
+          "name": "rubyllm-speak",
+          "role": "primary"
+        },
+        {
+          "name": "hail",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Preserve the specific refusal and its message",
+      "api": "BadRequestError",
+      "regions": [
+        {
+          "name": "badrequesterror",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-speak",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

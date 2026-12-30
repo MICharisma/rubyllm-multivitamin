@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "stamp_size_refusal.rb": {
+      "regions": [
+        {
+          "name": "heredoc",
+          "startLine": 16,
+          "endLine": 20,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "rubyllm-paint",
+          "startLine": 25,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 63,
+            "endLine": 26,
+            "endColumn": 68
+          }
+        },
+        {
+          "name": "badrequesterror",
+          "startLine": 28,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 20,
+            "endLine": 28,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  }
+}

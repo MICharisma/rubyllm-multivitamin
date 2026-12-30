@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "water_ledger.rb": {
+      "regions": [
+        {
+          "name": "research-later",
+          "startLine": 15,
+          "endLine": 19,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 41,
+            "endLine": 15,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "zip",
+          "startLine": 20,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 40,
+            "endLine": 21,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "job-cost",
+          "startLine": 22,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 12,
+            "endLine": 24,
+            "endColumn": 20
+          }
+        }
+      ]
+    }
+  }
+}

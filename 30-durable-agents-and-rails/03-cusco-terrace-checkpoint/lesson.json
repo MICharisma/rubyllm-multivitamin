@@ -1,0 +1,58 @@
+{
+  "title": "Cusco terrace checkpoint",
+  "source": "terrace_checkpoint.rb",
+  "steps": [
+    {
+      "label": "Start the resumable terrace work",
+      "api": "step",
+      "regions": [
+        {
+          "name": "step",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Record each persisted move in the checkpoint",
+      "api": "advance!",
+      "regions": [
+        {
+          "name": "advance",
+          "role": "primary"
+        },
+        {
+          "name": "step",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Interrupt just the first execution after saving progress",
+      "api": "interrupt!",
+      "regions": [
+        {
+          "name": "interrupt",
+          "role": "primary"
+        },
+        {
+          "name": "advance",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "File the final terrace notice in its own stage",
+      "api": "step",
+      "regions": [
+        {
+          "name": "step-4",
+          "role": "primary"
+        },
+        {
+          "name": "interrupt",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

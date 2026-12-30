@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "jarabe_context.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-context",
+          "startLine": 32,
+          "endLine": 34,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 15,
+            "endLine": 32,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "moderate",
+          "startLine": 35,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 26,
+            "endLine": 35,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "model",
+          "startLine": 38,
+          "endLine": 41,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 8,
+            "endLine": 39,
+            "endColumn": 13
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "tannery_halt.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 44,
+          "endLine": 49,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 13,
+            "endLine": 47,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "cancel",
+          "startLine": 51,
+          "endLine": 53,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 15,
+            "endLine": 52,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "cancellederror",
+          "startLine": 54,
+          "endLine": 56,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 22,
+            "endLine": 54,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "chat-messages",
+          "startLine": 58,
+          "endLine": 58,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 54,
+            "endLine": 58,
+            "endColumn": 67
+          }
+        }
+      ]
+    }
+  }
+}

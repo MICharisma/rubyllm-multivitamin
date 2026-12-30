@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "salsa_plaza.rb": {
+      "regions": [
+        {
+          "name": "array",
+          "startLine": 16,
+          "endLine": 27,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 4,
+            "endLine": 18,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "top-n",
+          "startLine": 34,
+          "endLine": 34,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 76,
+            "endLine": 34,
+            "endColumn": 81
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 37,
+          "endLine": 40,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 34,
+            "endLine": 38,
+            "endColumn": 37
+          }
+        }
+      ]
+    }
+  }
+}

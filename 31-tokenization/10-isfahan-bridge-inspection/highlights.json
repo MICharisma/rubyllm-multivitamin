@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "bridge_inspection.rb": {
+      "regions": [
+        {
+          "name": "proc",
+          "startLine": 18,
+          "endLine": 22,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 15,
+            "endLine": 19,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "count-tokens",
+          "startLine": 25,
+          "endLine": 25,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 20,
+            "endLine": 25,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "before-request",
+          "startLine": 26,
+          "endLine": 28,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 7,
+            "endLine": 28,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "count-tokens-4",
+          "startLine": 29,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 21,
+            "endLine": 29,
+            "endColumn": 33
+          }
+        }
+      ]
+    }
+  }
+}

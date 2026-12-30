@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "log_boom.rb": {
+      "regions": [
+        {
+          "name": "progress",
+          "startLine": 33,
+          "endLine": 38,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 8,
+            "endLine": 35,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "before-tool-call",
+          "startLine": 80,
+          "endLine": 82,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 11,
+            "endLine": 81,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "after-tool-progress",
+          "startLine": 83,
+          "endLine": 83,
+          "focus": {
+            "startLine": 83,
+            "startColumn": 11,
+            "endLine": 83,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 85,
+          "endLine": 86,
+          "focus": {
+            "startLine": 85,
+            "startColumn": 20,
+            "endLine": 85,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 92,
+          "endLine": 96,
+          "focus": {
+            "startLine": 92,
+            "startColumn": 32,
+            "endLine": 92,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  }
+}

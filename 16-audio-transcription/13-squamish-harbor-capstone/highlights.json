@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "squamish_capstone.rb": {
+      "regions": [
+        {
+          "name": "prompt",
+          "startLine": 40,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 8,
+            "endLine": 43,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "timestamps",
+          "startLine": 44,
+          "endLine": 45,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 8,
+            "endLine": 44,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 46,
+          "endLine": 49,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 19,
+            "endLine": 49,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "content",
+          "startLine": 51,
+          "endLine": 54,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 21,
+            "endLine": 53,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "segments",
+          "startLine": 55,
+          "endLine": 59,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 8,
+            "endLine": 56,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

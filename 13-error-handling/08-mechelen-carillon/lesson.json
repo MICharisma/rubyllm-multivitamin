@@ -1,0 +1,44 @@
+{
+  "title": "Mechelen carillon",
+  "source": "carillon_tape.rb",
+  "steps": [
+    {
+      "label": "Inspect the practice tape locally",
+      "api": "Attachment.new",
+      "regions": [
+        {
+          "name": "attachment-new",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Catch the attempt to attach an unsupported recording",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "attachment-new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check whether a provider response exists alongside the MIME type",
+      "api": "response",
+      "regions": [
+        {
+          "name": "response",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

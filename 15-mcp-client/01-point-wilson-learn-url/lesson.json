@@ -1,0 +1,72 @@
+{
+  "title": "Point Wilson Learn URL",
+  "source": "tide_gauge_docs.rb",
+  "steps": [
+    {
+      "label": "Limit the remote documentation desk to search",
+      "api": "RubyLLM::MCP",
+      "regions": [
+        {
+          "name": "rubyllm-mcp",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Open the desk and the tide chat",
+      "api": "new",
+      "regions": [
+        {
+          "name": "new",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-mcp",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Require the search tool on the chat",
+      "api": "with_mcp",
+      "regions": [
+        {
+          "name": "with-mcp",
+          "role": "primary"
+        },
+        {
+          "name": "new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the tide gauge question",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-mcp",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Close the desk on either outcome",
+      "api": "ensure",
+      "regions": [
+        {
+          "name": "ensure",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

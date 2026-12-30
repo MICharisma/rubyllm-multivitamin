@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "commission_board.rb": {
+      "regions": [
+        {
+          "name": "chat-models",
+          "startLine": 34,
+          "endLine": 34,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 6,
+            "endLine": 34,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "by-provider",
+          "startLine": 35,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 33,
+            "endLine": 35,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "filter-map",
+          "startLine": 36,
+          "endLine": 36,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 29,
+            "endLine": 36,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "find",
+          "startLine": 37,
+          "endLine": 37,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 34,
+            "endLine": 37,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "context-window",
+          "startLine": 43,
+          "endLine": 47,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 63,
+            "endLine": 43,
+            "endColumn": 77
+          }
+        }
+      ]
+    }
+  }
+}

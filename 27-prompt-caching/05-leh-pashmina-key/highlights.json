@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "pashmina_key.rb": {
+      "regions": [
+        {
+          "name": "map",
+          "startLine": 14,
+          "endLine": 16,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 21,
+            "endLine": 14,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "cache-key",
+          "startLine": 24,
+          "endLine": 25,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 4,
+            "endLine": 25,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "with-caching",
+          "startLine": 33,
+          "endLine": 35,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 11,
+            "endLine": 33,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 37,
+          "endLine": 39,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 19,
+            "endLine": 37,
+            "endColumn": 22
+          }
+        }
+      ]
+    }
+  }
+}

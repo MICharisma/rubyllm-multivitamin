@@ -1,0 +1,58 @@
+{
+  "title": "Montevideo wool refusal",
+  "source": "wool_refusal.rb",
+  "steps": [
+    {
+      "label": "Choose the expected refusal for each file",
+      "api": "try_attachment",
+      "regions": [
+        {
+          "name": "try-attachment",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Count conversion attempts and decline a replacement",
+      "api": "convert_unsupported_attachments",
+      "regions": [
+        {
+          "name": "convert-unsupported-attachments",
+          "role": "primary"
+        },
+        {
+          "name": "try-attachment",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return the expected error and the callback count",
+      "api": "rescue",
+      "regions": [
+        {
+          "name": "rescue",
+          "role": "primary"
+        },
+        {
+          "name": "convert-unsupported-attachments",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish a local refusal from an HTTP response",
+      "api": "safe navigation",
+      "regions": [
+        {
+          "name": "safe-navigation",
+          "role": "primary"
+        },
+        {
+          "name": "rescue",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

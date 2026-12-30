@@ -1,0 +1,72 @@
+{
+  "title": "Vientiane pha-nung desk capstone",
+  "source": "pha_nung.rb",
+  "steps": [
+    {
+      "label": "Turn each named textile card into a pending chat",
+      "api": "transform_values",
+      "regions": [
+        {
+          "name": "transform-values",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Submit the values in card order",
+      "api": "RubyLLM.batch",
+      "regions": [
+        {
+          "name": "rubyllm-batch",
+          "role": "primary"
+        },
+        {
+          "name": "transform-values",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reopen the job using the provider ID",
+      "api": "Batch.find",
+      "regions": [
+        {
+          "name": "batch-find",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-batch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Update the original job and read its slots",
+      "api": "refresh",
+      "regions": [
+        {
+          "name": "refresh",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-batch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare both IDs and inspect the per-request states",
+      "api": "statuses",
+      "regions": [
+        {
+          "name": "statuses",
+          "role": "primary"
+        },
+        {
+          "name": "refresh",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

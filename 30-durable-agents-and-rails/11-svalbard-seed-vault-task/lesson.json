@@ -1,0 +1,72 @@
+{
+  "title": "Svalbard seed vault task",
+  "source": "seed_vault_task.rb",
+  "steps": [
+    {
+      "label": "Keep the task ID while closing the original client",
+      "api": "mcp_state",
+      "regions": [
+        {
+          "name": "mcp-state",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Queue the next vault reconciliation",
+      "api": "perform_later",
+      "regions": [
+        {
+          "name": "perform-later",
+          "role": "primary"
+        },
+        {
+          "name": "mcp-state",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reopen and poll once before scheduling another check",
+      "api": "set",
+      "regions": [
+        {
+          "name": "set",
+          "role": "primary"
+        },
+        {
+          "name": "perform-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Release this job’s clients even if polling fails",
+      "api": "close",
+      "regions": [
+        {
+          "name": "close",
+          "role": "primary"
+        },
+        {
+          "name": "set",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the final crate count and completion flag",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "perform-later",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

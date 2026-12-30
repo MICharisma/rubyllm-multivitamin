@@ -1,0 +1,44 @@
+{
+  "title": "Manaus açaí lot versus hail",
+  "source": "acai_lot.rb",
+  "steps": [
+    {
+      "label": "Send the full açaí lot card",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send only a hail to a fresh chat",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask-2",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare input and output lengths independently",
+      "api": "tokens",
+      "regions": [
+        {
+          "name": "tokens",
+          "role": "primary"
+        },
+        {
+          "name": "ask-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

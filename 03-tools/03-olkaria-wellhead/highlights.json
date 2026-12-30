@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "wellhead_card.rb": {
+      "regions": [
+        {
+          "name": "parameter",
+          "startLine": 21,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 4,
+            "endLine": 21,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "execute",
+          "startLine": 24,
+          "endLine": 30,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 8,
+            "endLine": 26,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "with-tool-options",
+          "startLine": 56,
+          "endLine": 59,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 11,
+            "endLine": 57,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

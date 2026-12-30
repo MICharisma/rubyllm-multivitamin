@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "shutter_timing.rb": {
+      "regions": [
+        {
+          "name": "stream",
+          "startLine": 59,
+          "endLine": 60,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 15,
+            "endLine": 59,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "max-tokens",
+          "startLine": 68,
+          "endLine": 73,
+          "focus": {
+            "startLine": 71,
+            "startColumn": 46,
+            "endLine": 71,
+            "endColumn": 57
+          }
+        },
+        {
+          "name": "with-max-output-tokens",
+          "startLine": 78,
+          "endLine": 81,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 11,
+            "endLine": 81,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "chunk-thinking",
+          "startLine": 86,
+          "endLine": 94,
+          "focus": {
+            "startLine": 90,
+            "startColumn": 28,
+            "endLine": 90,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  }
+}

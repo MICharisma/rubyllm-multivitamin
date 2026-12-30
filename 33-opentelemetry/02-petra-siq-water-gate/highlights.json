@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "water_gate.rb": {
+      "regions": [
+        {
+          "name": "zip",
+          "startLine": 14,
+          "endLine": 21,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 42,
+            "endLine": 16,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "with-max-output-tokens",
+          "startLine": 27,
+          "endLine": 31,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 9,
+            "endLine": 31,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "gatebrief-new",
+          "startLine": 32,
+          "endLine": 35,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 10,
+            "endLine": 34,
+            "endColumn": 23
+          }
+        }
+      ]
+    },
+    "water_gate_test.rb": {
+      "regions": [
+        {
+          "name": "gen-ai-usage-input-tokens",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 60,
+            "endLine": 23,
+            "endColumn": 85
+          }
+        }
+      ]
+    }
+  }
+}

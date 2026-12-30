@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "well_log.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 49,
+          "endLine": 50,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 21,
+            "endLine": 49,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "chunk-content",
+          "startLine": 51,
+          "endLine": 52,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 16,
+            "endLine": 51,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "io-flush",
+          "startLine": 54,
+          "endLine": 56,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 17,
+            "endLine": 56,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "message-content",
+          "startLine": 59,
+          "endLine": 59,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 25,
+            "endLine": 59,
+            "endColumn": 40
+          }
+        }
+      ]
+    }
+  }
+}

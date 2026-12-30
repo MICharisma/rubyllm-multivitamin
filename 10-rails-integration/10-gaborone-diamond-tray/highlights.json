@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "empty_tray.rb": {
+      "regions": [
+        {
+          "name": "validates",
+          "startLine": 29,
+          "endLine": 34,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 4,
+            "endLine": 33,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "create",
+          "startLine": 61,
+          "endLine": 61,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 24,
+            "endLine": 61,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "recordinvalid",
+          "startLine": 62,
+          "endLine": 67,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 27,
+            "endLine": 65,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 69,
+          "endLine": 72,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 18,
+            "endLine": 72,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "persisted",
+          "startLine": 74,
+          "endLine": 76,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 31,
+            "endLine": 76,
+            "endColumn": 41
+          }
+        }
+      ]
+    }
+  }
+}

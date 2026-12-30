@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "oyster_staff.rb": {
+      "regions": [
+        {
+          "name": "ask-later",
+          "startLine": 64,
+          "endLine": 68,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 11,
+            "endLine": 67,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "step",
+          "startLine": 70,
+          "endLine": 70,
+          "focus": {
+            "startLine": 70,
+            "startColumn": 11,
+            "endLine": 70,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "array",
+          "startLine": 71,
+          "endLine": 71,
+          "focus": {
+            "startLine": 71,
+            "startColumn": 47,
+            "endLine": 71,
+            "endColumn": 56
+          }
+        },
+        {
+          "name": "step-4",
+          "startLine": 72,
+          "endLine": 72,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 19,
+            "endLine": 72,
+            "endColumn": 23
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Brno puppet-string custom evaluator",
+  "source": "puppet_string.rb",
+  "steps": [
+    {
+      "label": "Keep general correctness and add a test for the bar",
+      "api": "evaluation",
+      "regions": [
+        {
+          "name": "evaluation",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Include Eliska and the string count as evidence",
+      "api": "heredoc",
+      "regions": [
+        {
+          "name": "heredoc",
+          "role": "primary"
+        },
+        {
+          "name": "evaluation",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Request the answer that both criteria will judge",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "heredoc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Run the two checks together",
+      "api": "run",
+      "regions": [
+        {
+          "name": "run",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

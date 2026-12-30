@@ -1,0 +1,44 @@
+{
+  "title": "Bilbao gantry retry knobs",
+  "source": "gantry_retries.rb",
+  "steps": [
+    {
+      "label": "Give the gantry a predictable retry schedule",
+      "api": "retry_backoff_factor",
+      "regions": [
+        {
+          "name": "retry-backoff-factor",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read torque through the adjusted context",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "retry-backoff-factor",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare retry counts and intervals after the reading",
+      "api": "max_retries",
+      "regions": [
+        {
+          "name": "max-retries",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

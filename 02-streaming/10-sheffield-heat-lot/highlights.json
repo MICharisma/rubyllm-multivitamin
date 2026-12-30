@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "heat_lot.rb": {
+      "regions": [
+        {
+          "name": "lambda",
+          "startLine": 46,
+          "endLine": 50,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 18,
+            "endLine": 47,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 51,
+          "endLine": 51,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 41,
+            "endLine": 51,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "message-content",
+          "startLine": 53,
+          "endLine": 53,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 25,
+            "endLine": 53,
+            "endColumn": 40
+          }
+        }
+      ]
+    }
+  }
+}

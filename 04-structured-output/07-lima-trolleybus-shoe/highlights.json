@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "shoe_ticket.rb": {
+      "regions": [
+        {
+          "name": "number",
+          "startLine": 19,
+          "endLine": 20,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 35,
+            "endLine": 19,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "required",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 21,
+            "endLine": 22,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "required-3",
+          "startLine": 24,
+          "endLine": 26,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 21,
+            "endLine": 25,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "with-schema",
+          "startLine": 55,
+          "endLine": 56,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 11,
+            "endLine": 55,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "parsed",
+          "startLine": 58,
+          "endLine": 60,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 8,
+            "endLine": 59,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

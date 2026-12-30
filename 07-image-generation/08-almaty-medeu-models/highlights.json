@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "medeu_models.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-paint",
+          "startLine": 26,
+          "endLine": 26,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 13,
+            "endLine": 26,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "image-paint",
+          "startLine": 27,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 43,
+            "endLine": 29,
+            "endColumn": 49
+          }
+        },
+        {
+          "name": "result-new",
+          "startLine": 31,
+          "endLine": 31,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 6,
+            "endLine": 31,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

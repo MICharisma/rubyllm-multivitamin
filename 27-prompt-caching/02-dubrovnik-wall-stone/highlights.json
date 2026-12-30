@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "wall_stone.rb": {
+      "regions": [
+        {
+          "name": "ttl",
+          "startLine": 31,
+          "endLine": 34,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 29,
+            "endLine": 32,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "with-caching",
+          "startLine": 37,
+          "endLine": 39,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 11,
+            "endLine": 39,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 40,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 11,
+            "endLine": 43,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "badrequesterror",
+          "startLine": 44,
+          "endLine": 47,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 20,
+            "endLine": 45,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  }
+}

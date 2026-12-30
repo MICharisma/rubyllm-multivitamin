@@ -1,0 +1,58 @@
+{
+  "title": "Skokomish pending ask raises",
+  "source": "estuary_latch.rb",
+  "steps": [
+    {
+      "label": "Make the estuary latch wait",
+      "api": "requires_approval",
+      "regions": [
+        {
+          "name": "requires-approval",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Start the gate question",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "requires-approval",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try a second question before resolving the first",
+      "api": "PendingToolCallsError",
+      "regions": [
+        {
+          "name": "pendingtoolcallserror",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Resolve the original call and finish its answer",
+      "api": "approve",
+      "regions": [
+        {
+          "name": "approve",
+          "role": "primary"
+        },
+        {
+          "name": "pendingtoolcallserror",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

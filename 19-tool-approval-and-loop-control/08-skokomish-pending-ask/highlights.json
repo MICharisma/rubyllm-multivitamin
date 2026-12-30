@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "estuary_latch.rb": {
+      "regions": [
+        {
+          "name": "requires-approval",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 4,
+            "endLine": 22,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 73,
+          "endLine": 76,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 11,
+            "endLine": 76,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "pendingtoolcallserror",
+          "startLine": 81,
+          "endLine": 90,
+          "focus": {
+            "startLine": 86,
+            "startColumn": 22,
+            "endLine": 86,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "approve",
+          "startLine": 92,
+          "endLine": 94,
+          "focus": {
+            "startLine": 93,
+            "startColumn": 11,
+            "endLine": 93,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

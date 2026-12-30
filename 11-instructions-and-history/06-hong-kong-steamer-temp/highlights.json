@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "steamer_clear.rb": {
+      "regions": [
+        {
+          "name": "with-temperature",
+          "startLine": 52,
+          "endLine": 55,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 11,
+            "endLine": 53,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "with-temperature-2",
+          "startLine": 57,
+          "endLine": 58,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 28,
+            "endLine": 57,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 59,
+          "endLine": 59,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 21,
+            "endLine": 59,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "temperature",
+          "startLine": 64,
+          "endLine": 66,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 13,
+            "endLine": 64,
+            "endColumn": 24
+          }
+        }
+      ]
+    }
+  }
+}

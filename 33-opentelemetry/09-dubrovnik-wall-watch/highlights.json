@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "wall_watch.rb": {
+      "regions": [
+        {
+          "name": "tracing-capture",
+          "startLine": 15,
+          "endLine": 17,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 18,
+            "endLine": 15,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "opentelemetry-disable",
+          "startLine": 18,
+          "endLine": 21,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 19,
+            "endLine": 19,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "in-span",
+          "startLine": 23,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 56,
+            "endLine": 24,
+            "endColumn": 63
+          }
+        }
+      ]
+    },
+    "wall_watch_test.rb": {
+      "regions": [
+        {
+          "name": "instrumentation-scope",
+          "startLine": 12,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 49,
+            "endLine": 15,
+            "endColumn": 70
+          }
+        }
+      ]
+    }
+  }
+}

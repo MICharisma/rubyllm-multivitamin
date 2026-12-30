@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "toub.rb": {
+      "regions": [
+        {
+          "name": "with-thinking",
+          "startLine": 39,
+          "endLine": 41,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 11,
+            "endLine": 39,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "with-model",
+          "startLine": 43,
+          "endLine": 48,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 11,
+            "endLine": 44,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "with-thinking-3",
+          "startLine": 49,
+          "endLine": 50,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 11,
+            "endLine": 49,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "signature",
+          "startLine": 52,
+          "endLine": 56,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 16,
+            "endLine": 54,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

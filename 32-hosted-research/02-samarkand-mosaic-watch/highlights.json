@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "mosaic_watch.rb": {
+      "regions": [
+        {
+          "name": "research-later",
+          "startLine": 21,
+          "endLine": 25,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 22,
+            "endLine": 21,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "job-message",
+          "startLine": 26,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 24,
+            "endLine": 26,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "job-refresh",
+          "startLine": 28,
+          "endLine": 34,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 8,
+            "endLine": 32,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "job-id",
+          "startLine": 35,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 51,
+            "endLine": 35,
+            "endColumn": 57
+          }
+        }
+      ]
+    }
+  }
+}

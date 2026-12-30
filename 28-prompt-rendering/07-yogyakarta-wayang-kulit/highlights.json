@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "wayang_kulit.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-agent",
+          "startLine": 15,
+          "endLine": 18,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 22,
+            "endLine": 15,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "new",
+          "startLine": 27,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 16,
+            "endLine": 30,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 31,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 22,
+            "endLine": 32,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "first",
+          "startLine": 34,
+          "endLine": 37,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 10,
+            "endLine": 36,
+            "endColumn": 15
+          }
+        }
+      ]
+    }
+  }
+}

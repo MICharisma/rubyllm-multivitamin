@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "lamp_current_docs.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-mcp",
+          "startLine": 35,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 13,
+            "endLine": 35,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "with-mcp",
+          "startLine": 40,
+          "endLine": 41,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 11,
+            "endLine": 40,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 43,
+          "endLine": 44,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 20,
+            "endLine": 43,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "close",
+          "startLine": 52,
+          "endLine": 54,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 12,
+            "endLine": 53,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

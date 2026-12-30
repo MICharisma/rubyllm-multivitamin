@@ -1,0 +1,44 @@
+{
+  "title": "Nouakchott clinic spare radio",
+  "source": "empty_context.rb",
+  "steps": [
+    {
+      "label": "Clear both keys on a disposable copy",
+      "api": "RubyLLM.context",
+      "regions": [
+        {
+          "name": "rubyllm-context",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the class of the configuration failure",
+      "api": "is_a?",
+      "regions": [
+        {
+          "name": "is-a",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-context",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Use the working chat to read the ledger",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "is-a",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

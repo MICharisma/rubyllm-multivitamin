@@ -1,0 +1,44 @@
+{
+  "title": "Sucre cistern board",
+  "source": "cistern_board.rb",
+  "steps": [
+    {
+      "label": "Resolve the cistern photograph relative to this script",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Attach the photo to the board question",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the reading and both token counts",
+      "api": "Message#tokens",
+      "regions": [
+        {
+          "name": "message-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

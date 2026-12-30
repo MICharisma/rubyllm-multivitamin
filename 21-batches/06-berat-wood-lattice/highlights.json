@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "wood_lattice.rb": {
+      "regions": [
+        {
+          "name": "ask-later",
+          "startLine": 19,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 11,
+            "endLine": 21,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "embed-later",
+          "startLine": 22,
+          "endLine": 26,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 26,
+            "endLine": 22,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "argumenterror",
+          "startLine": 27,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 11,
+            "endLine": 28,
+            "endColumn": 24
+          }
+        }
+      ]
+    }
+  }
+}

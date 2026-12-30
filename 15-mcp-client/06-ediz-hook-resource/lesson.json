@@ -1,0 +1,58 @@
+{
+  "title": "Ediz Hook resource attachment",
+  "source": "buoy_card.rb",
+  "steps": [
+    {
+      "label": "Read the buoy card from its Markdown URI",
+      "api": "resource",
+      "regions": [
+        {
+          "name": "resource",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Attach the resource to a battery question",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "resource",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the user turn’s attachment",
+      "api": "attachments",
+      "regions": [
+        {
+          "name": "attachments",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the URI, file name and type",
+      "api": "filename",
+      "regions": [
+        {
+          "name": "filename",
+          "role": "primary"
+        },
+        {
+          "name": "attachments",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

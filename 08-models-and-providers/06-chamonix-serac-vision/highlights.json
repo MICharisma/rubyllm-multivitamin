@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "serac_vision.rb": {
+      "regions": [
+        {
+          "name": "by-provider",
+          "startLine": 34,
+          "endLine": 34,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 36,
+            "endLine": 34,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "partition",
+          "startLine": 35,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 35,
+            "endLine": 35,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "find",
+          "startLine": 36,
+          "endLine": 36,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 22,
+            "endLine": 36,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "all",
+          "startLine": 38,
+          "endLine": 42,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 35,
+            "endLine": 42,
+            "endColumn": 39
+          }
+        }
+      ]
+    }
+  }
+}

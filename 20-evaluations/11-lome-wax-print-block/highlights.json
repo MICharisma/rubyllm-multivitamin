@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "wax_print_block.rb": {
+      "regions": [
+        {
+          "name": "heredoc",
+          "startLine": 26,
+          "endLine": 30,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 6,
+            "endLine": 26,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 31,
+          "endLine": 35,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 11,
+            "endLine": 34,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "run",
+          "startLine": 37,
+          "endLine": 42,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 22,
+            "endLine": 40,
+            "endColumn": 27
+          }
+        }
+      ]
+    }
+  }
+}

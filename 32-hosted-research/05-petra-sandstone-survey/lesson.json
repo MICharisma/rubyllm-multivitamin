@@ -1,0 +1,44 @@
+{
+  "title": "Petra sandstone survey",
+  "source": "sandstone_survey.rb",
+  "steps": [
+    {
+      "label": "Give Petra’s survey pages printable labels",
+      "api": "Data.define",
+      "regions": [
+        {
+          "name": "data-define",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Attach the survey and disable outside tools",
+      "api": "with:",
+      "regions": [
+        {
+          "name": "with",
+          "role": "primary"
+        },
+        {
+          "name": "data-define",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep only citations with a starting page",
+      "api": "filter_map",
+      "regions": [
+        {
+          "name": "filter-map",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

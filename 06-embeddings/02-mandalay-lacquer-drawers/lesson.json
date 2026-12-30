@@ -1,0 +1,44 @@
+{
+  "title": "Mandalay lacquer drawers",
+  "source": "lacquer_drawers.rb",
+  "steps": [
+    {
+      "label": "Put the four drawer labels in order",
+      "api": "Array",
+      "regions": [
+        {
+          "name": "array",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Embed all four notes in one request",
+      "api": "RubyLLM.embed",
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "role": "primary"
+        },
+        {
+          "name": "array",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the batch aligned with the original drawers",
+      "api": "vectors",
+      "regions": [
+        {
+          "name": "vectors",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-embed",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

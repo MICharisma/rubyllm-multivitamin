@@ -1,0 +1,58 @@
+{
+  "title": "Maun flood-gauge clerk",
+  "source": "gauge_clerk.rb",
+  "steps": [
+    {
+      "label": "Look up the Maun gauge clerk",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the family and input and output limits",
+      "api": "context_window",
+      "regions": [
+        {
+          "name": "context-window",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Test tools, vision and structured output separately",
+      "api": "supports?",
+      "regions": [
+        {
+          "name": "supports",
+          "role": "primary"
+        },
+        {
+          "name": "context-window",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read both token prices",
+      "api": "price",
+      "regions": [
+        {
+          "name": "price",
+          "role": "primary"
+        },
+        {
+          "name": "supports",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

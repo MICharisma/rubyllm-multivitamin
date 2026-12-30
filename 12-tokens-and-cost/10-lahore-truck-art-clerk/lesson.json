@@ -1,0 +1,58 @@
+{
+  "title": "Lahore truck-art unpriced clerk",
+  "source": "truck_art.rb",
+  "steps": [
+    {
+      "label": "Request the truck painter’s card",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pair an unlisted model with bare usage counts",
+      "api": "Model.default",
+      "regions": [
+        {
+          "name": "model-default",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Look for a price and a registry warning",
+      "api": "price",
+      "regions": [
+        {
+          "name": "price",
+          "role": "primary"
+        },
+        {
+          "name": "model-default",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the reported and unpriced cases",
+      "api": "cost_for",
+      "regions": [
+        {
+          "name": "cost-for",
+          "role": "primary"
+        },
+        {
+          "name": "price",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

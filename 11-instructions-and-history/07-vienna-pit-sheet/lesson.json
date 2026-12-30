@@ -1,0 +1,44 @@
+{
+  "title": "Vienna pit-part sheet",
+  "source": "pit_sheet.rb",
+  "steps": [
+    {
+      "label": "Read the pit sheet",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pick the standing orders and assignment by role",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the sizes of the system and user messages",
+      "api": "length",
+      "regions": [
+        {
+          "name": "length",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

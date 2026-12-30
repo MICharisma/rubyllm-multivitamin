@@ -1,0 +1,44 @@
+{
+  "title": "Quito pendulum pair",
+  "source": "pendulum_pair.rb",
+  "steps": [
+    {
+      "label": "Request two views of the pendulum in one call",
+      "api": "RubyLLM.paint",
+      "regions": [
+        {
+          "name": "rubyllm-paint",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the first image’s token count",
+      "api": "fetch",
+      "regions": [
+        {
+          "name": "fetch",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-paint",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the second output separately",
+      "api": "fetch",
+      "regions": [
+        {
+          "name": "fetch-3",
+          "role": "primary"
+        },
+        {
+          "name": "fetch",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

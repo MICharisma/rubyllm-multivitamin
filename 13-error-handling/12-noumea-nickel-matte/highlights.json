@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "fallback_hooks.rb": {
+      "regions": [
+        {
+          "name": "request-timeout",
+          "startLine": 55,
+          "endLine": 60,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 17,
+            "endLine": 59,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "with-fallbacks",
+          "startLine": 68,
+          "endLine": 68,
+          "focus": {
+            "startLine": 68,
+            "startColumn": 13,
+            "endLine": 68,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "before-fallback",
+          "startLine": 69,
+          "endLine": 76,
+          "focus": {
+            "startLine": 69,
+            "startColumn": 13,
+            "endLine": 69,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "after-fallback",
+          "startLine": 77,
+          "endLine": 83,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 13,
+            "endLine": 77,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "message-model",
+          "startLine": 85,
+          "endLine": 89,
+          "focus": {
+            "startLine": 88,
+            "startColumn": 16,
+            "endLine": 88,
+            "endColumn": 29
+          }
+        }
+      ]
+    }
+  }
+}

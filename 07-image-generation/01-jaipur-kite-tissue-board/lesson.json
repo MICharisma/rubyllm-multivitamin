@@ -1,0 +1,44 @@
+{
+  "title": "Jaipur kite-tissue board",
+  "source": "kite_tissue.rb",
+  "steps": [
+    {
+      "label": "Set the colors and quantities on the kite loft board",
+      "api": "heredoc",
+      "regions": [
+        {
+          "name": "heredoc",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request the board as a watercolor",
+      "api": "RubyLLM.paint",
+      "regions": [
+        {
+          "name": "rubyllm-paint",
+          "role": "primary"
+        },
+        {
+          "name": "heredoc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check how the image arrived and which model drew it",
+      "api": "base64?",
+      "regions": [
+        {
+          "name": "base64",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-paint",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Lilliwaup concurrency threads",
+  "source": "creek_and_boom.rb",
+  "steps": [
+    {
+      "label": "Log which worker handled a tool",
+      "api": "Thread",
+      "regions": [
+        {
+          "name": "thread",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Allow both creek tools to run concurrently",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "thread",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match the tool turn to its workers",
+      "api": "tool_call?",
+      "regions": [
+        {
+          "name": "tool-call",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the recorded names and thread IDs",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "tool-call",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

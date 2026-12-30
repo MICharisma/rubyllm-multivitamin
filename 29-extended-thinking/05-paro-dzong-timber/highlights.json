@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "dzong.rb": {
+      "regions": [
+        {
+          "name": "with-thinking",
+          "startLine": 28,
+          "endLine": 28,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 48,
+            "endLine": 28,
+            "endColumn": 56
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 29,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 19,
+            "endLine": 30,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "signature",
+          "startLine": 32,
+          "endLine": 36,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 8,
+            "endLine": 34,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

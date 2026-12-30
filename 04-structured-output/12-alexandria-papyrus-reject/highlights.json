@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "papyrus_reject.rb": {
+      "regions": [
+        {
+          "name": "any-of",
+          "startLine": 43,
+          "endLine": 48,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 4,
+            "endLine": 45,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "missingshelfmark",
+          "startLine": 75,
+          "endLine": 80,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 12,
+            "endLine": 77,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "rescue",
+          "startLine": 91,
+          "endLine": 96,
+          "focus": {
+            "startLine": 94,
+            "startColumn": 6,
+            "endLine": 94,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "with-schema",
+          "startLine": 98,
+          "endLine": 100,
+          "focus": {
+            "startLine": 98,
+            "startColumn": 11,
+            "endLine": 98,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "parsed",
+          "startLine": 102,
+          "endLine": 105,
+          "focus": {
+            "startLine": 105,
+            "startColumn": 8,
+            "endLine": 105,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

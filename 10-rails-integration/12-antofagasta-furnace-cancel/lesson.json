@@ -1,0 +1,58 @@
+{
+  "title": "Antofagasta flash-furnace cancel",
+  "source": "furnace_cancel.rb",
+  "steps": [
+    {
+      "label": "Read a furnace notice until text arrives",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Stop on the second piece and sample the flag",
+      "api": "cancel",
+      "regions": [
+        {
+          "name": "cancel",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Catch the specific cancellation",
+      "api": "CancelledError",
+      "regions": [
+        {
+          "name": "cancellederror",
+          "role": "primary"
+        },
+        {
+          "name": "cancel",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count assistant rows left on the furnace log",
+      "api": "where",
+      "regions": [
+        {
+          "name": "where",
+          "role": "primary"
+        },
+        {
+          "name": "cancellederror",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

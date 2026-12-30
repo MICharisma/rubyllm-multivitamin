@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "retracted_current.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 52,
+          "endLine": 55,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 20,
+            "endLine": 54,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "messages",
+          "startLine": 57,
+          "endLine": 59,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 11,
+            "endLine": 58,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "ask-3",
+          "startLine": 60,
+          "endLine": 60,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 23,
+            "endLine": 60,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "any",
+          "startLine": 67,
+          "endLine": 70,
+          "focus": {
+            "startLine": 68,
+            "startColumn": 48,
+            "endLine": 68,
+            "endColumn": 52
+          }
+        }
+      ]
+    }
+  }
+}

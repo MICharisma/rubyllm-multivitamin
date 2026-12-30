@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "cabinet_clear.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 50,
+          "endLine": 53,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 21,
+            "endLine": 52,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "with-instructions",
+          "startLine": 55,
+          "endLine": 56,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 29,
+            "endLine": 55,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "ask-3",
+          "startLine": 57,
+          "endLine": 57,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 19,
+            "endLine": 57,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 64,
+          "endLine": 64,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 29,
+            "endLine": 64,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

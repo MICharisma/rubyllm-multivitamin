@@ -1,0 +1,72 @@
+{
+  "title": "Iguazú trail research desk",
+  "source": "trail_desk.rb",
+  "steps": [
+    {
+      "label": "Give each bank of the falls a different question",
+      "api": "Study.new",
+      "regions": [
+        {
+          "name": "study-new",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Submit both before waiting on either",
+      "api": "research_later",
+      "regions": [
+        {
+          "name": "research-later",
+          "role": "primary"
+        },
+        {
+          "name": "study-new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Preserve both IDs if a study fails",
+      "api": "job.wait",
+      "regions": [
+        {
+          "name": "job-wait",
+          "role": "primary"
+        },
+        {
+          "name": "research-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match each report to its bank",
+      "api": "zip",
+      "regions": [
+        {
+          "name": "zip",
+          "role": "primary"
+        },
+        {
+          "name": "job-wait",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Hand over shared citations, usage and job IDs",
+      "api": "group_by",
+      "regions": [
+        {
+          "name": "group-by",
+          "role": "primary"
+        },
+        {
+          "name": "zip",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

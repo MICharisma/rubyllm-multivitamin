@@ -1,0 +1,58 @@
+{
+  "title": "Yogyakarta wayang kulit",
+  "source": "wayang_kulit.rb",
+  "steps": [
+    {
+      "label": "Leave the puppet clerk without declared instructions",
+      "api": "RubyLLM::Agent",
+      "regions": [
+        {
+          "name": "rubyllm-agent",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Create the clerk where there is no matching template",
+      "api": "new",
+      "regions": [
+        {
+          "name": "new",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-agent",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Request the cue for Wayan",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which role begins the conversation",
+      "api": "first",
+      "regions": [
+        {
+          "name": "first",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

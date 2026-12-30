@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "sounding_pole.rb": {
+      "regions": [
+        {
+          "name": "lambda",
+          "startLine": 71,
+          "endLine": 74,
+          "focus": {
+            "startLine": 71,
+            "startColumn": 16,
+            "endLine": 71,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "times",
+          "startLine": 75,
+          "endLine": 82,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 13,
+            "endLine": 77,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "count",
+          "startLine": 84,
+          "endLine": 86,
+          "focus": {
+            "startLine": 86,
+            "startColumn": 11,
+            "endLine": 86,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "proc-call",
+          "startLine": 88,
+          "endLine": 92,
+          "focus": {
+            "startLine": 91,
+            "startColumn": 8,
+            "endLine": 91,
+            "endColumn": 20
+          }
+        }
+      ]
+    }
+  }
+}

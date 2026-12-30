@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "quarry_stop.rb": {
+      "regions": [
+        {
+          "name": "cancel",
+          "startLine": 40,
+          "endLine": 43,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 28,
+            "endLine": 42,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "cancellederror",
+          "startLine": 44,
+          "endLine": 50,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 20,
+            "endLine": 48,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "cancelled",
+          "startLine": 51,
+          "endLine": 53,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 55,
+            "endLine": 52,
+            "endColumn": 65
+          }
+        }
+      ]
+    }
+  }
+}

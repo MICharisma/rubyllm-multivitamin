@@ -1,0 +1,44 @@
+{
+  "title": "Kampala bark cloth",
+  "source": "bark_empty.rb",
+  "steps": [
+    {
+      "label": "Request a rank with no bark-cloth candidates",
+      "api": "RubyLLM.rerank",
+      "regions": [
+        {
+          "name": "rubyllm-rerank",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish a local argument error from a provider refusal",
+      "api": "rescue",
+      "regions": [
+        {
+          "name": "rescue",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-rerank",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect both the count and the error",
+      "api": "Result.new",
+      "regions": [
+        {
+          "name": "result-new",
+          "role": "primary"
+        },
+        {
+          "name": "rescue",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

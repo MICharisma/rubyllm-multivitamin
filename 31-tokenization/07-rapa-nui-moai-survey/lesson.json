@@ -1,0 +1,58 @@
+{
+  "title": "Rapa Nui moai survey",
+  "source": "moai_survey.rb",
+  "steps": [
+    {
+      "label": "Pair Hina’s question with the survey PDF",
+      "api": "FieldSheet.new",
+      "regions": [
+        {
+          "name": "fieldsheet-new",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Stage the attachment on a pending turn",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        },
+        {
+          "name": "fieldsheet-new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count the request as staged",
+      "api": "count_tokens",
+      "regions": [
+        {
+          "name": "count-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the file name and pending state",
+      "api": "attachments",
+      "regions": [
+        {
+          "name": "attachments",
+          "role": "primary"
+        },
+        {
+          "name": "count-tokens",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

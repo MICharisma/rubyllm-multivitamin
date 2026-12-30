@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "heat_cancel.rb": {
+      "regions": [
+        {
+          "name": "snapshot",
+          "startLine": 12,
+          "endLine": 12,
+          "focus": {
+            "startLine": 12,
+            "startColumn": 2,
+            "endLine": 12,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "research-later",
+          "startLine": 17,
+          "endLine": 21,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 41,
+            "endLine": 17,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "cancel",
+          "startLine": 22,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 4,
+            "endLine": 23,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "rubyllm-researchjob-error",
+          "startLine": 25,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 11,
+            "endLine": 28,
+            "endColumn": 38
+          }
+        }
+      ]
+    }
+  }
+}

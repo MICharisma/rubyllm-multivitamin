@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "net_switch.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 47,
+          "endLine": 47,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 22,
+            "endLine": 47,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "with-model",
+          "startLine": 48,
+          "endLine": 53,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 12,
+            "endLine": 49,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "ask-3",
+          "startLine": 54,
+          "endLine": 54,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 24,
+            "endLine": 54,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "model",
+          "startLine": 59,
+          "endLine": 61,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 16,
+            "endLine": 59,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

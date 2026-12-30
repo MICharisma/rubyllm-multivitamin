@@ -1,0 +1,44 @@
+{
+  "title": "Mindelo morna alias",
+  "source": "morna_alias.rb",
+  "steps": [
+    {
+      "label": "Resolve the stage name on its own",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Qualify the same alias twice",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find-2",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which actual model each carrier chose",
+      "api": "provider",
+      "regions": [
+        {
+          "name": "provider",
+          "role": "primary"
+        },
+        {
+          "name": "find-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

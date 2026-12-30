@@ -1,0 +1,58 @@
+{
+  "title": "Indian Island known-speaker clips",
+  "source": "indian_speakers.rb",
+  "steps": [
+    {
+      "label": "Pair Alden and Calder with their own reference clips",
+      "api": "Hash",
+      "regions": [
+        {
+          "name": "hash",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Draw names and files from the same ordered table",
+      "api": "speaker_references",
+      "regions": [
+        {
+          "name": "speaker-references",
+          "role": "primary"
+        },
+        {
+          "name": "hash",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Collect the speaker labels from the returned turns",
+      "api": "filter_map",
+      "regions": [
+        {
+          "name": "filter-map",
+          "role": "primary"
+        },
+        {
+          "name": "speaker-references",
+          "role": "setup"
+        },
+        {
+          "name": "segments",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Preserve both the transcript and speaker sequence",
+      "api": "segments",
+      "regions": [
+        {
+          "name": "segments",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

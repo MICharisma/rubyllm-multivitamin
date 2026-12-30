@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "freshwater_vocab.rb": {
+      "regions": [
+        {
+          "name": "vocabulary",
+          "startLine": 16,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 4,
+            "endLine": 17,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "prompt",
+          "startLine": 23,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 8,
+            "endLine": 26,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "transcription-text",
+          "startLine": 29,
+          "endLine": 29,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 23,
+            "endLine": 29,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

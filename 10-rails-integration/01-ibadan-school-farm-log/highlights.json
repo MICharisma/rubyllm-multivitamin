@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "farm_log.rb": {
+      "regions": [
+        {
+          "name": "acts-as-chat",
+          "startLine": 15,
+          "endLine": 20,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 4,
+            "endLine": 17,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "acts-as-message",
+          "startLine": 22,
+          "endLine": 27,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 4,
+            "endLine": 24,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 57,
+          "endLine": 60,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 18,
+            "endLine": 60,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 62,
+          "endLine": 68,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 32,
+            "endLine": 65,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "create",
+          "startLine": 73,
+          "endLine": 76,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 14,
+            "endLine": 75,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

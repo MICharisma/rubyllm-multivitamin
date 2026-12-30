@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "sillar_quarry.rb": {
+      "regions": [
+        {
+          "name": "map",
+          "startLine": 31,
+          "endLine": 31,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 48,
+            "endLine": 31,
+            "endColumn": 54
+          }
+        },
+        {
+          "name": "fetch",
+          "startLine": 32,
+          "endLine": 33,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 21,
+            "endLine": 33,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "bay",
+          "startLine": 36,
+          "endLine": 39,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 8,
+            "endLine": 37,
+            "endColumn": 11
+          }
+        }
+      ]
+    }
+  }
+}

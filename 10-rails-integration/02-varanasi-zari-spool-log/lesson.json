@@ -1,0 +1,58 @@
+{
+  "title": "Varanasi zari-spool log",
+  "source": "spool_log.rb",
+  "steps": [
+    {
+      "label": "File the spool card without a request",
+      "api": "add_message",
+      "regions": [
+        {
+          "name": "add-message",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask which rack holds the gold",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "add-message",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Load the same log through a fresh record",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare stored roles in ID order and locate the saved reply",
+      "api": "pluck",
+      "regions": [
+        {
+          "name": "pluck",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

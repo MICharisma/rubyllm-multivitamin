@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "terrace_drains.rb": {
+      "regions": [
+        {
+          "name": "drains",
+          "startLine": 14,
+          "endLine": 14,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 2,
+            "endLine": 14,
+            "endColumn": 8
+          }
+        },
+        {
+          "name": "each-with-object",
+          "startLine": 17,
+          "endLine": 19,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 15,
+            "endLine": 19,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "workflow-step",
+          "startLine": 20,
+          "endLine": 22,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 28,
+            "endLine": 20,
+            "endColumn": 41
+          }
+        }
+      ]
+    },
+    "terrace_drains_test.rb": {
+      "regions": [
+        {
+          "name": "parent-span-id",
+          "startLine": 15,
+          "endLine": 20,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 50,
+            "endLine": 17,
+            "endColumn": 64
+          }
+        }
+      ]
+    }
+  }
+}

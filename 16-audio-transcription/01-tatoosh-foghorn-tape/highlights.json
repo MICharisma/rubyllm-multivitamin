@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "tatoosh_foghorn.rb": {
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "startLine": 16,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 16,
+            "endLine": 16,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "rubyllm-transcribe",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 13,
+            "endLine": 22,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "class",
+          "startLine": 24,
+          "endLine": 28,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 20,
+            "endLine": 27,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

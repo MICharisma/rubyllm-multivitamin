@@ -1,0 +1,58 @@
+{
+  "title": "Kilisut Harbor diarized watch",
+  "source": "kilisut_diarize.rb",
+  "steps": [
+    {
+      "label": "Locate the harbor conversation",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Choose a model that separates speakers",
+      "api": "RubyLLM.transcribe",
+      "regions": [
+        {
+          "name": "rubyllm-transcribe",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the talk turns alongside the full transcript",
+      "api": "segments",
+      "regions": [
+        {
+          "name": "segments",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-transcribe",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Print each speaker and their words together",
+      "api": "each",
+      "regions": [
+        {
+          "name": "each",
+          "role": "primary"
+        },
+        {
+          "name": "segments",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

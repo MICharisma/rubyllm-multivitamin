@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "watch_capstone.rb": {
+      "regions": [
+        {
+          "name": "tools",
+          "startLine": 36,
+          "endLine": 40,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 4,
+            "endLine": 38,
+            "endColumn": 9
+          }
+        },
+        {
+          "name": "schema",
+          "startLine": 50,
+          "endLine": 55,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 4,
+            "endLine": 50,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 79,
+          "endLine": 79,
+          "focus": {
+            "startLine": 79,
+            "startColumn": 22,
+            "endLine": 79,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "with-schema",
+          "startLine": 80,
+          "endLine": 82,
+          "focus": {
+            "startLine": 80,
+            "startColumn": 24,
+            "endLine": 80,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "parsed",
+          "startLine": 85,
+          "endLine": 91,
+          "focus": {
+            "startLine": 85,
+            "startColumn": 8,
+            "endLine": 85,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

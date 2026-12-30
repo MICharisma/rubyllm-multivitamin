@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "banco_brick.rb": {
+      "regions": [
+        {
+          "name": "require-relative",
+          "startLine": 22,
+          "endLine": 23,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 6,
+            "endLine": 23,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "save",
+          "startLine": 24,
+          "endLine": 26,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 13,
+            "endLine": 26,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "stringio-new",
+          "startLine": 28,
+          "endLine": 31,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 15,
+            "endLine": 28,
+            "endColumn": 27
+          }
+        }
+      ]
+    },
+    "app/evals/mopti_brick_evaluation.rb": {
+      "regions": [
+        {
+          "name": "dataset",
+          "startLine": 6,
+          "endLine": 8,
+          "focus": {
+            "startLine": 7,
+            "startColumn": 2,
+            "endLine": 7,
+            "endColumn": 9
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 23,
+          "endLine": 26,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 9,
+            "endLine": 26,
+            "endColumn": 12
+          }
+        }
+      ]
+    }
+  }
+}

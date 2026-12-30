@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "faralae_ruffle.rb": {
+      "regions": [
+        {
+          "name": "evaluator",
+          "startLine": 15,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 14,
+            "endLine": 15,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "heredoc",
+          "startLine": 23,
+          "endLine": 28,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 6,
+            "endLine": 24,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 29,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 11,
+            "endLine": 32,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "assert-match",
+          "startLine": 35,
+          "endLine": 39,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 6,
+            "endLine": 36,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

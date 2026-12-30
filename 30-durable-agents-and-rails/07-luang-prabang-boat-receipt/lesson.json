@@ -1,0 +1,72 @@
+{
+  "title": "Luang Prabang boat receipt",
+  "source": "boat_receipt.rb",
+  "steps": [
+    {
+      "label": "Keep one receipt per manifest in the database",
+      "api": "index",
+      "regions": [
+        {
+          "name": "index",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Lose the first reply after the receipt is already on file",
+      "api": "find_or_create_by!",
+      "regions": [
+        {
+          "name": "find-or-create-by",
+          "role": "primary"
+        },
+        {
+          "name": "index",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Catch the lost result while the question stays open",
+      "api": "step",
+      "regions": [
+        {
+          "name": "step",
+          "role": "primary"
+        },
+        {
+          "name": "find-or-create-by",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return the existing receipt on retry",
+      "api": "increment!",
+      "regions": [
+        {
+          "name": "increment",
+          "role": "primary"
+        },
+        {
+          "name": "find-or-create-by",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare attempts, receipts and actual sacks",
+      "api": "complete",
+      "regions": [
+        {
+          "name": "complete",
+          "role": "primary"
+        },
+        {
+          "name": "increment",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

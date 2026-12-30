@@ -1,0 +1,26 @@
+{
+  "feature": "prompt-rendering",
+  "title": "Prompt rendering",
+  "covers": [
+    "in_root",
+    "render_prompt",
+    "with_instructions",
+    "Result.new",
+    "RubyLLM::Error",
+    "PromptNotFoundError",
+    "superclass",
+    "Hash",
+    "Prompt.roots",
+    "RubyLLM::Agent",
+    "new",
+    "ask",
+    "first",
+    "instructions",
+    "fetch",
+    "ArgumentError",
+    "slice",
+    "find",
+    "content",
+    "messages"
+  ]
+}

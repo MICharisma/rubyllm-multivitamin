@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "thuya_chest.rb": {
+      "regions": [
+        {
+          "name": "argumenterror",
+          "startLine": 32,
+          "endLine": 37,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 13,
+            "endLine": 35,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "with-caching",
+          "startLine": 39,
+          "endLine": 39,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 24,
+            "endLine": 39,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 40,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 19,
+            "endLine": 43,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "result-new",
+          "startLine": 45,
+          "endLine": 45,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 6,
+            "endLine": 45,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

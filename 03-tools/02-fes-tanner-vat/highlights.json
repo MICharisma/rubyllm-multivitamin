@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "vat_card.rb": {
+      "regions": [
+        {
+          "name": "hash",
+          "startLine": 23,
+          "endLine": 27,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 4,
+            "endLine": 23,
+            "endColumn": 8
+          }
+        },
+        {
+          "name": "hash-fetch",
+          "startLine": 29,
+          "endLine": 31,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 11,
+            "endLine": 30,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "before-tool-call",
+          "startLine": 60,
+          "endLine": 64,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 11,
+            "endLine": 64,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "after-tool-result",
+          "startLine": 65,
+          "endLine": 66,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 11,
+            "endLine": 65,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

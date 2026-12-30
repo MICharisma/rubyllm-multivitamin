@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "anvil_handover.rb": {
+      "regions": [
+        {
+          "name": "save",
+          "startLine": 40,
+          "endLine": 42,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 12,
+            "endLine": 42,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "file-binwrite",
+          "startLine": 43,
+          "endLine": 45,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 6,
+            "endLine": 45,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 47,
+          "endLine": 50,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 34,
+            "endLine": 50,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "message-content",
+          "startLine": 52,
+          "endLine": 57,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 16,
+            "endLine": 55,
+            "endColumn": 30
+          }
+        }
+      ]
+    }
+  }
+}

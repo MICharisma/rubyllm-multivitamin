@@ -1,0 +1,72 @@
+{
+  "title": "Apia siapo print",
+  "source": "siapo_desk.rb",
+  "steps": [
+    {
+      "label": "Screen the whole print queue before choosing a slip",
+      "api": "RubyLLM.moderate",
+      "regions": [
+        {
+          "name": "rubyllm-moderate",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep every verdict in submission order",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-moderate",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Stop when no slip was cleared",
+      "api": "index",
+      "regions": [
+        {
+          "name": "index",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send only the first cleared slip to the clerk",
+      "api": "fetch",
+      "regions": [
+        {
+          "name": "fetch",
+          "role": "primary"
+        },
+        {
+          "name": "index",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Save the roles with the brief",
+      "api": "messages",
+      "regions": [
+        {
+          "name": "messages",
+          "role": "primary"
+        },
+        {
+          "name": "fetch",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "pendulum_pair.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-paint",
+          "startLine": 31,
+          "endLine": 31,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 72,
+            "endLine": 31,
+            "endColumn": 78
+          }
+        },
+        {
+          "name": "fetch",
+          "startLine": 33,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 36,
+            "endLine": 35,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "fetch-3",
+          "startLine": 36,
+          "endLine": 37,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 37,
+            "endLine": 36,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  }
+}

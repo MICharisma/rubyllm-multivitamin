@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "cork.rb": {
+      "regions": [
+        {
+          "name": "with-thinking",
+          "startLine": 50,
+          "endLine": 53,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 10,
+            "endLine": 51,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "find-by",
+          "startLine": 55,
+          "endLine": 57,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 35,
+            "endLine": 55,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "thinking-signature",
+          "startLine": 60,
+          "endLine": 64,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 8,
+            "endLine": 62,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "count",
+          "startLine": 65,
+          "endLine": 66,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 18,
+            "endLine": 65,
+            "endColumn": 23
+          }
+        }
+      ]
+    }
+  }
+}

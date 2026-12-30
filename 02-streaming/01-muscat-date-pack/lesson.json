@@ -1,0 +1,58 @@
+{
+  "title": "Muscat date-pack dictation",
+  "source": "date_dictation.rb",
+  "steps": [
+    {
+      "label": "Set the date clerk’s speaking rules",
+      "api": "with_instructions",
+      "regions": [
+        {
+          "name": "with-instructions",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Collect a note for each chunk",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-instructions",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the usage and finish fields on that note",
+      "api": "Chunk#tokens",
+      "regions": [
+        {
+          "name": "chunk-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the finished dictation with the notes",
+      "api": "Message#content",
+      "regions": [
+        {
+          "name": "message-content",
+          "role": "primary"
+        },
+        {
+          "name": "chunk-tokens",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

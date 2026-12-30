@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "wat_mural.rb": {
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "startLine": 15,
+          "endLine": 16,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 11,
+            "endLine": 15,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 34,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 46,
+            "endLine": 35,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "message-content",
+          "startLine": 37,
+          "endLine": 42,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 16,
+            "endLine": 38,
+            "endColumn": 30
+          }
+        }
+      ]
+    }
+  }
+}

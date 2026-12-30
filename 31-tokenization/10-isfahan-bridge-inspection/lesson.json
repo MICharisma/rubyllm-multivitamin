@@ -1,0 +1,58 @@
+{
+  "title": "Isfahan bridge inspection",
+  "source": "bridge_inspection.rb",
+  "steps": [
+    {
+      "label": "Record every invocation of the inspection hook",
+      "api": "proc",
+      "regions": [
+        {
+          "name": "proc",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Establish a baseline for this question",
+      "api": "count_tokens",
+      "regions": [
+        {
+          "name": "count-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "proc",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Attach search, metadata and the hook",
+      "api": "before_request",
+      "regions": [
+        {
+          "name": "before-request",
+          "role": "primary"
+        },
+        {
+          "name": "count-tokens",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the new estimate and whether the hook ran",
+      "api": "count_tokens",
+      "regions": [
+        {
+          "name": "count-tokens-4",
+          "role": "primary"
+        },
+        {
+          "name": "before-request",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

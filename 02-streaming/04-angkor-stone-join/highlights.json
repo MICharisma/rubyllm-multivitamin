@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "stone_join.rb": {
+      "regions": [
+        {
+          "name": "endless-methods",
+          "startLine": 21,
+          "endLine": 22,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 16,
+            "endLine": 21,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "append",
+          "startLine": 24,
+          "endLine": 27,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 8,
+            "endLine": 24,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "before-message",
+          "startLine": 71,
+          "endLine": 73,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 11,
+            "endLine": 72,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 74,
+          "endLine": 75,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 40,
+            "endLine": 75,
+            "endColumn": 48
+          }
+        },
+        {
+          "name": "message-role",
+          "startLine": 77,
+          "endLine": 81,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 14,
+            "endLine": 81,
+            "endColumn": 26
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Uppsala Linnaeus family",
+  "source": "plant_family.rb",
+  "steps": [
+    {
+      "label": "Look up the family by its registry field",
+      "api": "by_family",
+      "regions": [
+        {
+          "name": "by-family",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Contrast that set with a substring match",
+      "api": "select",
+      "regions": [
+        {
+          "name": "select",
+          "role": "primary"
+        },
+        {
+          "name": "by-family",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Search the underlying array with a block",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "select",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try the block on the registry itself and inspect the refusal",
+      "api": "ArgumentError",
+      "regions": [
+        {
+          "name": "argumenterror",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

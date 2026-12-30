@@ -1,0 +1,58 @@
+{
+  "title": "Thorndyke watch brief",
+  "source": "thorndyke_brief.rb",
+  "steps": [
+    {
+      "label": "Transcribe the message before drafting",
+      "api": "RubyLLM.transcribe",
+      "regions": [
+        {
+          "name": "rubyllm-transcribe",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the briefing clerk its own instructions",
+      "api": "with_instructions",
+      "regions": [
+        {
+          "name": "with-instructions",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-transcribe",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Supply the actual transcript to the chat",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-instructions",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare source words and posted brief",
+      "api": "content",
+      "regions": [
+        {
+          "name": "content",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

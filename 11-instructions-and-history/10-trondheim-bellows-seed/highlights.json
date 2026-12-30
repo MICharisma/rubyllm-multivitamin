@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "seeded_bellows.rb": {
+      "regions": [
+        {
+          "name": "add-message",
+          "startLine": 53,
+          "endLine": 55,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 11,
+            "endLine": 54,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 56,
+          "endLine": 56,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 39,
+            "endLine": 56,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 57,
+          "endLine": 58,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 24,
+            "endLine": 58,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "messages",
+          "startLine": 63,
+          "endLine": 64,
+          "focus": {
+            "startLine": 63,
+            "startColumn": 20,
+            "endLine": 63,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

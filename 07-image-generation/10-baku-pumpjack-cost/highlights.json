@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "pumpjack_cost.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-paint",
+          "startLine": 35,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 14,
+            "endLine": 35,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "tokens",
+          "startLine": 37,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 14,
+            "endLine": 38,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "cost",
+          "startLine": 40,
+          "endLine": 43,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 8,
+            "endLine": 40,
+            "endColumn": 12
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "dhow_manifest.rb": {
+      "regions": [
+        {
+          "name": "cargohold-new",
+          "startLine": 42,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 12,
+            "endLine": 43,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "with-tools",
+          "startLine": 44,
+          "endLine": 47,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 7,
+            "endLine": 46,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "count-tokens",
+          "startLine": 48,
+          "endLine": 48,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 20,
+            "endLine": 48,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "each-with-object",
+          "startLine": 49,
+          "endLine": 50,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 26,
+            "endLine": 49,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Wellington cable car batch",
+  "source": "cable_car_batch.rb",
+  "steps": [
+    {
+      "label": "Pair each cable car stop with a crew and persist two watches",
+      "api": "zip",
+      "regions": [
+        {
+          "name": "zip",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Dispatch by ID and drain the queue",
+      "api": "perform_later",
+      "regions": [
+        {
+          "name": "perform-later",
+          "role": "primary"
+        },
+        {
+          "name": "zip",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reopen each watch for one move",
+      "api": "step",
+      "regions": [
+        {
+          "name": "step",
+          "role": "primary"
+        },
+        {
+          "name": "perform-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Collect only the completed crew briefs",
+      "api": "filter_map",
+      "regions": [
+        {
+          "name": "filter-map",
+          "role": "primary"
+        },
+        {
+          "name": "step",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count replies across both saved logs",
+      "api": "sum",
+      "regions": [
+        {
+          "name": "sum",
+          "role": "primary"
+        },
+        {
+          "name": "filter-map",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

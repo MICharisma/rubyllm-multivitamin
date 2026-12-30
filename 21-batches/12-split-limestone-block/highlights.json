@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "limestone_block.rb": {
+      "regions": [
+        {
+          "name": "with-headers",
+          "startLine": 32,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 11,
+            "endLine": 35,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "render",
+          "startLine": 36,
+          "endLine": 37,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 21,
+            "endLine": 37,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "rubyllm-batch",
+          "startLine": 38,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 14,
+            "endLine": 38,
+            "endColumn": 27
+          }
+        }
+      ]
+    }
+  }
+}

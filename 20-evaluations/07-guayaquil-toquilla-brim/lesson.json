@@ -1,0 +1,58 @@
+{
+  "title": "Guayaquil toquilla-brim Minitest helper",
+  "source": "toquilla_brim.rb",
+  "steps": [
+    {
+      "label": "Define the hat case and its evaluator",
+      "api": "dataset",
+      "regions": [
+        {
+          "name": "dataset",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Generate a Minitest method for each case",
+      "api": "evaluates",
+      "regions": [
+        {
+          "name": "toquilla_brim_test.rb#evaluates",
+          "role": "primary"
+        },
+        {
+          "name": "dataset",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the method name and count",
+      "api": "grep",
+      "regions": [
+        {
+          "name": "toquilla_brim_test.rb#grep",
+          "role": "primary"
+        },
+        {
+          "name": "toquilla_brim_test.rb#evaluates",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the brim measurement and the blocker’s name",
+      "api": "passed?",
+      "regions": [
+        {
+          "name": "toquilla_brim_test.rb#passed",
+          "role": "primary"
+        },
+        {
+          "name": "dataset",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

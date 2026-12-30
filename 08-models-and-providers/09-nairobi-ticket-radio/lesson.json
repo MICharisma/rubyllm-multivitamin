@@ -1,0 +1,58 @@
+{
+  "title": "Nairobi ticket-radio preference",
+  "source": "ticket_preference.rb",
+  "steps": [
+    {
+      "label": "Ask for the radio model by bare ID",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Look up the same name with three explicit providers",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "List only carriers with the literal ID",
+      "api": "filter_map",
+      "regions": [
+        {
+          "name": "filter-map",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare their resolved IDs and providers",
+      "api": "provider",
+      "regions": [
+        {
+          "name": "provider",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

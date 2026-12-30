@@ -1,0 +1,58 @@
+{
+  "title": "Francistown agate cutoff",
+  "source": "agate_cutoff.rb",
+  "steps": [
+    {
+      "label": "Set a floor relative to the best agate lot",
+      "api": "score",
+      "regions": [
+        {
+          "name": "score",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Split all the lots at that threshold in one pass",
+      "api": "partition",
+      "regions": [
+        {
+          "name": "partition",
+          "role": "primary"
+        },
+        {
+          "name": "score",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Choose a compact ledger entry",
+      "api": "lambda",
+      "regions": [
+        {
+          "name": "lambda",
+          "role": "primary"
+        },
+        {
+          "name": "partition",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Report both sides in the same form",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "lambda",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

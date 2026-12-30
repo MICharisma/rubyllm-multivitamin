@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "cistern_survey.rb": {
+      "regions": [
+        {
+          "name": "add-message",
+          "startLine": 17,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 12,
+            "endLine": 20,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "pattern-matching",
+          "startLine": 27,
+          "endLine": 31,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 9,
+            "endLine": 29,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "count-tokens",
+          "startLine": 32,
+          "endLine": 34,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 23,
+            "endLine": 33,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  }
+}

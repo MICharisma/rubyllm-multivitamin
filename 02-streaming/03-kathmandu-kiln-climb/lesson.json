@@ -1,0 +1,44 @@
+{
+  "title": "Kathmandu brick kiln climb",
+  "source": "kiln_climb.rb",
+  "steps": [
+    {
+      "label": "Assemble the climb one piece at a time",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep the complete ascent report",
+      "api": "Message#content",
+      "regions": [
+        {
+          "name": "message-content",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Test whether the history holds that very same object",
+      "api": "equal?",
+      "regions": [
+        {
+          "name": "equal",
+          "role": "primary"
+        },
+        {
+          "name": "message-content",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

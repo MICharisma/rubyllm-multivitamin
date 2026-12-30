@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "township_board.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-moderate",
+          "startLine": 37,
+          "endLine": 37,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 19,
+            "endLine": 37,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "flagged-categories",
+          "startLine": 40,
+          "endLine": 41,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 31,
+            "endLine": 41,
+            "endColumn": 49
+          }
+        },
+        {
+          "name": "category-scores",
+          "startLine": 42,
+          "endLine": 44,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 35,
+            "endLine": 42,
+            "endColumn": 50
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "schoolyard_round.rb": {
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "startLine": 15,
+          "endLine": 16,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 12,
+            "endLine": 15,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "heredoc",
+          "startLine": 18,
+          "endLine": 25,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 19,
+            "endLine": 18,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 34,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 45,
+            "endLine": 35,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "message-content",
+          "startLine": 37,
+          "endLine": 42,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 15,
+            "endLine": 38,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

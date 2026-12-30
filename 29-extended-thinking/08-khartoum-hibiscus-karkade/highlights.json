@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "karkade.rb": {
+      "regions": [
+        {
+          "name": "with-thinking",
+          "startLine": 28,
+          "endLine": 28,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 25,
+            "endLine": 28,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 29,
+          "endLine": 31,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 19,
+            "endLine": 31,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "thinking",
+          "startLine": 33,
+          "endLine": 36,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 8,
+            "endLine": 34,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

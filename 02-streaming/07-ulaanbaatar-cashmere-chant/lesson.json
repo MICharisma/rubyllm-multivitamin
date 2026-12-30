@@ -1,0 +1,58 @@
+{
+  "title": "Ulaanbaatar cashmere chant",
+  "source": "cashmere_chant.rb",
+  "steps": [
+    {
+      "label": "Offer the auction as an enumerator",
+      "api": "enum_for",
+      "regions": [
+        {
+          "name": "enum-for",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Listen for the next nonempty bid",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "enum-for",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Write it to the tape before yielding it",
+      "api": "yield",
+      "regions": [
+        {
+          "name": "yield",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Collect bids by driving the enumerator",
+      "api": "to_a",
+      "regions": [
+        {
+          "name": "to-a",
+          "role": "primary"
+        },
+        {
+          "name": "yield",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

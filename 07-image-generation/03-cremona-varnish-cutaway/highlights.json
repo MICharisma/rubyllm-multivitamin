@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "varnish_cutaway.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-paint",
+          "startLine": 29,
+          "endLine": 29,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 14,
+            "endLine": 29,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "dir-mktmpdir",
+          "startLine": 30,
+          "endLine": 31,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 12,
+            "endLine": 30,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "save",
+          "startLine": 32,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 23,
+            "endLine": 32,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "byteslice",
+          "startLine": 35,
+          "endLine": 40,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 21,
+            "endLine": 38,
+            "endColumn": 30
+          }
+        }
+      ]
+    }
+  }
+}

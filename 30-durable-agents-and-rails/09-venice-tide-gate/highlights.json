@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "tide_gate.rb": {
+      "regions": [
+        {
+          "name": "step",
+          "startLine": 47,
+          "endLine": 49,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 10,
+            "endLine": 49,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "watchlog-find",
+          "startLine": 50,
+          "endLine": 51,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 10,
+            "endLine": 50,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "tidekeeper-find",
+          "startLine": 52,
+          "endLine": 53,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 17,
+            "endLine": 52,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "complete",
+          "startLine": 54,
+          "endLine": 56,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 24,
+            "endLine": 54,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

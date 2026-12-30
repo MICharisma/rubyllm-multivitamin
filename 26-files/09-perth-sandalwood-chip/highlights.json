@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "sandalwood_chip.rb": {
+      "regions": [
+        {
+          "name": "stringio-new",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 11,
+            "endLine": 22,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "filename",
+          "startLine": 23,
+          "endLine": 28,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 8,
+            "endLine": 27,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "filename-3",
+          "startLine": 30,
+          "endLine": 34,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 8,
+            "endLine": 32,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

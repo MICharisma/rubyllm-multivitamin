@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "middle_refusal.rb": {
+      "regions": [
+        {
+          "name": "hail",
+          "startLine": 16,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 8
+          }
+        },
+        {
+          "name": "rubyllm-speak",
+          "startLine": 22,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 56,
+            "endLine": 22,
+            "endColumn": 63
+          }
+        },
+        {
+          "name": "badrequesterror",
+          "startLine": 24,
+          "endLine": 26,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 20,
+            "endLine": 24,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  }
+}

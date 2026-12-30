@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "cashmere_chant.rb": {
+      "regions": [
+        {
+          "name": "to-a",
+          "startLine": 42,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 36,
+            "endLine": 43,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "enum-for",
+          "startLine": 52,
+          "endLine": 53,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 13,
+            "endLine": 53,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 60,
+          "endLine": 62,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 20,
+            "endLine": 60,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "yield",
+          "startLine": 64,
+          "endLine": 66,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 8,
+            "endLine": 65,
+            "endColumn": 13
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Plovdiv rose-attar Batch.find",
+  "source": "rose_attar.rb",
+  "steps": [
+    {
+      "label": "Queue the attar card",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Submit the rose desk’s request",
+      "api": "RubyLLM.batch",
+      "regions": [
+        {
+          "name": "rubyllm-batch",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Retrieve the remote job using its provider and ID",
+      "api": "Batch.find",
+      "regions": [
+        {
+          "name": "batch-find",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-batch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check identity and status separately",
+      "api": "status",
+      "regions": [
+        {
+          "name": "status",
+          "role": "primary"
+        },
+        {
+          "name": "batch-find",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

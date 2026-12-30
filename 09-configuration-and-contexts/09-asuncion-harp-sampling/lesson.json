@@ -1,0 +1,58 @@
+{
+  "title": "Asunción harp sampling and params",
+  "source": "harp_sampling.rb",
+  "steps": [
+    {
+      "label": "Hold the harp board’s temperature and sampling mass",
+      "api": "with_provider_options",
+      "regions": [
+        {
+          "name": "with-provider-options",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Leave both settings open on a new chat",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-provider-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the effective settings",
+      "api": "provider_options",
+      "regions": [
+        {
+          "name": "provider-options",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which option setters this version exposes",
+      "api": "respond_to?",
+      "regions": [
+        {
+          "name": "respond-to",
+          "role": "primary"
+        },
+        {
+          "name": "provider-options",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "terrace_checkpoint.rb": {
+      "regions": [
+        {
+          "name": "step",
+          "startLine": 48,
+          "endLine": 50,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 6,
+            "endLine": 50,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "advance",
+          "startLine": 51,
+          "endLine": 53,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 21,
+            "endLine": 53,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "interrupt",
+          "startLine": 54,
+          "endLine": 57,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 10,
+            "endLine": 55,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "step-4",
+          "startLine": 58,
+          "endLine": 60,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 6,
+            "endLine": 58,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

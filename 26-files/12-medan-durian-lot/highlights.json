@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "durian_lot.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-upload",
+          "startLine": 21,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 13,
+            "endLine": 21,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "uploadedfile-find",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 23,
+            "endLine": 22,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "byte-size",
+          "startLine": 25,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 8,
+            "endLine": 28,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

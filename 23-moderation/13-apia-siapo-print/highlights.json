@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "siapo_desk.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-moderate",
+          "startLine": 39,
+          "endLine": 40,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 19,
+            "endLine": 39,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 43,
+          "endLine": 45,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 37,
+            "endLine": 44,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "index",
+          "startLine": 46,
+          "endLine": 47,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 6,
+            "endLine": 46,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "fetch",
+          "startLine": 49,
+          "endLine": 53,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 36,
+            "endLine": 53,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "messages",
+          "startLine": 54,
+          "endLine": 56,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 26,
+            "endLine": 54,
+            "endColumn": 34
+          }
+        }
+      ]
+    }
+  }
+}

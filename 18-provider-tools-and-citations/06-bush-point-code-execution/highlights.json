@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "staff_interp.rb": {
+      "regions": [
+        {
+          "name": "with-provider-tools",
+          "startLine": 44,
+          "endLine": 46,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 31,
+            "endLine": 45,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "server-tool-calls",
+          "startLine": 48,
+          "endLine": 50,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 26,
+            "endLine": 50,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "server-tool-use",
+          "startLine": 51,
+          "endLine": 53,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 8,
+            "endLine": 51,
+            "endColumn": 23
+          }
+        }
+      ]
+    }
+  }
+}

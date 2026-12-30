@@ -1,0 +1,44 @@
+{
+  "title": "Sialkot missing stitch lot",
+  "source": "missing_lot.rb",
+  "steps": [
+    {
+      "label": "Try the missing lot number",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check whether the provider error branch catches it",
+      "api": "RubyLLM::Error",
+      "regions": [
+        {
+          "name": "rubyllm-error",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record the lookup failure and its actual superclass",
+      "api": "ModelNotFoundError",
+      "regions": [
+        {
+          "name": "modelnotfounderror",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-error",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

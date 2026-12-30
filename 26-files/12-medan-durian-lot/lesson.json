@@ -1,0 +1,44 @@
+{
+  "title": "Medan durian lot",
+  "source": "durian_lot.rb",
+  "steps": [
+    {
+      "label": "Register the durian sheet",
+      "api": "RubyLLM.upload",
+      "regions": [
+        {
+          "name": "rubyllm-upload",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Resolve the upload ID through the same provider",
+      "api": "UploadedFile.find",
+      "regions": [
+        {
+          "name": "uploadedfile-find",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-upload",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare identities and inspect the stored sheet metadata",
+      "api": "byte_size",
+      "regions": [
+        {
+          "name": "byte-size",
+          "role": "primary"
+        },
+        {
+          "name": "uploadedfile-find",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

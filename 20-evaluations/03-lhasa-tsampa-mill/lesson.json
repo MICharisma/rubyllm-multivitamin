@@ -1,0 +1,58 @@
+{
+  "title": "Lhasa tsampa-mill multi-turn",
+  "source": "tsampa_mill.rb",
+  "steps": [
+    {
+      "label": "Choose a grader for the mill conversation",
+      "api": "evaluator",
+      "regions": [
+        {
+          "name": "evaluator",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask about the opening sack count",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "evaluator",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask about the gate and return the entire chat",
+      "api": "fetch",
+      "regions": [
+        {
+          "name": "fetch",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Grade the exchange as one case",
+      "api": "run",
+      "regions": [
+        {
+          "name": "run",
+          "role": "primary"
+        },
+        {
+          "name": "fetch",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

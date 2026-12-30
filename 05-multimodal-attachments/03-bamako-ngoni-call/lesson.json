@@ -1,0 +1,58 @@
+{
+  "title": "Bamako ngoni call",
+  "source": "ngoni_call.rb",
+  "steps": [
+    {
+      "label": "Find the recorded ngoni call",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask for a log line from the recording",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Return to the user turn that supplied the sound",
+      "api": "Chat#messages",
+      "regions": [
+        {
+          "name": "chat-messages",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the stored attachment type",
+      "api": "attachments",
+      "regions": [
+        {
+          "name": "attachments",
+          "role": "primary"
+        },
+        {
+          "name": "chat-messages",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Dungeness Spit SRT card",
+  "source": "dungeness_srt.rb",
+  "steps": [
+    {
+      "label": "Find the buoy recording",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask for subtitle cues",
+      "api": "format",
+      "regions": [
+        {
+          "name": "format",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the timed cues from the text field",
+      "api": "text",
+      "regions": [
+        {
+          "name": "text",
+          "role": "primary"
+        },
+        {
+          "name": "format",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

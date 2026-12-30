@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "indian_speakers.rb": {
+      "regions": [
+        {
+          "name": "hash",
+          "startLine": 17,
+          "endLine": 20,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 4,
+            "endLine": 20,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "speaker-references",
+          "startLine": 26,
+          "endLine": 31,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 8,
+            "endLine": 30,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "filter-map",
+          "startLine": 32,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 38,
+            "endLine": 32,
+            "endColumn": 48
+          }
+        },
+        {
+          "name": "segments",
+          "startLine": 34,
+          "endLine": 34,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 53,
+            "endLine": 34,
+            "endColumn": 61
+          }
+        }
+      ]
+    }
+  }
+}

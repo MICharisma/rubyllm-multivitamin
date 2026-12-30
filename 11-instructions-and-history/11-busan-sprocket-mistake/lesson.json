@@ -1,0 +1,58 @@
+{
+  "title": "Busan sprocket mistake left in",
+  "source": "sprocket_mistake.rb",
+  "steps": [
+    {
+      "label": "Set the workshop’s rule for sprockets",
+      "api": "with_instructions",
+      "regions": [
+        {
+          "name": "with-instructions",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Replay both sides of the mistaken exchange",
+      "api": "add_message",
+      "regions": [
+        {
+          "name": "add-message",
+          "role": "primary"
+        },
+        {
+          "name": "with-instructions",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Request the front sprocket now",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "add-message",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Look for the old mistake after the correction",
+      "api": "any?",
+      "regions": [
+        {
+          "name": "any",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

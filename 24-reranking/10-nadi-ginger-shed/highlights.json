@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "ginger_missing.rb": {
+      "regions": [
+        {
+          "name": "crates",
+          "startLine": 14,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "rubyllm-rerank",
+          "startLine": 22,
+          "endLine": 24,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 8,
+            "endLine": 24,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "argumenterror",
+          "startLine": 25,
+          "endLine": 29,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 13,
+            "endLine": 25,
+            "endColumn": 26
+          }
+        }
+      ]
+    }
+  }
+}

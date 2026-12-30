@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "aurora_proxy.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-context",
+          "startLine": 18,
+          "endLine": 21,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 14,
+            "endLine": 18,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "tokenize",
+          "startLine": 22,
+          "endLine": 25,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 27,
+            "endLine": 22,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "each-cons",
+          "startLine": 26,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 58,
+            "endLine": 26,
+            "endColumn": 67
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "rehearsal_desk.rb": {
+      "regions": [
+        {
+          "name": "with-tools",
+          "startLine": 73,
+          "endLine": 75,
+          "focus": {
+            "startLine": 73,
+            "startColumn": 10,
+            "endLine": 73,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "with-tool-options",
+          "startLine": 77,
+          "endLine": 78,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 36,
+            "endLine": 77,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "find-by",
+          "startLine": 80,
+          "endLine": 80,
+          "focus": {
+            "startLine": 80,
+            "startColumn": 36,
+            "endLine": 80,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "ruby-llm-usages",
+          "startLine": 84,
+          "endLine": 90,
+          "focus": {
+            "startLine": 88,
+            "startColumn": 25,
+            "endLine": 88,
+            "endColumn": 40
+          }
+        }
+      ]
+    }
+  }
+}

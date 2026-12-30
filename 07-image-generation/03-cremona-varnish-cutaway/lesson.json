@@ -1,0 +1,58 @@
+{
+  "title": "Cremona varnish cutaway",
+  "source": "varnish_cutaway.rb",
+  "steps": [
+    {
+      "label": "Request the varnish cutaway",
+      "api": "RubyLLM.paint",
+      "regions": [
+        {
+          "name": "rubyllm-paint",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give drawer three its own temporary path",
+      "api": "Dir.mktmpdir",
+      "regions": [
+        {
+          "name": "dir-mktmpdir",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-paint",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the saved file as bytes",
+      "api": "save",
+      "regions": [
+        {
+          "name": "save",
+          "role": "primary"
+        },
+        {
+          "name": "dir-mktmpdir",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the PNG header and compare paths",
+      "api": "byteslice",
+      "regions": [
+        {
+          "name": "byteslice",
+          "role": "primary"
+        },
+        {
+          "name": "save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

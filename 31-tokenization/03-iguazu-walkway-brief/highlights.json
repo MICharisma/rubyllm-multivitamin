@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "walkway_brief.rb": {
+      "regions": [
+        {
+          "name": "format-notice",
+          "startLine": 20,
+          "endLine": 23,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 6,
+            "endLine": 20,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "method-to-proc",
+          "startLine": 27,
+          "endLine": 28,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 27,
+            "endLine": 27,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "count-tokens",
+          "startLine": 29,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 20,
+            "endLine": 29,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

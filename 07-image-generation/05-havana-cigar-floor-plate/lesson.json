@@ -1,0 +1,44 @@
+{
+  "title": "Havana cigar floor plate",
+  "source": "cigar_plate.rb",
+  "steps": [
+    {
+      "label": "Ask for the cigar floor in JPEG format",
+      "api": "provider_options",
+      "regions": [
+        {
+          "name": "provider-options",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Decode the returned bytes",
+      "api": "to_blob",
+      "regions": [
+        {
+          "name": "to-blob",
+          "role": "primary"
+        },
+        {
+          "name": "provider-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the first three bytes against the declared format",
+      "api": "byteslice",
+      "regions": [
+        {
+          "name": "byteslice",
+          "role": "primary"
+        },
+        {
+          "name": "to-blob",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Tashkent cadastral margin",
+  "source": "cadastral_margin.rb",
+  "steps": [
+    {
+      "label": "Resolve the marginal scan",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Construct a reusable scan object",
+      "api": "Attachment.new",
+      "regions": [
+        {
+          "name": "attachment-new",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pass that object with the correction question",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "attachment-new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the detected type and extension",
+      "api": "mime_type",
+      "regions": [
+        {
+          "name": "mime-type",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

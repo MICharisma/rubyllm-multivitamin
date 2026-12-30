@@ -1,0 +1,58 @@
+{
+  "title": "Thimphu thangka pigment drawers",
+  "source": "pigment_drawers.rb",
+  "steps": [
+    {
+      "label": "Nest a drawer object inside the inventory",
+      "api": "array",
+      "regions": [
+        {
+          "name": "array",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read all the drawers in one inventory",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        },
+        {
+          "name": "array",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Turn well-formed entries into Drawer records",
+      "api": "case/in",
+      "regions": [
+        {
+          "name": "case-in",
+          "role": "primary"
+        },
+        {
+          "name": "with-schema",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find a drawer down to its last spare",
+      "api": "find pattern",
+      "regions": [
+        {
+          "name": "find-pattern",
+          "role": "primary"
+        },
+        {
+          "name": "case-in",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

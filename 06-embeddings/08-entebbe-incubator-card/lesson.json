@@ -1,0 +1,58 @@
+{
+  "title": "Entebbe incubator plaque",
+  "source": "incubator_card.rb",
+  "steps": [
+    {
+      "label": "Select the plaque, caption and card width",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Address a vision model through OpenRouter",
+      "api": "RubyLLM.embed",
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send the plaque at the requested width",
+      "api": "with:",
+      "regions": [
+        {
+          "name": "with",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-embed",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the joint representation and usage",
+      "api": "vectors",
+      "regions": [
+        {
+          "name": "vectors",
+          "role": "primary"
+        },
+        {
+          "name": "with",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

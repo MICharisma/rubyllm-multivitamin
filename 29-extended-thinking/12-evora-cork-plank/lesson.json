@@ -1,0 +1,58 @@
+{
+  "title": "Évora cork plank",
+  "source": "cork.rb",
+  "steps": [
+    {
+      "label": "Save the cork assessment through the log",
+      "api": "with_thinking",
+      "regions": [
+        {
+          "name": "with-thinking",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Load the assistant entry again from a fresh record",
+      "api": "find_by!",
+      "regions": [
+        {
+          "name": "find-by",
+          "role": "primary"
+        },
+        {
+          "name": "with-thinking",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the stored fields on both copies",
+      "api": "thinking_signature",
+      "regions": [
+        {
+          "name": "thinking-signature",
+          "role": "primary"
+        },
+        {
+          "name": "find-by",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check for a single assistant row",
+      "api": "count",
+      "regions": [
+        {
+          "name": "count",
+          "role": "primary"
+        },
+        {
+          "name": "thinking-signature",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Port Angeles net loft switch",
+  "source": "net_switch.rb",
+  "steps": [
+    {
+      "label": "Take the first twine ticket",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Change models without making another agent",
+      "api": "with_model",
+      "regions": [
+        {
+          "name": "with-model",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask the relief about the spool",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask-3",
+          "role": "primary"
+        },
+        {
+          "name": "with-model",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare both response models with the switched chat",
+      "api": "model",
+      "regions": [
+        {
+          "name": "model",
+          "role": "primary"
+        },
+        {
+          "name": "ask-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

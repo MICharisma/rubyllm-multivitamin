@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "publish_latch.rb": {
+      "regions": [
+        {
+          "name": "requires-approval",
+          "startLine": 20,
+          "endLine": 20,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 4,
+            "endLine": 20,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "pending-approvals",
+          "startLine": 76,
+          "endLine": 80,
+          "focus": {
+            "startLine": 80,
+            "startColumn": 21,
+            "endLine": 80,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "awaiting-approval",
+          "startLine": 81,
+          "endLine": 85,
+          "focus": {
+            "startLine": 82,
+            "startColumn": 22,
+            "endLine": 82,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "approve",
+          "startLine": 87,
+          "endLine": 88,
+          "focus": {
+            "startLine": 87,
+            "startColumn": 11,
+            "endLine": 87,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

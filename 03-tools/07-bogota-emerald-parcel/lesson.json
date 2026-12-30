@@ -1,0 +1,58 @@
+{
+  "title": "Bogotá emerald parcel",
+  "source": "emerald_parcel.rb",
+  "steps": [
+    {
+      "label": "Normalize the parcel code and return a matching card",
+      "api": "execute",
+      "regions": [
+        {
+          "name": "execute",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give a bad code an actionable tool response",
+      "api": "Hash",
+      "regions": [
+        {
+          "name": "hash",
+          "role": "primary"
+        },
+        {
+          "name": "execute",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Start the parcel round with a required call",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "hash",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Collect the tool turns so a retry stays visible",
+      "api": "Chat#messages",
+      "regions": [
+        {
+          "name": "chat-messages",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

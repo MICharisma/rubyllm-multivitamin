@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "ward_logs.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "startLine": 45,
+          "endLine": 46,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 18,
+            "endLine": 46,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "fetch",
+          "startLine": 47,
+          "endLine": 47,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 39,
+            "endLine": 47,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "sort-by",
+          "startLine": 48,
+          "endLine": 50,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 10,
+            "endLine": 50,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "result-new",
+          "startLine": 52,
+          "endLine": 58,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 6,
+            "endLine": 52,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

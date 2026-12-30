@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "atlas_silk.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-agent",
+          "startLine": 14,
+          "endLine": 17,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 20,
+            "endLine": 14,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "new",
+          "startLine": 27,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 16,
+            "endLine": 30,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 31,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 24,
+            "endLine": 32,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "messages",
+          "startLine": 34,
+          "endLine": 40,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 23,
+            "endLine": 34,
+            "endColumn": 31
+          }
+        }
+      ]
+    }
+  }
+}

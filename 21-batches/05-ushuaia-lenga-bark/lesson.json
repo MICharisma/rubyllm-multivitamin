@@ -1,0 +1,58 @@
+{
+  "title": "Ushuaia lenga-bark embed_later",
+  "source": "lenga_bark.rb",
+  "steps": [
+    {
+      "label": "Fix the embedding model for both bark samples",
+      "api": "Hash",
+      "regions": [
+        {
+          "name": "hash",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Queue a northern and a southern reading",
+      "api": "embed_later",
+      "regions": [
+        {
+          "name": "embed-later",
+          "role": "primary"
+        },
+        {
+          "name": "hash",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Submit embedding requests as a group",
+      "api": "RubyLLM.batch",
+      "regions": [
+        {
+          "name": "rubyllm-batch",
+          "role": "primary"
+        },
+        {
+          "name": "embed-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare results with the number of requests",
+      "api": "results",
+      "regions": [
+        {
+          "name": "results",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-batch",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

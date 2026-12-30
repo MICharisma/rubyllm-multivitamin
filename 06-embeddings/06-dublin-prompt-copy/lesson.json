@@ -1,0 +1,44 @@
+{
+  "title": "Dublin Abbey prompt copy",
+  "source": "prompt_copy.rb",
+  "steps": [
+    {
+      "label": "Embed the Dublin versions together",
+      "api": "RubyLLM.embed",
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Separate the original, its copy and the current text",
+      "api": "vectors",
+      "regions": [
+        {
+          "name": "vectors",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-embed",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the changed prompt against a duplicate baseline",
+      "api": "cosine",
+      "regions": [
+        {
+          "name": "cosine",
+          "role": "primary"
+        },
+        {
+          "name": "vectors",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

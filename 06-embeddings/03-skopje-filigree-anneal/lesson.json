@@ -1,0 +1,44 @@
+{
+  "title": "Skopje filigree anneal faults",
+  "source": "anneal_faults.rb",
+  "steps": [
+    {
+      "label": "Add cosine similarity only inside the silversmith’s example",
+      "api": "refine",
+      "regions": [
+        {
+          "name": "refine",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Unpack two torch notes and one bakery log",
+      "api": "vectors",
+      "regions": [
+        {
+          "name": "vectors",
+          "role": "primary"
+        },
+        {
+          "name": "refine",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the same complaint with each candidate",
+      "api": "cosine_sim",
+      "regions": [
+        {
+          "name": "cosine-sim",
+          "role": "primary"
+        },
+        {
+          "name": "vectors",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

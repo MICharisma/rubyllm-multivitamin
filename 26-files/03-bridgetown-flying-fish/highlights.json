@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "flying_fish.rb": {
+      "regions": [
+        {
+          "name": "day",
+          "startLine": 14,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 7
+          }
+        },
+        {
+          "name": "expires-in",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 75,
+            "endLine": 22,
+            "endColumn": 85
+          }
+        },
+        {
+          "name": "expires-at",
+          "startLine": 25,
+          "endLine": 28,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 8,
+            "endLine": 26,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

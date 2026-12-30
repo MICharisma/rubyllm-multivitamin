@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "blast_card.rb": {
+      "regions": [
+        {
+          "name": "schema",
+          "startLine": 25,
+          "endLine": 30,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 4,
+            "endLine": 25,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 47,
+          "endLine": 47,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 21,
+            "endLine": 47,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "parsed",
+          "startLine": 49,
+          "endLine": 53,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 8,
+            "endLine": 51,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

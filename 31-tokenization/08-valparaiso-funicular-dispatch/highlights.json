@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "funicular_dispatch.rb": {
+      "regions": [
+        {
+          "name": "refine",
+          "startLine": 13,
+          "endLine": 16,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 4,
+            "endLine": 14,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 28,
+          "endLine": 29,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 36,
+            "endLine": 29,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "ask-later",
+          "startLine": 30,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 9,
+            "endLine": 32,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "tokenize",
+          "startLine": 33,
+          "endLine": 34,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 21,
+            "endLine": 33,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "count",
+          "startLine": 35,
+          "endLine": 36,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 20,
+            "endLine": 35,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

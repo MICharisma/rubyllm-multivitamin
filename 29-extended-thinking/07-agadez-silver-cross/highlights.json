@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "silver_cross.rb": {
+      "regions": [
+        {
+          "name": "with-thinking",
+          "startLine": 19,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 13,
+            "endLine": 21,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "thinking",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 8,
+            "endLine": 22,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "argumenterror",
+          "startLine": 23,
+          "endLine": 26,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 13,
+            "endLine": 23,
+            "endColumn": 26
+          }
+        }
+      ]
+    }
+  }
+}

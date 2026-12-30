@@ -1,0 +1,44 @@
+{
+  "title": "Sousse olive press and medina stall",
+  "source": "tenants.rb",
+  "steps": [
+    {
+      "label": "Give the mill its own attribution and question",
+      "api": "RubyLLM.context",
+      "regions": [
+        {
+          "name": "rubyllm-context",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Repeat at the stall with a second title",
+      "api": "RubyLLM.context",
+      "regions": [
+        {
+          "name": "rubyllm-context-2",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-context",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check both tenant titles against the unchanged global one",
+      "api": "config",
+      "regions": [
+        {
+          "name": "config",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-context-2",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

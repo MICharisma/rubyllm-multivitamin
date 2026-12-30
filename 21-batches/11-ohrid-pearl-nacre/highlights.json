@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "pearl_nacre.rb": {
+      "regions": [
+        {
+          "name": "ask-later",
+          "startLine": 29,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 11,
+            "endLine": 32,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "status",
+          "startLine": 33,
+          "endLine": 34,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 21,
+            "endLine": 34,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "refresh",
+          "startLine": 35,
+          "endLine": 36,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 12,
+            "endLine": 35,
+            "endColumn": 19
+          }
+        }
+      ]
+    }
+  }
+}

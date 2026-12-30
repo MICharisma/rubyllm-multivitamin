@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "hangi_desk.rb": {
+      "regions": [
+        {
+          "name": "top-n",
+          "startLine": 43,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 86,
+            "endLine": 43,
+            "endColumn": 91
+          }
+        },
+        {
+          "name": "fetch",
+          "startLine": 44,
+          "endLine": 45,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 17,
+            "endLine": 45,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 47,
+          "endLine": 51,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 21,
+            "endLine": 51,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "tokens",
+          "startLine": 54,
+          "endLine": 61,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 14,
+            "endLine": 60,
+            "endColumn": 20
+          }
+        }
+      ]
+    }
+  }
+}

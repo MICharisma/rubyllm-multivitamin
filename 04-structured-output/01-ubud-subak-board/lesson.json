@@ -1,0 +1,44 @@
+{
+  "title": "Ubud subak water board",
+  "source": "subak_heights.rb",
+  "steps": [
+    {
+      "label": "Keep clock strings distinct from numeric water heights",
+      "api": "number",
+      "regions": [
+        {
+          "name": "number",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request the posted weir board by its schema",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        },
+        {
+          "name": "number",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the wire text with the parsed irrigation record",
+      "api": "parsed",
+      "regions": [
+        {
+          "name": "parsed",
+          "role": "primary"
+        },
+        {
+          "name": "with-schema",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

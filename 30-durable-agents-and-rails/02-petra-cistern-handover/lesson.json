@@ -1,0 +1,72 @@
+{
+  "title": "Petra cistern handover",
+  "source": "cistern_handover.rb",
+  "steps": [
+    {
+      "label": "Turn Salma’s reading into a cistern card",
+      "api": "question",
+      "regions": [
+        {
+          "name": "question",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Save its question and return the watch ID",
+      "api": "tap",
+      "regions": [
+        {
+          "name": "tap",
+          "role": "primary"
+        },
+        {
+          "name": "question",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Complete the opening before queuing the follow-up",
+      "api": "then",
+      "regions": [
+        {
+          "name": "then",
+          "role": "primary"
+        },
+        {
+          "name": "tap",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reopen the conversation to recover the cistern name",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "then",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Trace the whole handover from the 840-litre entry",
+      "api": "then",
+      "regions": [
+        {
+          "name": "then-5",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

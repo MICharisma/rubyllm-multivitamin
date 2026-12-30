@@ -1,0 +1,27 @@
+{
+  "feature": "multimodal-attachments",
+  "title": "Multimodal attachments",
+  "covers": [
+    "File.expand_path",
+    "ask",
+    "Message#tokens",
+    "Attachment.new",
+    "resolution",
+    "Chat#messages",
+    "attachments",
+    "byte_size",
+    "URL",
+    "heredoc",
+    "Message#content",
+    "select",
+    "try_attachment",
+    "convert_unsupported_attachments",
+    "rescue",
+    "safe navigation",
+    "Sheet.rows",
+    "StringIO.new",
+    "filename",
+    "mime_type",
+    "map"
+  ]
+}

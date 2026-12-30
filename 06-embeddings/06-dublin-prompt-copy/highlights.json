@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "prompt_copy.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "startLine": 42,
+          "endLine": 42,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 18,
+            "endLine": 42,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "vectors",
+          "startLine": 43,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 39,
+            "endLine": 43,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "cosine",
+          "startLine": 45,
+          "endLine": 48,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 20,
+            "endLine": 46,
+            "endColumn": 26
+          }
+        }
+      ]
+    }
+  }
+}

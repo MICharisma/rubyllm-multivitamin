@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "rate_limit.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-chat",
+          "startLine": 41,
+          "endLine": 45,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 13,
+            "endLine": 41,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "with-max-output-tokens",
+          "startLine": 46,
+          "endLine": 48,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 11,
+            "endLine": 48,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "rescue",
+          "startLine": 51,
+          "endLine": 55,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 6,
+            "endLine": 53,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "response",
+          "startLine": 57,
+          "endLine": 62,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 23,
+            "endLine": 59,
+            "endColumn": 31
+          }
+        }
+      ]
+    }
+  }
+}

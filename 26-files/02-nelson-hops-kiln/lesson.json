@@ -1,0 +1,44 @@
+{
+  "title": "Nelson hops kiln",
+  "source": "hops_kiln.rb",
+  "steps": [
+    {
+      "label": "Locate the kiln’s JSON Lines file",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Mark the upload for batch processing",
+      "api": "RubyLLM.upload",
+      "regions": [
+        {
+          "name": "rubyllm-upload",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Verify the stored name, purpose and size",
+      "api": "byte_size",
+      "regions": [
+        {
+          "name": "byte-size",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-upload",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

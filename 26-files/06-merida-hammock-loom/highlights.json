@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "hammock_loom.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-context",
+          "startLine": 27,
+          "endLine": 30,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 13,
+            "endLine": 27,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 32,
+          "endLine": 36,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 19,
+            "endLine": 36,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "auto-upload-large-files",
+          "startLine": 38,
+          "endLine": 41,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 33,
+            "endLine": 40,
+            "endColumn": 56
+          }
+        }
+      ]
+    }
+  }
+}

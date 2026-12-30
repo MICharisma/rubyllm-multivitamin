@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "demerara_pan.rb": {
+      "regions": [
+        {
+          "name": "heredoc",
+          "startLine": 18,
+          "endLine": 23,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 4,
+            "endLine": 18,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "rubyllm-moderate",
+          "startLine": 30,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 45,
+            "endLine": 30,
+            "endColumn": 50
+          }
+        },
+        {
+          "name": "flagged-categories",
+          "startLine": 33,
+          "endLine": 36,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 31,
+            "endLine": 34,
+            "endColumn": 49
+          }
+        }
+      ]
+    }
+  }
+}

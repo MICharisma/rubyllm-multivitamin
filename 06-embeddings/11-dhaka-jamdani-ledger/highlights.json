@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "jamdani_ledger.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "startLine": 54,
+          "endLine": 55,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 15,
+            "endLine": 55,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "each-with-index",
+          "startLine": 56,
+          "endLine": 63,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 25,
+            "endLine": 60,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "json-parse",
+          "startLine": 64,
+          "endLine": 64,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 17,
+            "endLine": 64,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "rank",
+          "startLine": 66,
+          "endLine": 67,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 6,
+            "endLine": 67,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "argumenterror",
+          "startLine": 88,
+          "endLine": 93,
+          "focus": {
+            "startLine": 89,
+            "startColumn": 12,
+            "endLine": 89,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

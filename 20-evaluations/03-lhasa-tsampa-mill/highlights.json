@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "tsampa_mill.rb": {
+      "regions": [
+        {
+          "name": "evaluator",
+          "startLine": 12,
+          "endLine": 14,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 4,
+            "endLine": 14,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 23,
+          "endLine": 27,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 11,
+            "endLine": 27,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "fetch",
+          "startLine": 28,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 28,
+            "endLine": 28,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "run",
+          "startLine": 32,
+          "endLine": 35,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 6,
+            "endLine": 34,
+            "endColumn": 9
+          }
+        }
+      ]
+    }
+  }
+}

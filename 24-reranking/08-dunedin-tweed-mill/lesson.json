@@ -1,0 +1,44 @@
+{
+  "title": "Dunedin tweed mill",
+  "source": "tweed_mill.rb",
+  "steps": [
+    {
+      "label": "Encode the loom question once",
+      "api": "RubyLLM.embed",
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Rank the candidates against the same words",
+      "api": "RubyLLM.rerank",
+      "regions": [
+        {
+          "name": "rubyllm-rerank",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-embed",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the size of a vector with a selected document",
+      "api": "vectors",
+      "regions": [
+        {
+          "name": "vectors",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-rerank",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

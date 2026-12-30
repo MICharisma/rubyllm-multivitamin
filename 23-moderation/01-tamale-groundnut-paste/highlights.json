@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "groundnut_hail.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-moderate",
+          "startLine": 36,
+          "endLine": 36,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 19,
+            "endLine": 36,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "flagged",
+          "startLine": 39,
+          "endLine": 40,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 28,
+            "endLine": 39,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "category-scores",
+          "startLine": 41,
+          "endLine": 44,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 31,
+            "endLine": 41,
+            "endColumn": 46
+          }
+        }
+      ]
+    }
+  }
+}

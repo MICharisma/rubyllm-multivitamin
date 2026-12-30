@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "key_clerk.rb": {
+      "regions": [
+        {
+          "name": "with-instructions",
+          "startLine": 58,
+          "endLine": 59,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 38,
+            "endLine": 59,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 60,
+          "endLine": 62,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 18,
+            "endLine": 62,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "where",
+          "startLine": 64,
+          "endLine": 65,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 32,
+            "endLine": 64,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "order",
+          "startLine": 68,
+          "endLine": 72,
+          "focus": {
+            "startLine": 69,
+            "startColumn": 30,
+            "endLine": 69,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  }
+}

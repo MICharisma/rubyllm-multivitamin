@@ -1,0 +1,72 @@
+{
+  "title": "Noumea nickel matte",
+  "source": "fallback_hooks.rb",
+  "steps": [
+    {
+      "label": "Time out the nickel desk without a local retry",
+      "api": "request_timeout",
+      "regions": [
+        {
+          "name": "request-timeout",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Name the spare",
+      "api": "with_fallbacks",
+      "regions": [
+        {
+          "name": "with-fallbacks",
+          "role": "primary"
+        },
+        {
+          "name": "request-timeout",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Log the failed route and attempt number",
+      "api": "before_fallback",
+      "regions": [
+        {
+          "name": "before-fallback",
+          "role": "primary"
+        },
+        {
+          "name": "with-fallbacks",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Capture the spare’s success or failure",
+      "api": "after_fallback",
+      "regions": [
+        {
+          "name": "after-fallback",
+          "role": "primary"
+        },
+        {
+          "name": "before-fallback",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the actual answering model",
+      "api": "Message#model",
+      "regions": [
+        {
+          "name": "message-model",
+          "role": "primary"
+        },
+        {
+          "name": "after-fallback",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

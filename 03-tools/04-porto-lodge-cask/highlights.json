@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "cask_card.rb": {
+      "regions": [
+        {
+          "name": "parameter",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 4,
+            "endLine": 22,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "initialize",
+          "startLine": 24,
+          "endLine": 27,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 8,
+            "endLine": 24,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "case-in",
+          "startLine": 29,
+          "endLine": 38,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 6,
+            "endLine": 30,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "with-tools",
+          "startLine": 67,
+          "endLine": 70,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 11,
+            "endLine": 67,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

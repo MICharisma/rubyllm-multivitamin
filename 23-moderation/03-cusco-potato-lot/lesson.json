@@ -1,0 +1,44 @@
+{
+  "title": "Cusco potato lot",
+  "source": "potato_comments.rb",
+  "steps": [
+    {
+      "label": "Keep the three lot comments in order",
+      "api": "Array",
+      "regions": [
+        {
+          "name": "array",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Submit all lots together",
+      "api": "RubyLLM.moderate",
+      "regions": [
+        {
+          "name": "rubyllm-moderate",
+          "role": "primary"
+        },
+        {
+          "name": "array",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the batch decision with each sorter’s verdict",
+      "api": "results",
+      "regions": [
+        {
+          "name": "results",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-moderate",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

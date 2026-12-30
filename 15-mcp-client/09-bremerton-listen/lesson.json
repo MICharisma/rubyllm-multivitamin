@@ -1,0 +1,72 @@
+{
+  "title": "Bremerton listen and after_change",
+  "source": "gate_listen.rb",
+  "steps": [
+    {
+      "label": "Register for changes in the dock’s inventory",
+      "api": "after_change",
+      "regions": [
+        {
+          "name": "after-change",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Keep each announced change",
+      "api": "record_change",
+      "regions": [
+        {
+          "name": "record-change",
+          "role": "primary"
+        },
+        {
+          "name": "after-change",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Listen after the initial tool listing",
+      "api": "listen",
+      "regions": [
+        {
+          "name": "listen",
+          "role": "primary"
+        },
+        {
+          "name": "record-change",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Trigger a new listing and wait for its announcement",
+      "api": "post_sill_card",
+      "regions": [
+        {
+          "name": "post-sill-card",
+          "role": "primary"
+        },
+        {
+          "name": "listen",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask the newly available sill tool",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "post-sill-card",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "title": "Samarkand mosaic watch",
+  "source": "mosaic_watch.rb",
+  "steps": [
+    {
+      "label": "Submit the Registan mosaic study",
+      "api": "research_later",
+      "regions": [
+        {
+          "name": "research-later",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Save the empty report and the first state",
+      "api": "job.message",
+      "regions": [
+        {
+          "name": "job-message",
+          "role": "primary"
+        },
+        {
+          "name": "research-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Space out at most three updates",
+      "api": "job.refresh",
+      "regions": [
+        {
+          "name": "job-refresh",
+          "role": "primary"
+        },
+        {
+          "name": "job-message",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Leave the next conservator a recovery ID",
+      "api": "job.id",
+      "regions": [
+        {
+          "name": "job-id",
+          "role": "primary"
+        },
+        {
+          "name": "job-refresh",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "maiolica_bowl.rb": {
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "startLine": 51,
+          "endLine": 54,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 11,
+            "endLine": 52,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "ask-later",
+          "startLine": 55,
+          "endLine": 56,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 11,
+            "endLine": 55,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "rubyllm-batch",
+          "startLine": 57,
+          "endLine": 58,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 14,
+            "endLine": 57,
+            "endColumn": 27
+          }
+        }
+      ]
+    }
+  }
+}

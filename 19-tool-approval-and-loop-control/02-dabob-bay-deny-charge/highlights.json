@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "deny_charge.rb": {
+      "regions": [
+        {
+          "name": "requires-approval",
+          "startLine": 21,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 4,
+            "endLine": 21,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "pending-approvals",
+          "startLine": 70,
+          "endLine": 75,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 21,
+            "endLine": 75,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "deny",
+          "startLine": 76,
+          "endLine": 78,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 11,
+            "endLine": 76,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "fired",
+          "startLine": 81,
+          "endLine": 86,
+          "focus": {
+            "startLine": 82,
+            "startColumn": 31,
+            "endLine": 82,
+            "endColumn": 37
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Lilongwe maize crib",
+  "source": "maize_scores.rb",
+  "steps": [
+    {
+      "label": "Screen the maize crib notice",
+      "api": "RubyLLM.moderate",
+      "regions": [
+        {
+          "name": "rubyllm-moderate",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "List normalized score keys alongside the flags",
+      "api": "category_scores",
+      "regions": [
+        {
+          "name": "category-scores",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-moderate",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the provider’s original fields",
+      "api": "raw",
+      "regions": [
+        {
+          "name": "raw",
+          "role": "primary"
+        },
+        {
+          "name": "category-scores",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

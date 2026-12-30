@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "alhambra_approval.rb": {
+      "regions": [
+        {
+          "name": "require-approval",
+          "startLine": 12,
+          "endLine": 17,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 39,
+            "endLine": 15,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "to-h",
+          "startLine": 22,
+          "endLine": 23,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 17,
+            "endLine": 23,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "options",
+          "startLine": 24,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 79,
+            "endLine": 26,
+            "endColumn": 88
+          }
+        },
+        {
+          "name": "argumenterror",
+          "startLine": 28,
+          "endLine": 31,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 13,
+            "endLine": 28,
+            "endColumn": 26
+          }
+        }
+      ]
+    }
+  }
+}

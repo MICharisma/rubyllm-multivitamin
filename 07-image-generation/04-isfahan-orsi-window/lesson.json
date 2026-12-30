@@ -1,0 +1,44 @@
+{
+  "title": "Isfahan orsi window",
+  "source": "orsi_window.rb",
+  "steps": [
+    {
+      "label": "Request the orsi window",
+      "api": "RubyLLM.paint",
+      "regions": [
+        {
+          "name": "rubyllm-paint",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Distinguish an inline response from a URL",
+      "api": "base64?",
+      "regions": [
+        {
+          "name": "base64",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-paint",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count data bytes only when data exists",
+      "api": "safe navigation",
+      "regions": [
+        {
+          "name": "safe-navigation",
+          "role": "primary"
+        },
+        {
+          "name": "base64",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

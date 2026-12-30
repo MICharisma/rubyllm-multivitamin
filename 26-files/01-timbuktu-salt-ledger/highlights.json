@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "salt_ledger.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-upload",
+          "startLine": 29,
+          "endLine": 29,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 13,
+            "endLine": 29,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 30,
+          "endLine": 34,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 33,
+            "endLine": 34,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "purpose",
+          "startLine": 37,
+          "endLine": 42,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 8,
+            "endLine": 39,
+            "endColumn": 15
+          }
+        }
+      ]
+    }
+  }
+}

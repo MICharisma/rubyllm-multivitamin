@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "survey_job.rb": {
+      "regions": [
+        {
+          "name": "tracecontext",
+          "startLine": 18,
+          "endLine": 20,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 54,
+            "endLine": 19,
+            "endColumn": 66
+          }
+        },
+        {
+          "name": "inject",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 19,
+            "endLine": 22,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "extract",
+          "startLine": 24,
+          "endLine": 27,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 30,
+            "endLine": 27,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "with-current",
+          "startLine": 28,
+          "endLine": 33,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 33,
+            "endLine": 28,
+            "endColumn": 45
+          }
+        }
+      ]
+    },
+    "survey_job_test.rb": {
+      "regions": [
+        {
+          "name": "parent-span-id",
+          "startLine": 14,
+          "endLine": 20,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 44,
+            "endLine": 18,
+            "endColumn": 58
+          }
+        }
+      ]
+    }
+  }
+}

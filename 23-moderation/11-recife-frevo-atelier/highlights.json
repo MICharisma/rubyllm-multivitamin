@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "frevo_job.rb": {
+      "regions": [
+        {
+          "name": "create",
+          "startLine": 26,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 26,
+            "endLine": 26,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "reload",
+          "startLine": 28,
+          "endLine": 28,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 12,
+            "endLine": 28,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "persisted",
+          "startLine": 30,
+          "endLine": 35,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 25,
+            "endLine": 33,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "find",
+          "startLine": 38,
+          "endLine": 40,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 26,
+            "endLine": 39,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "update",
+          "startLine": 41,
+          "endLine": 43,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 12,
+            "endLine": 41,
+            "endColumn": 19
+          }
+        }
+      ]
+    }
+  }
+}

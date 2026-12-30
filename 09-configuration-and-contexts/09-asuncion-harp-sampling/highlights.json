@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "harp_sampling.rb": {
+      "regions": [
+        {
+          "name": "with-provider-options",
+          "startLine": 57,
+          "endLine": 61,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 33,
+            "endLine": 60,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 63,
+          "endLine": 65,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 26,
+            "endLine": 65,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "provider-options",
+          "startLine": 67,
+          "endLine": 73,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 27,
+            "endLine": 72,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "respond-to",
+          "startLine": 74,
+          "endLine": 76,
+          "focus": {
+            "startLine": 74,
+            "startColumn": 33,
+            "endLine": 74,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

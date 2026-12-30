@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "mukwa_yard.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-rerank",
+          "startLine": 31,
+          "endLine": 31,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 15,
+            "endLine": 31,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "first",
+          "startLine": 32,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 6,
+            "endLine": 32,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "score",
+          "startLine": 35,
+          "endLine": 38,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 8,
+            "endLine": 37,
+            "endColumn": 13
+          }
+        }
+      ]
+    }
+  }
+}

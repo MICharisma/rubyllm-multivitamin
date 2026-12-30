@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "enamel_base.rb": {
+      "regions": [
+        {
+          "name": "openrouter-api-base",
+          "startLine": 53,
+          "endLine": 57,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 15,
+            "endLine": 55,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 58,
+          "endLine": 61,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 19,
+            "endLine": 61,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "http-proxy",
+          "startLine": 63,
+          "endLine": 70,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 37,
+            "endLine": 67,
+            "endColumn": 47
+          }
+        }
+      ]
+    }
+  }
+}

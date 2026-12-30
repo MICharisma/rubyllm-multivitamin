@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "rose_attar.rb": {
+      "regions": [
+        {
+          "name": "ask-later",
+          "startLine": 29,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 11,
+            "endLine": 32,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "rubyllm-batch",
+          "startLine": 33,
+          "endLine": 33,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 18,
+            "endLine": 33,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "batch-find",
+          "startLine": 34,
+          "endLine": 34,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 23,
+            "endLine": 34,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "status",
+          "startLine": 36,
+          "endLine": 40,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 14,
+            "endLine": 38,
+            "endColumn": 20
+          }
+        }
+      ]
+    }
+  }
+}

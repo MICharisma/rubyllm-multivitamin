@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "rack_follow_up.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 49,
+          "endLine": 51,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 23,
+            "endLine": 51,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "ask-2",
+          "startLine": 52,
+          "endLine": 52,
+          "focus": {
+            "startLine": 52,
+            "startColumn": 21,
+            "endLine": 52,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "reverse-each",
+          "startLine": 57,
+          "endLine": 58,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 38,
+            "endLine": 58,
+            "endColumn": 50
+          }
+        },
+        {
+          "name": "any",
+          "startLine": 59,
+          "endLine": 61,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 42,
+            "endLine": 59,
+            "endColumn": 46
+          }
+        }
+      ]
+    }
+  }
+}

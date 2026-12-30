@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "sprint_wind.rb": {
+      "regions": [
+        {
+          "name": "sheet-rows",
+          "startLine": 20,
+          "endLine": 27,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 13,
+            "endLine": 21,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "convert-unsupported-attachments",
+          "startLine": 86,
+          "endLine": 87,
+          "focus": {
+            "startLine": 86,
+            "startColumn": 11,
+            "endLine": 86,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "stringio-new",
+          "startLine": 89,
+          "endLine": 91,
+          "focus": {
+            "startLine": 90,
+            "startColumn": 46,
+            "endLine": 90,
+            "endColumn": 58
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 92,
+          "endLine": 93,
+          "focus": {
+            "startLine": 92,
+            "startColumn": 21,
+            "endLine": 92,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "filename",
+          "startLine": 95,
+          "endLine": 99,
+          "focus": {
+            "startLine": 98,
+            "startColumn": 24,
+            "endLine": 98,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

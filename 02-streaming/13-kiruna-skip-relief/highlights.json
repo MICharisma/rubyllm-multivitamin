@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "skip_relief.rb": {
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "startLine": 55,
+          "endLine": 56,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 11,
+            "endLine": 56,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "before-tool-call",
+          "startLine": 58,
+          "endLine": 59,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 11,
+            "endLine": 59,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "tool-calls",
+          "startLine": 65,
+          "endLine": 70,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 18,
+            "endLine": 67,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "cancel",
+          "startLine": 72,
+          "endLine": 77,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 15,
+            "endLine": 76,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "cancellederror",
+          "startLine": 78,
+          "endLine": 82,
+          "focus": {
+            "startLine": 78,
+            "startColumn": 22,
+            "endLine": 78,
+            "endColumn": 36
+          }
+        }
+      ]
+    }
+  }
+}

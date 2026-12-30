@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "citations_off.rb": {
+      "regions": [
+        {
+          "name": "with-citations",
+          "startLine": 47,
+          "endLine": 47,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 11,
+            "endLine": 47,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "argumenterror",
+          "startLine": 48,
+          "endLine": 53,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 13,
+            "endLine": 51,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "with-citations-3",
+          "startLine": 54,
+          "endLine": 54,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 26,
+            "endLine": 54,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "with-provider-tools",
+          "startLine": 55,
+          "endLine": 56,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 11,
+            "endLine": 55,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "citations",
+          "startLine": 60,
+          "endLine": 62,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 8,
+            "endLine": 60,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "sekiu_hail.rb": {
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "startLine": 15,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 16,
+            "endLine": 15,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "language",
+          "startLine": 21,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 18,
+            "endLine": 24,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "language-3",
+          "startLine": 27,
+          "endLine": 27,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 34,
+            "endLine": 27,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  }
+}

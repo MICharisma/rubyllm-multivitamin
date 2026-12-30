@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "glaze_ticket.rb": {
+      "regions": [
+        {
+          "name": "string",
+          "startLine": 19,
+          "endLine": 22,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 4,
+            "endLine": 19,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "probability",
+          "startLine": 28,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 4,
+            "endLine": 28,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "with-schema",
+          "startLine": 65,
+          "endLine": 66,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 11,
+            "endLine": 65,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "judge",
+          "startLine": 68,
+          "endLine": 68,
+          "focus": {
+            "startLine": 68,
+            "startColumn": 28,
+            "endLine": 68,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "probability-5",
+          "startLine": 70,
+          "endLine": 72,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 8,
+            "endLine": 72,
+            "endColumn": 19
+          }
+        }
+      ]
+    }
+  }
+}

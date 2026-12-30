@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "bamboo.rb": {
+      "regions": [
+        {
+          "name": "with-thinking",
+          "startLine": 34,
+          "endLine": 35,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 11,
+            "endLine": 34,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 36,
+          "endLine": 40,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 19,
+            "endLine": 38,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "content",
+          "startLine": 41,
+          "endLine": 43,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 23,
+            "endLine": 41,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "thinking",
+          "startLine": 45,
+          "endLine": 49,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 8,
+            "endLine": 46,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "fly_handover.rb": {
+      "regions": [
+        {
+          "name": "array",
+          "startLine": 32,
+          "endLine": 42,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 4,
+            "endLine": 37,
+            "endColumn": 9
+          }
+        },
+        {
+          "name": "with-tools",
+          "startLine": 101,
+          "endLine": 103,
+          "focus": {
+            "startLine": 101,
+            "startColumn": 11,
+            "endLine": 101,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 105,
+          "endLine": 107,
+          "focus": {
+            "startLine": 105,
+            "startColumn": 19,
+            "endLine": 105,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "json-generate",
+          "startLine": 109,
+          "endLine": 112,
+          "focus": {
+            "startLine": 111,
+            "startColumn": 10,
+            "endLine": 111,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "probabilities",
+          "startLine": 119,
+          "endLine": 121,
+          "focus": {
+            "startLine": 121,
+            "startColumn": 16,
+            "endLine": 121,
+            "endColumn": 29
+          }
+        }
+      ]
+    }
+  }
+}

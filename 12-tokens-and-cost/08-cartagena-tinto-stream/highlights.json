@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "tinto_stream.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 61,
+          "endLine": 63,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 21,
+            "endLine": 61,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "chunk-tokens",
+          "startLine": 64,
+          "endLine": 70,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 24,
+            "endLine": 64,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "message-tokens",
+          "startLine": 75,
+          "endLine": 79,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 22,
+            "endLine": 75,
+            "endColumn": 36
+          }
+        }
+      ]
+    }
+  }
+}

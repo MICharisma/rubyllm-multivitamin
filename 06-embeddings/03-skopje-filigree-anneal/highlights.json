@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "anneal_faults.rb": {
+      "regions": [
+        {
+          "name": "refine",
+          "startLine": 14,
+          "endLine": 20,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "vectors",
+          "startLine": 43,
+          "endLine": 44,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 35,
+            "endLine": 44,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "cosine-sim",
+          "startLine": 46,
+          "endLine": 48,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 25,
+            "endLine": 47,
+            "endColumn": 35
+          }
+        }
+      ]
+    }
+  }
+}

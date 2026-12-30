@@ -1,0 +1,72 @@
+{
+  "title": "Seabeck Rails approval job",
+  "source": "gate_latch.rb",
+  "steps": [
+    {
+      "label": "Put a decision on the stored gate call",
+      "api": "requires_approval",
+      "regions": [
+        {
+          "name": "requires-approval",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Queue and run the log until it waits",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        },
+        {
+          "name": "requires-approval",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the pending approval and closed gate",
+      "api": "pending_approvals",
+      "regions": [
+        {
+          "name": "pending-approvals",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reload the harbor master and approve on that record",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "pending-approvals",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the persisted approval after completion",
+      "api": "ToolCall.first",
+      "regions": [
+        {
+          "name": "toolcall-first",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "copra_sheet.rb": {
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "startLine": 17,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 12,
+            "endLine": 17,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 32,
+          "endLine": 36,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 19,
+            "endLine": 36,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "file-size",
+          "startLine": 39,
+          "endLine": 42,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 19,
+            "endLine": 40,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "auto-upload-large-files",
+          "startLine": 46,
+          "endLine": 48,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 15,
+            "endLine": 48,
+            "endColumn": 38
+          }
+        }
+      ]
+    }
+  }
+}

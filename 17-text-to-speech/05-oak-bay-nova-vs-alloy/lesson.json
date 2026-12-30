@@ -1,0 +1,44 @@
+{
+  "title": "Oak Bay nova vs alloy",
+  "source": "oak_bay_voices.rb",
+  "steps": [
+    {
+      "label": "Give each range light a distinct voice",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send exactly the same hail for each",
+      "api": "RubyLLM.speak",
+      "regions": [
+        {
+          "name": "rubyllm-speak",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare voices while holding the model fixed",
+      "api": "voice",
+      "regions": [
+        {
+          "name": "voice",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-speak",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

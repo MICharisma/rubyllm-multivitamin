@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "emerald_parcel.rb": {
+      "regions": [
+        {
+          "name": "execute",
+          "startLine": 27,
+          "endLine": 29,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 8,
+            "endLine": 27,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "hash",
+          "startLine": 31,
+          "endLine": 32,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 8,
+            "endLine": 31,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "with-tool-options",
+          "startLine": 59,
+          "endLine": 62,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 11,
+            "endLine": 60,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "chat-messages",
+          "startLine": 64,
+          "endLine": 68,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 15,
+            "endLine": 66,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

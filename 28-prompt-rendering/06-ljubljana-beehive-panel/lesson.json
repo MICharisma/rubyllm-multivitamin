@@ -1,0 +1,58 @@
+{
+  "title": "Ljubljana beehive panel",
+  "source": "beehive_panel.rb",
+  "steps": [
+    {
+      "label": "Check that the engine card starts out of reach",
+      "api": "PromptNotFoundError",
+      "regions": [
+        {
+          "name": "promptnotfounderror",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Add a second directory after the host",
+      "api": "Prompt.roots",
+      "regions": [
+        {
+          "name": "prompt-roots",
+          "role": "primary"
+        },
+        {
+          "name": "promptnotfounderror",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Resolve both a shared path and an engine-only path",
+      "api": "render_prompt",
+      "regions": [
+        {
+          "name": "render-prompt",
+          "role": "primary"
+        },
+        {
+          "name": "prompt-roots",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare successful lookups with the earlier failure",
+      "api": "Result.new",
+      "regions": [
+        {
+          "name": "result-new",
+          "role": "primary"
+        },
+        {
+          "name": "render-prompt",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

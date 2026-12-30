@@ -1,0 +1,58 @@
+{
+  "title": "Juan de Fuca deferred tool search",
+  "source": "current_search.rb",
+  "steps": [
+    {
+      "label": "Mark the chart tools for later discovery",
+      "api": "defer",
+      "regions": [
+        {
+          "name": "defer",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request deferred registration on this chat",
+      "api": "with_mcp",
+      "regions": [
+        {
+          "name": "with-mcp",
+          "role": "primary"
+        },
+        {
+          "name": "defer",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the hidden and offered names",
+      "api": "deferred_tools",
+      "regions": [
+        {
+          "name": "deferred-tools",
+          "role": "primary"
+        },
+        {
+          "name": "with-mcp",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Search for the Race Rocks gate and inspect the recorded call",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "deferred-tools",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

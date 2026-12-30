@@ -1,0 +1,44 @@
+{
+  "title": "Hawassa sidama coffee",
+  "source": "sidama.rb",
+  "steps": [
+    {
+      "label": "Declare the mill clerk’s effort and display policy",
+      "api": "thinking",
+      "regions": [
+        {
+          "name": "thinking",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask the agent for the pulping time using those defaults",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "thinking",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the coffee brief and identify its answering class",
+      "api": "content",
+      "regions": [
+        {
+          "name": "content",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

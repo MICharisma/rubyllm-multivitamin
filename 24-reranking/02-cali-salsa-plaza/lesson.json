@@ -1,0 +1,44 @@
+{
+  "title": "Cali salsa plaza",
+  "source": "salsa_plaza.rb",
+  "steps": [
+    {
+      "label": "Gather eight flyers for a single rehearsal question",
+      "api": "Array",
+      "regions": [
+        {
+          "name": "array",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask for the five closest matches",
+      "api": "top_n",
+      "regions": [
+        {
+          "name": "top-n",
+          "role": "primary"
+        },
+        {
+          "name": "array",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Count and read the returned flyers in rank order",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        },
+        {
+          "name": "top-n",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

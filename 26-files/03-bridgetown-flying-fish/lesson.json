@@ -1,0 +1,44 @@
+{
+  "title": "Bridgetown flying fish",
+  "source": "flying_fish.rb",
+  "steps": [
+    {
+      "label": "Express the fish card’s lifespan in seconds",
+      "api": "DAY",
+      "regions": [
+        {
+          "name": "day",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request a one-day upload",
+      "api": "expires_in",
+      "regions": [
+        {
+          "name": "expires-in",
+          "role": "primary"
+        },
+        {
+          "name": "day",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read the provider’s absolute expiry time",
+      "api": "expires_at",
+      "regions": [
+        {
+          "name": "expires-at",
+          "role": "primary"
+        },
+        {
+          "name": "expires-in",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

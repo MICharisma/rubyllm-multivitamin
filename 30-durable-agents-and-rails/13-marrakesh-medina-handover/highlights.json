@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "files": {
+    "medina_handover.rb": {
+      "regions": [
+        {
+          "name": "find-or-create-by",
+          "startLine": 54,
+          "endLine": 57,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 26,
+            "endLine": 55,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "perform-later",
+          "startLine": 67,
+          "endLine": 75,
+          "focus": {
+            "startLine": 74,
+            "startColumn": 17,
+            "endLine": 74,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "index",
+          "startLine": 80,
+          "endLine": 85,
+          "focus": {
+            "startLine": 83,
+            "startColumn": 15,
+            "endLine": 83,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "drain",
+          "startLine": 87,
+          "endLine": 93,
+          "focus": {
+            "startLine": 90,
+            "startColumn": 39,
+            "endLine": 90,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "approve",
+          "startLine": 94,
+          "endLine": 101,
+          "focus": {
+            "startLine": 99,
+            "startColumn": 13,
+            "endLine": 99,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "pattern-matching",
+          "startLine": 102,
+          "endLine": 107,
+          "focus": {
+            "startLine": 105,
+            "startColumn": 54,
+            "endLine": 105,
+            "endColumn": 63
+          }
+        }
+      ]
+    }
+  }
+}

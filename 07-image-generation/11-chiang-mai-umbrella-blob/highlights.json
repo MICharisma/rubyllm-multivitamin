@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "umbrella_blob.rb": {
+      "regions": [
+        {
+          "name": "to-blob",
+          "startLine": 27,
+          "endLine": 28,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 19,
+            "endLine": 28,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "dir-mktmpdir",
+          "startLine": 29,
+          "endLine": 31,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 6,
+            "endLine": 29,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "file-binread",
+          "startLine": 33,
+          "endLine": 37,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 22,
+            "endLine": 35,
+            "endColumn": 34
+          }
+        }
+      ]
+    }
+  }
+}

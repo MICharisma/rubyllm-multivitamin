@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "flagler_cost.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-speak",
+          "startLine": 30,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 15,
+            "endLine": 30,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "tokens",
+          "startLine": 33,
+          "endLine": 34,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 14,
+            "endLine": 33,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "cost",
+          "startLine": 35,
+          "endLine": 38,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 8,
+            "endLine": 35,
+            "endColumn": 12
+          }
+        }
+      ]
+    }
+  }
+}

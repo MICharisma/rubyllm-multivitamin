@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "cistern_sensors.rb": {
+      "regions": [
+        {
+          "name": "allowed-tools",
+          "startLine": 12,
+          "endLine": 16,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 29,
+            "endLine": 15,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "to-h",
+          "startLine": 21,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 19,
+            "endLine": 21,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "provider-tools",
+          "startLine": 22,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 75,
+            "endLine": 26,
+            "endColumn": 89
+          }
+        },
+        {
+          "name": "server-tool-calls",
+          "startLine": 28,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 26,
+            "endLine": 28,
+            "endColumn": 43
+          }
+        }
+      ]
+    }
+  }
+}

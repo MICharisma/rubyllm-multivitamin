@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "weather_token.rb": {
+      "regions": [
+        {
+          "name": "bearer-token",
+          "startLine": 20,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 4,
+            "endLine": 22,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "oauth",
+          "startLine": 25,
+          "endLine": 30,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 4,
+            "endLine": 27,
+            "endColumn": 9
+          }
+        },
+        {
+          "name": "tools",
+          "startLine": 58,
+          "endLine": 61,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 31,
+            "endLine": 61,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "with-mcp",
+          "startLine": 66,
+          "endLine": 69,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 11,
+            "endLine": 66,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "ensure",
+          "startLine": 78,
+          "endLine": 82,
+          "focus": {
+            "startLine": 78,
+            "startColumn": 4,
+            "endLine": 78,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "cableway_fallback.rb": {
+      "regions": [
+        {
+          "name": "fallback-error",
+          "startLine": 19,
+          "endLine": 19,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 48,
+            "endLine": 19,
+            "endColumn": 62
+          }
+        },
+        {
+          "name": "with-fallbacks",
+          "startLine": 24,
+          "endLine": 28,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 15,
+            "endLine": 28,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "before-fallback",
+          "startLine": 29,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 15,
+            "endLine": 30,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 31,
+          "endLine": 32,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 20,
+            "endLine": 31,
+            "endColumn": 28
+          }
+        }
+      ]
+    },
+    "cableway_fallback_test.rb": {
+      "regions": [
+        {
+          "name": "parent-span-id",
+          "startLine": 14,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 24,
+            "endLine": 22,
+            "endColumn": 38
+          }
+        }
+      ]
+    }
+  }
+}

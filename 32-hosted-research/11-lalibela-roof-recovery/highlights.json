@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "roof_recovery.rb": {
+      "regions": [
+        {
+          "name": "json-parse",
+          "startLine": 18,
+          "endLine": 20,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 14,
+            "endLine": 19,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "researchjob-find",
+          "startLine": 21,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 19,
+            "endLine": 21,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "job-wait",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 4,
+            "endLine": 22,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "lazy",
+          "startLine": 23,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 36,
+            "endLine": 23,
+            "endColumn": 40
+          }
+        }
+      ]
+    }
+  }
+}

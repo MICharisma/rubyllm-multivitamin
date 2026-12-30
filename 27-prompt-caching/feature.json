@@ -1,0 +1,25 @@
+{
+  "feature": "prompt-caching",
+  "title": "Prompt caching",
+  "covers": [
+    "map",
+    "with_caching",
+    "ask",
+    "cache_read",
+    "ttl",
+    "BadRequestError",
+    "cache_until_here",
+    "Result.new",
+    "ArgumentError",
+    "CACHE_KEY",
+    "RubyLLM.cache",
+    "RubyLLM::Error",
+    "cache_write",
+    "find_by!",
+    "cache_ttl",
+    "caching",
+    "instructions",
+    "slice",
+    "cache_write_by_ttl"
+  ]
+}

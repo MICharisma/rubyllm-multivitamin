@@ -1,0 +1,58 @@
+{
+  "title": "Reykjavík geothermal well log",
+  "source": "well_log.rb",
+  "steps": [
+    {
+      "label": "Count chunks carrying thoughts",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Skip pieces with no words",
+      "api": "Chunk#content",
+      "regions": [
+        {
+          "name": "chunk-content",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Write through to the well log as the reading arrives",
+      "api": "IO#flush",
+      "regions": [
+        {
+          "name": "io-flush",
+          "role": "primary"
+        },
+        {
+          "name": "chunk-content",
+          "role": "setup"
+        },
+        {
+          "name": "message-content",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Return the reading alongside the pieces",
+      "api": "Message#content",
+      "regions": [
+        {
+          "name": "message-content",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

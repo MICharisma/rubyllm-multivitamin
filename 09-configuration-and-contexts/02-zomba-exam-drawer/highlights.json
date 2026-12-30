@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "default_model.rb": {
+      "regions": [
+        {
+          "name": "except",
+          "startLine": 50,
+          "endLine": 56,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 44,
+            "endLine": 53,
+            "endColumn": 50
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 58,
+          "endLine": 61,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 31,
+            "endLine": 61,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "message-model",
+          "startLine": 63,
+          "endLine": 67,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 26,
+            "endLine": 66,
+            "endColumn": 45
+          }
+        },
+        {
+          "name": "default-model",
+          "startLine": 86,
+          "endLine": 88,
+          "focus": {
+            "startLine": 88,
+            "startColumn": 15,
+            "endLine": 88,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

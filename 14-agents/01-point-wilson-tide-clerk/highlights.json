@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "tide_clerk.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-agent",
+          "startLine": 16,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 20,
+            "endLine": 16,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 59,
+          "endLine": 61,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 22,
+            "endLine": 60,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "messages",
+          "startLine": 64,
+          "endLine": 68,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 21,
+            "endLine": 66,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "slice",
+          "startLine": 76,
+          "endLine": 78,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 23,
+            "endLine": 77,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "files": {
+    "registan_desk.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-tool",
+          "startLine": 14,
+          "endLine": 18,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 19,
+            "endLine": 14,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "schematist-schema",
+          "startLine": 20,
+          "endLine": 25,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 23,
+            "endLine": 20,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "rubyllm-agent",
+          "startLine": 27,
+          "endLine": 32,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 28,
+            "endLine": 27,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "workflow-step",
+          "startLine": 41,
+          "endLine": 47,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 10,
+            "endLine": 46,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "run-tools",
+          "startLine": 48,
+          "endLine": 52,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 19,
+            "endLine": 50,
+            "endColumn": 28
+          }
+        }
+      ]
+    },
+    "registan_desk_test.rb": {
+      "regions": [
+        {
+          "name": "assert-equal",
+          "startLine": 13,
+          "endLine": 17,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 4,
+            "endLine": 13,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "parent-span-id",
+          "startLine": 21,
+          "endLine": 27,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 36,
+            "endLine": 27,
+            "endColumn": 50
+          }
+        }
+      ]
+    }
+  }
+}

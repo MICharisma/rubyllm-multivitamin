@@ -1,0 +1,58 @@
+{
+  "title": "Leh pashmina key",
+  "source": "pashmina_key.rb",
+  "steps": [
+    {
+      "label": "Build the pashmina standing orders",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the posted card a stable key",
+      "api": "CACHE_KEY",
+      "regions": [
+        {
+          "name": "cache-key",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Apply that key before setting instructions",
+      "api": "with_caching",
+      "regions": [
+        {
+          "name": "with-caching",
+          "role": "primary"
+        },
+        {
+          "name": "cache-key",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask about Tsering’s weigh-in",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-caching",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "toquilla_hat.rb": {
+      "regions": [
+        {
+          "name": "array",
+          "startLine": 14,
+          "endLine": 21,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "rubyllm-rerank",
+          "startLine": 28,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 15,
+            "endLine": 28,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "score",
+          "startLine": 32,
+          "endLine": 35,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 8,
+            "endLine": 34,
+            "endColumn": 13
+          }
+        }
+      ]
+    }
+  }
+}

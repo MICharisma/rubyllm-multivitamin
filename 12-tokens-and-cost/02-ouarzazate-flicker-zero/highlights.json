@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "flicker_cost.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 48,
+          "endLine": 48,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 19,
+            "endLine": 48,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "reported-cost",
+          "startLine": 50,
+          "endLine": 53,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 8,
+            "endLine": 53,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "nil",
+          "startLine": 54,
+          "endLine": 57,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 38,
+            "endLine": 54,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  }
+}

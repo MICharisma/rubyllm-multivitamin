@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "bridge_opening.rb": {
+      "regions": [
+        {
+          "name": "status",
+          "startLine": 26,
+          "endLine": 33,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 8,
+            "endLine": 26,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "requires-approval",
+          "startLine": 43,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 4,
+            "endLine": 43,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "awaiting-approval",
+          "startLine": 97,
+          "endLine": 101,
+          "focus": {
+            "startLine": 99,
+            "startColumn": 22,
+            "endLine": 99,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "complete",
+          "startLine": 103,
+          "endLine": 104,
+          "focus": {
+            "startLine": 104,
+            "startColumn": 20,
+            "endLine": 104,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

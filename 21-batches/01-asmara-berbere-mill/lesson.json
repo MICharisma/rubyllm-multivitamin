@@ -1,0 +1,44 @@
+{
+  "title": "Asmara berbere-mill staged briefs",
+  "source": "berbere_mill.rb",
+  "steps": [
+    {
+      "label": "Prepare independent sack and stone questions",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Submit the two chats together",
+      "api": "RubyLLM.batch",
+      "regions": [
+        {
+          "name": "rubyllm-batch",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the job ID and state with its chat count",
+      "api": "complete?",
+      "regions": [
+        {
+          "name": "complete",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-batch",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

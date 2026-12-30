@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "pina_invoice.rb": {
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "startLine": 20,
+          "endLine": 20,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 14,
+            "endLine": 20,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 43,
+          "endLine": 45,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 18,
+            "endLine": 44,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "attachments",
+          "startLine": 46,
+          "endLine": 47,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 28,
+            "endLine": 47,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "byte-size",
+          "startLine": 49,
+          "endLine": 54,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 8,
+            "endLine": 53,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

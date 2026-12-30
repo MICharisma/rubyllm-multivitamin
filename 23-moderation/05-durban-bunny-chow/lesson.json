@@ -1,0 +1,44 @@
+{
+  "title": "Durban bunny chow",
+  "source": "bunny_chow.rb",
+  "steps": [
+    {
+      "label": "Request the pinned model for the Durban hail",
+      "api": "RubyLLM.moderate",
+      "regions": [
+        {
+          "name": "rubyllm-moderate",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the verdict and actual model",
+      "api": "flagged?",
+      "regions": [
+        {
+          "name": "flagged",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-moderate",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare it with the requested version",
+      "api": "OPENAI_MODERATION_PINNED",
+      "regions": [
+        {
+          "name": "openai-moderation-pinned",
+          "role": "primary"
+        },
+        {
+          "name": "flagged",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

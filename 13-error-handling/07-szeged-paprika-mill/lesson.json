@@ -1,0 +1,58 @@
+{
+  "title": "Szeged paprika mill",
+  "source": "paprika_overflow.rb",
+  "steps": [
+    {
+      "label": "Generate a season of dryer readings",
+      "api": "times",
+      "regions": [
+        {
+          "name": "times",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send the logbook as one input",
+      "api": "RubyLLM.embed",
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "role": "primary"
+        },
+        {
+          "name": "times",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Catch the overlong input error",
+      "api": "rescue",
+      "regions": [
+        {
+          "name": "rescue",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-embed",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record the status and shape without retrying",
+      "api": "request_shape",
+      "regions": [
+        {
+          "name": "request-shape",
+          "role": "primary"
+        },
+        {
+          "name": "rescue",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

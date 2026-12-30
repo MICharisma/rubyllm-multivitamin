@@ -1,0 +1,58 @@
+{
+  "title": "Siena Palio attribution headers",
+  "source": "attribution.rb",
+  "steps": [
+    {
+      "label": "Set the station’s default name and URL",
+      "api": "RubyLLM.configure",
+      "regions": [
+        {
+          "name": "rubyllm-configure",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Attempt a new referer and add the Siena watch header",
+      "api": "with_headers",
+      "regions": [
+        {
+          "name": "with-headers",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-configure",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Submit the Palio question",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-headers",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect the chat’s own headers next to the reply",
+      "api": "headers",
+      "regions": [
+        {
+          "name": "headers",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

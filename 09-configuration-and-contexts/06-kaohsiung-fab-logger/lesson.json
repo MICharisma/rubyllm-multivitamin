@@ -1,0 +1,72 @@
+{
+  "title": "Kaohsiung wafer-fab logger",
+  "source": "fab_logger.rb",
+  "steps": [
+    {
+      "label": "Capture the night round in an in-memory log",
+      "api": "Logger.new",
+      "regions": [
+        {
+          "name": "logger-new",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Observe which logger was memoized before the request",
+      "api": "equal?",
+      "regions": [
+        {
+          "name": "equal",
+          "role": "primary"
+        },
+        {
+          "name": "logger-new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Send the etch-tool round",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "equal",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Collect log output alongside the answer",
+      "api": "StringIO#string",
+      "regions": [
+        {
+          "name": "stringio-string",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Clear the memo even if the round fails",
+      "api": "ensure",
+      "regions": [
+        {
+          "name": "ensure",
+          "role": "primary"
+        },
+        {
+          "name": "stringio-string",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Morse Creek word timestamps",
+  "source": "morse_timestamps.rb",
+  "steps": [
+    {
+      "label": "Choose the timestamp-capable model",
+      "api": "RubyLLM.transcribe",
+      "regions": [
+        {
+          "name": "rubyllm-transcribe",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Request words and longer segments together",
+      "api": "timestamps",
+      "regions": [
+        {
+          "name": "timestamps",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-transcribe",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep both time scales beside the tape length",
+      "api": "duration",
+      "regions": [
+        {
+          "name": "duration",
+          "role": "primary"
+        },
+        {
+          "name": "timestamps",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

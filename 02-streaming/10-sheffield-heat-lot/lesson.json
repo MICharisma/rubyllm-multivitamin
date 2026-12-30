@@ -1,0 +1,44 @@
+{
+  "title": "Sheffield cutlery heat-lot",
+  "source": "heat_lot.rb",
+  "steps": [
+    {
+      "label": "Put the heat-lot collector in a local function",
+      "api": "lambda",
+      "regions": [
+        {
+          "name": "lambda",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Supply the function as the streaming block",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "lambda",
+          "role": "setup"
+        },
+        {
+          "name": "message-content",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Keep the full label for a check against its fragments",
+      "api": "Message#content",
+      "regions": [
+        {
+          "name": "message-content",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

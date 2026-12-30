@@ -1,0 +1,44 @@
+{
+  "title": "Fort Worden welcome hail",
+  "source": "welcome_hail.rb",
+  "steps": [
+    {
+      "label": "Set the words for the fog warning",
+      "api": "HAIL",
+      "regions": [
+        {
+          "name": "hail",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Speak the Fort Worden hail with the catalog defaults",
+      "api": "RubyLLM.speak",
+      "regions": [
+        {
+          "name": "rubyllm-speak",
+          "role": "primary"
+        },
+        {
+          "name": "hail",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read model, voice and encoding from the speech object",
+      "api": "mime_type",
+      "regions": [
+        {
+          "name": "mime-type",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-speak",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "dhow_permit.rb": {
+      "regions": [
+        {
+          "name": "perform-later",
+          "startLine": 55,
+          "endLine": 58,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 16,
+            "endLine": 57,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "pending-approvals",
+          "startLine": 59,
+          "endLine": 61,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 21,
+            "endLine": 60,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "approve",
+          "startLine": 62,
+          "endLine": 65,
+          "focus": {
+            "startLine": 63,
+            "startColumn": 30,
+            "endLine": 63,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "reload",
+          "startLine": 66,
+          "endLine": 70,
+          "focus": {
+            "startLine": 68,
+            "startColumn": 46,
+            "endLine": 68,
+            "endColumn": 52
+          }
+        }
+      ]
+    }
+  }
+}

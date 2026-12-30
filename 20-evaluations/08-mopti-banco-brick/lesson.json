@@ -1,0 +1,72 @@
+{
+  "title": "Mopti banco-brick Rake task",
+  "source": "banco_brick.rb",
+  "steps": [
+    {
+      "label": "Load the brick evaluation from the discovery directory",
+      "api": "require_relative",
+      "regions": [
+        {
+          "name": "require-relative",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Find its dataset and grader",
+      "api": "dataset",
+      "regions": [
+        {
+          "name": "app/evals/mopti_brick_evaluation.rb#dataset",
+          "role": "primary"
+        },
+        {
+          "name": "require-relative",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Produce the brick clerk’s response",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "app/evals/mopti_brick_evaluation.rb#ask",
+          "role": "primary"
+        },
+        {
+          "name": "app/evals/mopti_brick_evaluation.rb#dataset",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Run the evaluation and save its report",
+      "api": "save",
+      "regions": [
+        {
+          "name": "save",
+          "role": "primary"
+        },
+        {
+          "name": "app/evals/mopti_brick_evaluation.rb#ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Capture the printed result without redirecting the whole process",
+      "api": "StringIO.new",
+      "regions": [
+        {
+          "name": "stringio-new",
+          "role": "primary"
+        },
+        {
+          "name": "save",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

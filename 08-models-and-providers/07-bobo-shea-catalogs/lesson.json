@@ -1,0 +1,58 @@
+{
+  "title": "Bobo-Dioulasso shea-kernel catalogs",
+  "source": "kernel_catalog.rb",
+  "steps": [
+    {
+      "label": "Open the chat and embedding catalogs together",
+      "api": "embedding_models",
+      "regions": [
+        {
+          "name": "embedding-models",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give each entry a provider-aware identity",
+      "api": "lambda",
+      "regions": [
+        {
+          "name": "lambda",
+          "role": "primary"
+        },
+        {
+          "name": "embedding-models",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Resolve a sample of each kind",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "lambda",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare overlap by paired keys and bare IDs",
+      "api": "Array#&",
+      "regions": [
+        {
+          "name": "array",
+          "role": "primary"
+        },
+        {
+          "name": "lambda",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

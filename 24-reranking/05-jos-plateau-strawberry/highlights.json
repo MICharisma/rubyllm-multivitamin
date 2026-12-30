@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "strawberry_full.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-rerank",
+          "startLine": 28,
+          "endLine": 32,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 38,
+            "endLine": 31,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "first",
+          "startLine": 33,
+          "endLine": 33,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 6,
+            "endLine": 33,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "model",
+          "startLine": 36,
+          "endLine": 40,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 8,
+            "endLine": 38,
+            "endColumn": 13
+          }
+        }
+      ]
+    }
+  }
+}

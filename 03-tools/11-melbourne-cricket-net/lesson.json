@@ -1,0 +1,44 @@
+{
+  "title": "Melbourne cricket-net stock",
+  "source": "ball_stock.rb",
+  "steps": [
+    {
+      "label": "Scope the stock lookup to a ball grade",
+      "api": "parameter",
+      "regions": [
+        {
+          "name": "parameter",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Offer stock and stump measurements together",
+      "api": "with_tools",
+      "regions": [
+        {
+          "name": "with-tools",
+          "role": "primary"
+        },
+        {
+          "name": "parameter",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pin the ticket to stock",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        },
+        {
+          "name": "with-tools",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

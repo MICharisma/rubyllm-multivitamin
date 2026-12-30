@@ -1,0 +1,21 @@
+{
+  "feature": "extended-thinking",
+  "title": "Extended thinking",
+  "covers": [
+    "with_thinking",
+    "ask",
+    "thinking",
+    "BUDGET",
+    "openai_ask",
+    "assert_includes",
+    "signature",
+    "content",
+    "ArgumentError",
+    "with_model",
+    "tokens",
+    "cost",
+    "find_by!",
+    "thinking_signature",
+    "count"
+  ]
+}

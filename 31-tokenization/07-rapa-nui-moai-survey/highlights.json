@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "moai_survey.rb": {
+      "regions": [
+        {
+          "name": "fieldsheet-new",
+          "startLine": 18,
+          "endLine": 21,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 12,
+            "endLine": 18,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "ask-later",
+          "startLine": 22,
+          "endLine": 24,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 9,
+            "endLine": 24,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "count-tokens",
+          "startLine": 25,
+          "endLine": 25,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 20,
+            "endLine": 25,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "attachments",
+          "startLine": 26,
+          "endLine": 27,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 6,
+            "endLine": 27,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

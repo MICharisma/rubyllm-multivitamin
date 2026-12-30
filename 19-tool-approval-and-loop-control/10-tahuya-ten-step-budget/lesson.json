@@ -1,0 +1,58 @@
+{
+  "title": "Tahuya ten-step budget",
+  "source": "sounding_pole.rb",
+  "steps": [
+    {
+      "label": "Distinguish generating a sounding from running one",
+      "api": "lambda",
+      "regions": [
+        {
+          "name": "lambda",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Limit the first pass to the step budget",
+      "api": "times",
+      "regions": [
+        {
+          "name": "times",
+          "role": "primary"
+        },
+        {
+          "name": "lambda",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Record marks, tool turns and completion at the cutoff",
+      "api": "count",
+      "regions": [
+        {
+          "name": "count",
+          "role": "primary"
+        },
+        {
+          "name": "times",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Resume only until a fresh mark appears or the chat stops",
+      "api": "Proc#call",
+      "regions": [
+        {
+          "name": "proc-call",
+          "role": "primary"
+        },
+        {
+          "name": "count",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

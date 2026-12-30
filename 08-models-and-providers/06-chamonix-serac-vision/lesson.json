@@ -1,0 +1,58 @@
+{
+  "title": "Chamonix serac vision filter",
+  "source": "serac_vision.rb",
+  "steps": [
+    {
+      "label": "Choose the chat roster for the icefall watch",
+      "api": "by_provider",
+      "regions": [
+        {
+          "name": "by-provider",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Split readers from the paper crew in one pass",
+      "api": "partition",
+      "regions": [
+        {
+          "name": "partition",
+          "role": "primary"
+        },
+        {
+          "name": "by-provider",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Pick a vision reader",
+      "api": "find",
+      "regions": [
+        {
+          "name": "find",
+          "role": "primary"
+        },
+        {
+          "name": "partition",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check crew sizes and capabilities",
+      "api": "all?",
+      "regions": [
+        {
+          "name": "all",
+          "role": "primary"
+        },
+        {
+          "name": "find",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "borobudur_sheet.rb": {
+      "regions": [
+        {
+          "name": "url",
+          "startLine": 18,
+          "endLine": 18,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 13,
+            "endLine": 18,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "heredoc",
+          "startLine": 20,
+          "endLine": 24,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 19,
+            "endLine": 20,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 36,
+          "endLine": 37,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 41,
+            "endLine": 37,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "message-content",
+          "startLine": 39,
+          "endLine": 43,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 17,
+            "endLine": 40,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

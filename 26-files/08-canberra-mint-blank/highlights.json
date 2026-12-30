@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "mint_blank.rb": {
+      "regions": [
+        {
+          "name": "hour",
+          "startLine": 14,
+          "endLine": 15,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 8
+          }
+        },
+        {
+          "name": "expires-in",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 75,
+            "endLine": 22,
+            "endColumn": 85
+          }
+        },
+        {
+          "name": "expired",
+          "startLine": 24,
+          "endLine": 28,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 22,
+            "endLine": 27,
+            "endColumn": 30
+          }
+        }
+      ]
+    },
+    "mint_blank_test.rb": {
+      "regions": [
+        {
+          "name": "time-stub",
+          "startLine": 12,
+          "endLine": 19,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "refute",
+          "startLine": 21,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 4,
+            "endLine": 22,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

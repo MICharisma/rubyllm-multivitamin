@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "cigar_plate.rb": {
+      "regions": [
+        {
+          "name": "provider-options",
+          "startLine": 26,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 63,
+            "endLine": 28,
+            "endColumn": 76
+          }
+        },
+        {
+          "name": "to-blob",
+          "startLine": 30,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 19,
+            "endLine": 30,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "byteslice",
+          "startLine": 32,
+          "endLine": 36,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 20,
+            "endLine": 34,
+            "endColumn": 29
+          }
+        }
+      ]
+    }
+  }
+}

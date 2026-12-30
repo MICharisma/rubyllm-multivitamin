@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "shine_tokens.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-transcribe",
+          "startLine": 30,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 13,
+            "endLine": 30,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "duration",
+          "startLine": 32,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 8,
+            "endLine": 35,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "cost",
+          "startLine": 36,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 8,
+            "endLine": 38,
+            "endColumn": 12
+          }
+        }
+      ]
+    }
+  }
+}

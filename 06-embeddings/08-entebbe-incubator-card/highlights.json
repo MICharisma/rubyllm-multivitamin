@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "incubator_card.rb": {
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "startLine": 17,
+          "endLine": 20,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 13,
+            "endLine": 17,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "rubyllm-embed",
+          "startLine": 31,
+          "endLine": 36,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 18,
+            "endLine": 32,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "with",
+          "startLine": 37,
+          "endLine": 39,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 8,
+            "endLine": 37,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "vectors",
+          "startLine": 41,
+          "endLine": 45,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 8,
+            "endLine": 42,
+            "endColumn": 15
+          }
+        }
+      ]
+    }
+  }
+}

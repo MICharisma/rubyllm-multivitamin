@@ -1,0 +1,58 @@
+{
+  "title": "Rotorua hāngī pit",
+  "source": "hangi_desk.rb",
+  "steps": [
+    {
+      "label": "Rank three hāngī notes without sending full pit records",
+      "api": "top_n",
+      "regions": [
+        {
+          "name": "top-n",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Recover the winning pit by its original position",
+      "api": "fetch",
+      "regions": [
+        {
+          "name": "fetch",
+          "role": "primary"
+        },
+        {
+          "name": "top-n",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask for a brief from that pit’s note",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "fetch",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the food, source record and ranking cost in tokens",
+      "api": "tokens",
+      "regions": [
+        {
+          "name": "tokens",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

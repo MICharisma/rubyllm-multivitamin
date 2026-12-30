@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "calabash_ridge.rb": {
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "startLine": 14,
+          "endLine": 14,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 11,
+            "endLine": 14,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "rubyllm-upload",
+          "startLine": 22,
+          "endLine": 23,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 8,
+            "endLine": 23,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "badrequesterror",
+          "startLine": 24,
+          "endLine": 26,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 22,
+            "endLine": 24,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "result-new",
+          "startLine": 28,
+          "endLine": 28,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 6,
+            "endLine": 28,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

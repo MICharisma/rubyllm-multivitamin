@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "fasnacht_lantern.rb": {
+      "regions": [
+        {
+          "name": "with-caching",
+          "startLine": 28,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 11,
+            "endLine": 28,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 32,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 19,
+            "endLine": 32,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "cache-read",
+          "startLine": 36,
+          "endLine": 38,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 8,
+            "endLine": 36,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

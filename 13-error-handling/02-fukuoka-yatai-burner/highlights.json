@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "yatai_burner.rb": {
+      "regions": [
+        {
+          "name": "find",
+          "startLine": 35,
+          "endLine": 37,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 23,
+            "endLine": 37,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "rubyllm-error",
+          "startLine": 38,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 13,
+            "endLine": 38,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "modelnotfounderror",
+          "startLine": 40,
+          "endLine": 44,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 22,
+            "endLine": 40,
+            "endColumn": 40
+          }
+        }
+      ]
+    }
+  }
+}

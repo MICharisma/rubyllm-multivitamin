@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "qvevri_clay.rb": {
+      "regions": [
+        {
+          "name": "cache-key",
+          "startLine": 26,
+          "endLine": 28,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 4,
+            "endLine": 28,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "with-caching",
+          "startLine": 44,
+          "endLine": 46,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 11,
+            "endLine": 44,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 48,
+          "endLine": 48,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 43,
+            "endLine": 48,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "cache-read",
+          "startLine": 51,
+          "endLine": 57,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 8,
+            "endLine": 53,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

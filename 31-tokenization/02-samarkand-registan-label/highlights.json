@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "registan_label.rb": {
+      "regions": [
+        {
+          "name": "tokenize",
+          "startLine": 16,
+          "endLine": 20,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 27,
+            "endLine": 17,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "fetch",
+          "startLine": 21,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 33,
+            "endLine": 21,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "zip",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 31,
+            "endLine": 22,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "filter-map",
+          "startLine": 23,
+          "endLine": 24,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 23,
+            "endLine": 23,
+            "endColumn": 33
+          }
+        }
+      ]
+    }
+  }
+}

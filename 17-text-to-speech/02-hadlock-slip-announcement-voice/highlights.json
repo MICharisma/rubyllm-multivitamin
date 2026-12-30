@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "slip_voice.rb": {
+      "regions": [
+        {
+          "name": "hail",
+          "startLine": 16,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 8
+          }
+        },
+        {
+          "name": "rubyllm-speak",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 65,
+            "endLine": 22,
+            "endColumn": 71
+          }
+        },
+        {
+          "name": "voice",
+          "startLine": 24,
+          "endLine": 28,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 8,
+            "endLine": 25,
+            "endColumn": 13
+          }
+        }
+      ]
+    }
+  }
+}

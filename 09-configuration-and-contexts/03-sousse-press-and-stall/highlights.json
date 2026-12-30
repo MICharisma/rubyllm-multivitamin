@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "tenants.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-context",
+          "startLine": 73,
+          "endLine": 80,
+          "focus": {
+            "startLine": 73,
+            "startColumn": 13,
+            "endLine": 73,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "rubyllm-context-2",
+          "startLine": 82,
+          "endLine": 89,
+          "focus": {
+            "startLine": 82,
+            "startColumn": 14,
+            "endLine": 82,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "config",
+          "startLine": 91,
+          "endLine": 98,
+          "focus": {
+            "startLine": 96,
+            "startColumn": 28,
+            "endLine": 96,
+            "endColumn": 42
+          }
+        }
+      ]
+    }
+  }
+}

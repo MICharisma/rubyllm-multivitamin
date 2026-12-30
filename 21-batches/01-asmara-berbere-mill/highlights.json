@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "berbere_mill.rb": {
+      "regions": [
+        {
+          "name": "ask-later",
+          "startLine": 36,
+          "endLine": 39,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 72,
+            "endLine": 37,
+            "endColumn": 81
+          }
+        },
+        {
+          "name": "rubyllm-batch",
+          "startLine": 40,
+          "endLine": 40,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 14,
+            "endLine": 40,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "complete",
+          "startLine": 42,
+          "endLine": 45,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 24,
+            "endLine": 44,
+            "endColumn": 33
+          }
+        }
+      ]
+    }
+  }
+}

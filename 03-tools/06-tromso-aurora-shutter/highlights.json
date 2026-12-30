@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "shutter_window.rb": {
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "startLine": 56,
+          "endLine": 58,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 11,
+            "endLine": 56,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "with-tools",
+          "startLine": 75,
+          "endLine": 75,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 11,
+            "endLine": 75,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "with-tools-2",
+          "startLine": 76,
+          "endLine": 76,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 22,
+            "endLine": 76,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "with-tools-3",
+          "startLine": 77,
+          "endLine": 77,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 11,
+            "endLine": 77,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

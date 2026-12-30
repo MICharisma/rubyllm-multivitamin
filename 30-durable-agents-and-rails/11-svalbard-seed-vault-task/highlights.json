@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "seed_vault_task.rb": {
+      "regions": [
+        {
+          "name": "set",
+          "startLine": 45,
+          "endLine": 48,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 17,
+            "endLine": 48,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "close",
+          "startLine": 49,
+          "endLine": 51,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 25,
+            "endLine": 50,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "mcp-state",
+          "startLine": 56,
+          "endLine": 60,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 56,
+            "endLine": 58,
+            "endColumn": 65
+          }
+        },
+        {
+          "name": "perform-later",
+          "startLine": 61,
+          "endLine": 62,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 12,
+            "endLine": 61,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "find",
+          "startLine": 63,
+          "endLine": 65,
+          "focus": {
+            "startLine": 63,
+            "startColumn": 23,
+            "endLine": 63,
+            "endColumn": 27
+          }
+        }
+      ]
+    }
+  }
+}

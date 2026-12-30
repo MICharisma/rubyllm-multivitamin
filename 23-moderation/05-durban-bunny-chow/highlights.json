@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "bunny_chow.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-moderate",
+          "startLine": 30,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 42,
+            "endLine": 32,
+            "endColumn": 48
+          }
+        },
+        {
+          "name": "flagged",
+          "startLine": 36,
+          "endLine": 37,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 28,
+            "endLine": 36,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "openai-moderation-pinned",
+          "startLine": 38,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 41,
+            "endLine": 38,
+            "endColumn": 65
+          }
+        }
+      ]
+    }
+  }
+}

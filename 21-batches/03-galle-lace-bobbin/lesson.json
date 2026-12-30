@@ -1,0 +1,44 @@
+{
+  "title": "Galle lace-bobbin pending nil slots",
+  "source": "lace_bobbin.rb",
+  "steps": [
+    {
+      "label": "Turn the count and winding cards into two pending chats",
+      "api": "map",
+      "regions": [
+        {
+          "name": "map",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Start one job for the lace room",
+      "api": "RubyLLM.batch",
+      "regions": [
+        {
+          "name": "rubyllm-batch",
+          "role": "primary"
+        },
+        {
+          "name": "map",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which message positions exist before completion",
+      "api": "messages",
+      "regions": [
+        {
+          "name": "messages",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-batch",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

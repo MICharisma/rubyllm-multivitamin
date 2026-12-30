@@ -1,0 +1,58 @@
+{
+  "title": "Cebu piña invoice",
+  "source": "pina_invoice.rb",
+  "steps": [
+    {
+      "label": "Find the piña invoice",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Send the invoice once and ask a follow-up about metres",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Recover the invoice from the first user turn",
+      "api": "attachments",
+      "regions": [
+        {
+          "name": "attachments",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the counts and original invoice size",
+      "api": "byte_size",
+      "regions": [
+        {
+          "name": "byte-size",
+          "role": "primary"
+        },
+        {
+          "name": "attachments",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

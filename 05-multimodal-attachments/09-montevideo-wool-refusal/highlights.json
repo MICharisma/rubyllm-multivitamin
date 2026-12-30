@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "wool_refusal.rb": {
+      "regions": [
+        {
+          "name": "try-attachment",
+          "startLine": 37,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 39,
+            "endLine": 38,
+            "endColumn": 53
+          }
+        },
+        {
+          "name": "safe-navigation",
+          "startLine": 41,
+          "endLine": 48,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 43,
+            "endLine": 44,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "convert-unsupported-attachments",
+          "startLine": 51,
+          "endLine": 57,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 11,
+            "endLine": 54,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "rescue",
+          "startLine": 58,
+          "endLine": 62,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 4,
+            "endLine": 60,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

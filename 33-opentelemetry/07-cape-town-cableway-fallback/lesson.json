@@ -1,0 +1,68 @@
+{
+  "title": "Cape Town cableway fallback",
+  "source": "cableway_fallback.rb",
+  "steps": [
+    {
+      "label": "Remember why the first attempt failed",
+      "api": "fallback.error",
+      "regions": [
+        {
+          "name": "fallback-error",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give Table Mountain a second provider",
+      "api": "with_fallbacks",
+      "regions": [
+        {
+          "name": "with-fallbacks",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pass the warning to the dispatcher",
+      "api": "before_fallback",
+      "regions": [
+        {
+          "name": "before-fallback",
+          "role": "primary"
+        },
+        {
+          "name": "with-fallbacks",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Issue the wind hold and label the fallback",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "before-fallback",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find two attempts beneath one dispatch",
+      "api": "parent_span_id",
+      "regions": [
+        {
+          "name": "cableway_fallback_test.rb#parent-span-id",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "huipil.rb": {
+      "regions": [
+        {
+          "name": "in-root",
+          "startLine": 19,
+          "endLine": 20,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 28,
+            "endLine": 19,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "render-prompt",
+          "startLine": 21,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 65,
+            "endLine": 21,
+            "endColumn": 72
+          }
+        },
+        {
+          "name": "render-prompt-3",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 33,
+            "endLine": 22,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "result-new",
+          "startLine": 23,
+          "endLine": 23,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 8,
+            "endLine": 23,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

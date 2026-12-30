@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "beehive_panel.rb": {
+      "regions": [
+        {
+          "name": "promptnotfounderror",
+          "startLine": 21,
+          "endLine": 27,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 24,
+            "endLine": 25,
+            "endColumn": 43
+          }
+        },
+        {
+          "name": "prompt-roots",
+          "startLine": 29,
+          "endLine": 29,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 17,
+            "endLine": 29,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "render-prompt",
+          "startLine": 30,
+          "endLine": 31,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 28,
+            "endLine": 30,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "result-new",
+          "startLine": 32,
+          "endLine": 36,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 8,
+            "endLine": 32,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

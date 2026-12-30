@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "terrace_desk.rb": {
+      "regions": [
+        {
+          "name": "input-ceiling",
+          "startLine": 17,
+          "endLine": 19,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 4,
+            "endLine": 19,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "count-tokens",
+          "startLine": 35,
+          "endLine": 37,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 24,
+            "endLine": 37,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "break",
+          "startLine": 38,
+          "endLine": 40,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 8,
+            "endLine": 40,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "ask-later",
+          "startLine": 42,
+          "endLine": 44,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 13,
+            "endLine": 42,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "usage-entries",
+          "startLine": 45,
+          "endLine": 46,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 38,
+            "endLine": 46,
+            "endColumn": 51
+          }
+        }
+      ]
+    }
+  }
+}

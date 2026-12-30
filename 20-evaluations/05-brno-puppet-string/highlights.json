@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "puppet_string.rb": {
+      "regions": [
+        {
+          "name": "evaluation",
+          "startLine": 15,
+          "endLine": 16,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "heredoc",
+          "startLine": 24,
+          "endLine": 29,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 6,
+            "endLine": 25,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 30,
+          "endLine": 34,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 11,
+            "endLine": 33,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "run",
+          "startLine": 36,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 6,
+            "endLine": 38,
+            "endColumn": 9
+          }
+        }
+      ]
+    }
+  }
+}

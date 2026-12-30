@@ -1,0 +1,44 @@
+{
+  "title": "Port Louis sega tokens",
+  "source": "sega_tokens.rb",
+  "steps": [
+    {
+      "label": "Rank the sega sets for the Port Louis desk",
+      "api": "RubyLLM.rerank",
+      "regions": [
+        {
+          "name": "rubyllm-rerank",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the original position of the leading set",
+      "api": "first",
+      "regions": [
+        {
+          "name": "first",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-rerank",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the input work and cost alongside the model",
+      "api": "tokens",
+      "regions": [
+        {
+          "name": "tokens",
+          "role": "primary"
+        },
+        {
+          "name": "first",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

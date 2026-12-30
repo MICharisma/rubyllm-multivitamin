@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "beckett_radio.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 37,
+          "endLine": 40,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 20,
+            "endLine": 40,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "rubyllm-speak",
+          "startLine": 42,
+          "endLine": 42,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 15,
+            "endLine": 42,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "save",
+          "startLine": 43,
+          "endLine": 44,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 13,
+            "endLine": 44,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "file-binread",
+          "startLine": 46,
+          "endLine": 52,
+          "focus": {
+            "startLine": 50,
+            "startColumn": 20,
+            "endLine": 50,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "kite_tissue.rb": {
+      "regions": [
+        {
+          "name": "heredoc",
+          "startLine": 17,
+          "endLine": 23,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 13,
+            "endLine": 17,
+            "endColumn": 20
+          }
+        },
+        {
+          "name": "rubyllm-paint",
+          "startLine": 30,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 14,
+            "endLine": 30,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "base64",
+          "startLine": 32,
+          "endLine": 38,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 22,
+            "endLine": 37,
+            "endColumn": 29
+          }
+        }
+      ]
+    }
+  }
+}

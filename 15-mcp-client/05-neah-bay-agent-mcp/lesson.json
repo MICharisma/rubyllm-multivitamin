@@ -1,0 +1,72 @@
+{
+  "title": "Neah Bay agent mcp macro",
+  "source": "pilot_agent.rb",
+  "steps": [
+    {
+      "label": "Give the pilot desk a local transport",
+      "api": "command",
+      "regions": [
+        {
+          "name": "command",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Put a client factory and tool choice on the agent",
+      "api": "mcp",
+      "regions": [
+        {
+          "name": "mcp",
+          "role": "primary"
+        },
+        {
+          "name": "command",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Locate the client before the ladder request",
+      "api": "chat",
+      "regions": [
+        {
+          "name": "chat",
+          "role": "primary"
+        },
+        {
+          "name": "mcp",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Find the tool turn for the cutter",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "chat",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Release the desk even if boarding fails",
+      "api": "ensure",
+      "regions": [
+        {
+          "name": "ensure",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

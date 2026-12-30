@@ -1,0 +1,58 @@
+{
+  "title": "Tala Point citation indexes",
+  "source": "index_marks.rb",
+  "steps": [
+    {
+      "label": "Get a cited message",
+      "api": "with_provider_tools",
+      "regions": [
+        {
+          "name": "with-provider-tools",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check for both offsets on each reference",
+      "api": "start_index",
+      "regions": [
+        {
+          "name": "start-index",
+          "role": "primary"
+        },
+        {
+          "name": "with-provider-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Slice up to but excluding the end index",
+      "api": "Range",
+      "regions": [
+        {
+          "name": "range",
+          "role": "primary"
+        },
+        {
+          "name": "start-index",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the marked phrases with the citation hashes",
+      "api": "to_h",
+      "regions": [
+        {
+          "name": "to-h",
+          "role": "primary"
+        },
+        {
+          "name": "range",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

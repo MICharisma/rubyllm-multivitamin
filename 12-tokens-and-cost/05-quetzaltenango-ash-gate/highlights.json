@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "ash_gate.rb": {
+      "regions": [
+        {
+          "name": "with-max-output-tokens",
+          "startLine": 55,
+          "endLine": 56,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 11,
+            "endLine": 55,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "max-tokens",
+          "startLine": 58,
+          "endLine": 62,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 25,
+            "endLine": 62,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "tokens",
+          "startLine": 63,
+          "endLine": 67,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 8,
+            "endLine": 64,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "funicular_card.rb": {
+      "regions": [
+        {
+          "name": "uploadedfile-find",
+          "startLine": 21,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 23,
+            "endLine": 22,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "download",
+          "startLine": 23,
+          "endLine": 28,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 6,
+            "endLine": 23,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "purpose",
+          "startLine": 31,
+          "endLine": 36,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 8,
+            "endLine": 34,
+            "endColumn": 15
+          }
+        }
+      ]
+    }
+  }
+}

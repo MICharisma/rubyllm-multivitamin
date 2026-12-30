@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "ticket_preference.rb": {
+      "regions": [
+        {
+          "name": "find",
+          "startLine": 35,
+          "endLine": 36,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 28,
+            "endLine": 36,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 37,
+          "endLine": 39,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 62,
+            "endLine": 37,
+            "endColumn": 65
+          }
+        },
+        {
+          "name": "filter-map",
+          "startLine": 40,
+          "endLine": 40,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 36,
+            "endLine": 40,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "provider",
+          "startLine": 44,
+          "endLine": 50,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 13,
+            "endLine": 44,
+            "endColumn": 21
+          }
+        }
+      ]
+    }
+  }
+}

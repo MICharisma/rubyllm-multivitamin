@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "fault_warning.rb": {
+      "regions": [
+        {
+          "name": "clock-monotonic",
+          "startLine": 55,
+          "endLine": 58,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 50,
+            "endLine": 56,
+            "endColumn": 65
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 60,
+          "endLine": 62,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 21,
+            "endLine": 60,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "clock-gettime",
+          "startLine": 64,
+          "endLine": 66,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 34,
+            "endLine": 64,
+            "endColumn": 47
+          }
+        },
+        {
+          "name": "clock-gettime-4",
+          "startLine": 67,
+          "endLine": 67,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 28,
+            "endLine": 67,
+            "endColumn": 41
+          }
+        }
+      ]
+    }
+  }
+}

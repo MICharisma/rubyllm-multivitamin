@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "hydrometer_roles.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 47,
+          "endLine": 49,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 19,
+            "endLine": 49,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "pattern-matching",
+          "startLine": 51,
+          "endLine": 51,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 20,
+            "endLine": 51,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 54,
+          "endLine": 56,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 33,
+            "endLine": 54,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "content",
+          "startLine": 57,
+          "endLine": 59,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 18,
+            "endLine": 57,
+            "endColumn": 25
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "title": "Rio Carnival bloco broadcast",
+  "source": "bloco_broadcast.rb",
+  "steps": [
+    {
+      "label": "Give each school its own writable tape",
+      "api": "Hash.new",
+      "regions": [
+        {
+          "name": "hash-new",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Share one recorder across both subscriptions",
+      "api": "subscribe",
+      "regions": [
+        {
+          "name": "subscribe",
+          "role": "primary"
+        },
+        {
+          "name": "hash-new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Broadcast once per audible piece",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "subscribe",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Hand the same words to each school",
+      "api": "Proc#call",
+      "regions": [
+        {
+          "name": "proc-call",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        },
+        {
+          "name": "result-new",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Compare both tapes against the complete rain hold",
+      "api": "Result.new",
+      "regions": [
+        {
+          "name": "result-new",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "lace_bobbin.rb": {
+      "regions": [
+        {
+          "name": "map",
+          "startLine": 36,
+          "endLine": 38,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 38,
+            "endLine": 36,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "rubyllm-batch",
+          "startLine": 39,
+          "endLine": 39,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 14,
+            "endLine": 39,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "messages",
+          "startLine": 40,
+          "endLine": 41,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 20,
+            "endLine": 40,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

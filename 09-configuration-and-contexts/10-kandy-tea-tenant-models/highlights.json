@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "tenant_models.rb": {
+      "regions": [
+        {
+          "name": "default-model",
+          "startLine": 66,
+          "endLine": 71,
+          "focus": {
+            "startLine": 70,
+            "startColumn": 15,
+            "endLine": 70,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "except",
+          "startLine": 72,
+          "endLine": 75,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 44,
+            "endLine": 72,
+            "endColumn": 50
+          }
+        },
+        {
+          "name": "default-model-3",
+          "startLine": 77,
+          "endLine": 83,
+          "focus": {
+            "startLine": 78,
+            "startColumn": 15,
+            "endLine": 78,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "message-model",
+          "startLine": 85,
+          "endLine": 93,
+          "focus": {
+            "startLine": 89,
+            "startColumn": 23,
+            "endLine": 89,
+            "endColumn": 39
+          }
+        }
+      ]
+    }
+  }
+}

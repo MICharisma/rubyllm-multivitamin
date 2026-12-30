@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "current_search.rb": {
+      "regions": [
+        {
+          "name": "defer",
+          "startLine": 20,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 4,
+            "endLine": 22,
+            "endColumn": 9
+          }
+        },
+        {
+          "name": "with-mcp",
+          "startLine": 54,
+          "endLine": 54,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 11,
+            "endLine": 54,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "deferred-tools",
+          "startLine": 55,
+          "endLine": 56,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 28,
+            "endLine": 55,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 57,
+          "endLine": 58,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 20,
+            "endLine": 57,
+            "endColumn": 23
+          }
+        }
+      ]
+    }
+  }
+}

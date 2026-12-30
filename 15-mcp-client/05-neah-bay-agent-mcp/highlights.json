@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "pilot_agent.rb": {
+      "regions": [
+        {
+          "name": "command",
+          "startLine": 17,
+          "endLine": 19,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 4,
+            "endLine": 18,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "mcp",
+          "startLine": 30,
+          "endLine": 32,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 4,
+            "endLine": 30,
+            "endColumn": 7
+          }
+        },
+        {
+          "name": "chat",
+          "startLine": 45,
+          "endLine": 46,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 6,
+            "endLine": 45,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 47,
+          "endLine": 49,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 20,
+            "endLine": 48,
+            "endColumn": 23
+          }
+        },
+        {
+          "name": "ensure",
+          "startLine": 57,
+          "endLine": 59,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 4,
+            "endLine": 57,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

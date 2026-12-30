@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "stela_embed.rb": {
+      "regions": [
+        {
+          "name": "default-embedding-model",
+          "startLine": 41,
+          "endLine": 46,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 15,
+            "endLine": 45,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "embed",
+          "startLine": 48,
+          "endLine": 48,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 14,
+            "endLine": 48,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "rubyllm-embed",
+          "startLine": 49,
+          "endLine": 53,
+          "focus": {
+            "startLine": 49,
+            "startColumn": 25,
+            "endLine": 49,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "vectors",
+          "startLine": 55,
+          "endLine": 62,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 41,
+            "endLine": 56,
+            "endColumn": 48
+          }
+        }
+      ]
+    }
+  }
+}

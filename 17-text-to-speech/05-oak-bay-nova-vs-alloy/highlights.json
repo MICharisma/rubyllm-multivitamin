@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "oak_bay_voices.rb": {
+      "regions": [
+        {
+          "name": "map",
+          "startLine": 23,
+          "endLine": 23,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 35,
+            "endLine": 23,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "rubyllm-speak",
+          "startLine": 24,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 58,
+            "endLine": 24,
+            "endColumn": 64
+          }
+        },
+        {
+          "name": "voice",
+          "startLine": 27,
+          "endLine": 32,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 13,
+            "endLine": 28,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

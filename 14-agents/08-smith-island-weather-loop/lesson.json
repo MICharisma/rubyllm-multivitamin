@@ -1,0 +1,72 @@
+{
+  "title": "Smith Island weather loop",
+  "source": "weather_loop.rb",
+  "steps": [
+    {
+      "label": "Check the resting state",
+      "api": "complete?",
+      "regions": [
+        {
+          "name": "complete",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Queue the weather card and check for unfinished work",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        },
+        {
+          "name": "complete",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Advance once and retest completion",
+      "api": "step",
+      "regions": [
+        {
+          "name": "step",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try another step on the completed turn",
+      "api": "step",
+      "regions": [
+        {
+          "name": "step-4",
+          "role": "primary"
+        },
+        {
+          "name": "step",
+          "role": "setup"
+        },
+        {
+          "name": "complete-5",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Compare the returned values with the role sequence",
+      "api": "complete?",
+      "regions": [
+        {
+          "name": "complete-5",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

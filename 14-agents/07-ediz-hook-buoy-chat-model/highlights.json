@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "buoy_chat_model.rb": {
+      "regions": [
+        {
+          "name": "chat-model",
+          "startLine": 27,
+          "endLine": 29,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 4,
+            "endLine": 28,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 58,
+          "endLine": 61,
+          "focus": {
+            "startLine": 61,
+            "startColumn": 18,
+            "endLine": 61,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "persisted",
+          "startLine": 65,
+          "endLine": 71,
+          "focus": {
+            "startLine": 69,
+            "startColumn": 23,
+            "endLine": 69,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "create",
+          "startLine": 74,
+          "endLine": 78,
+          "focus": {
+            "startLine": 77,
+            "startColumn": 16,
+            "endLine": 77,
+            "endColumn": 23
+          }
+        }
+      ]
+    }
+  }
+}

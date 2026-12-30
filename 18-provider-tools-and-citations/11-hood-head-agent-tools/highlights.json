@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "watch_agent.rb": {
+      "regions": [
+        {
+          "name": "provider-tools",
+          "startLine": 16,
+          "endLine": 19,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 4,
+            "endLine": 18,
+            "endColumn": 18
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 56,
+          "endLine": 58,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 22,
+            "endLine": 57,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "server-tool-calls",
+          "startLine": 61,
+          "endLine": 65,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 28,
+            "endLine": 64,
+            "endColumn": 45
+          }
+        }
+      ]
+    }
+  }
+}

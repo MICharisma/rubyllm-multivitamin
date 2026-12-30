@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "bark_empty.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-rerank",
+          "startLine": 21,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 39,
+            "endLine": 24,
+            "endColumn": 41
+          }
+        },
+        {
+          "name": "rescue",
+          "startLine": 26,
+          "endLine": 28,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 6,
+            "endLine": 26,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "result-new",
+          "startLine": 30,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 6,
+            "endLine": 30,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

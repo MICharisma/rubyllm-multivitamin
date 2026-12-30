@@ -1,0 +1,29 @@
+{
+  "feature": "evaluations",
+  "title": "Evaluations",
+  "covers": [
+    "dataset",
+    "perform",
+    "run",
+    "fetch_values",
+    "heredoc",
+    "ask",
+    "evaluator",
+    "fetch",
+    "execute",
+    "with_tool_options",
+    "evaluation",
+    "probability",
+    "evaluates",
+    "grep",
+    "passed?",
+    "require_relative",
+    "save",
+    "StringIO.new",
+    "JSON.parse",
+    "dig",
+    "assert_match",
+    "refute",
+    "refute_match"
+  ]
+}

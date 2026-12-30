@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "paprika_overflow.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "startLine": 40,
+          "endLine": 45,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 8,
+            "endLine": 41,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "rescue",
+          "startLine": 46,
+          "endLine": 48,
+          "focus": {
+            "startLine": 46,
+            "startColumn": 6,
+            "endLine": 46,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "request-shape",
+          "startLine": 52,
+          "endLine": 57,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 22,
+            "endLine": 54,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "times",
+          "startLine": 60,
+          "endLine": 68,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 10,
+            "endLine": 62,
+            "endColumn": 15
+          }
+        }
+      ]
+    }
+  }
+}

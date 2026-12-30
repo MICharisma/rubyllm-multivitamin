@@ -1,0 +1,58 @@
+{
+  "title": "Amman mosaic afternoon relief replaces orders",
+  "source": "mosaic_relief.rb",
+  "steps": [
+    {
+      "label": "Open the mosaic desk on morning orders",
+      "api": "with_instructions",
+      "regions": [
+        {
+          "name": "with-instructions",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Replace the instructions for the relief",
+      "api": "with_instructions",
+      "regions": [
+        {
+          "name": "with-instructions-2",
+          "role": "primary"
+        },
+        {
+          "name": "with-instructions",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read back the system text before asking another question",
+      "api": "select",
+      "regions": [
+        {
+          "name": "select",
+          "role": "primary"
+        },
+        {
+          "name": "with-instructions-2",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Ask the afternoon clerk for a note",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "select",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

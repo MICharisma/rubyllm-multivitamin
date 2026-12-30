@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "icefjord_index.rb": {
+      "regions": [
+        {
+          "name": "refine",
+          "startLine": 14,
+          "endLine": 19,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 4,
+            "endLine": 15,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "rubyllm-embed",
+          "startLine": 25,
+          "endLine": 27,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 18,
+            "endLine": 27,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "group-by",
+          "startLine": 28,
+          "endLine": 29,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 24,
+            "endLine": 29,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "reset",
+          "startLine": 30,
+          "endLine": 31,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 15,
+            "endLine": 30,
+            "endColumn": 20
+          }
+        }
+      ]
+    },
+    "icefjord_index_test.rb": {
+      "regions": [
+        {
+          "name": "assert-empty",
+          "startLine": 14,
+          "endLine": 19,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

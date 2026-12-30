@@ -1,0 +1,68 @@
+{
+  "title": "Angkor stone-join steps",
+  "source": "stone_join.rb",
+  "steps": [
+    {
+      "label": "Record the opening and closing bells",
+      "api": "endless methods",
+      "regions": [
+        {
+          "name": "endless-methods",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Bind both events to the inspection tape",
+      "api": "before_message",
+      "regions": [
+        {
+          "name": "before-message",
+          "role": "primary"
+        },
+        {
+          "name": "endless-methods",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep only spoken text",
+      "api": "append",
+      "regions": [
+        {
+          "name": "append",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Pass the printer as the block",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "append",
+          "role": "setup"
+        },
+        {
+          "name": "message-role",
+          "role": "result"
+        }
+      ]
+    },
+    {
+      "label": "Check who signed the finished card",
+      "api": "Message#role",
+      "regions": [
+        {
+          "name": "message-role",
+          "role": "primary"
+        }
+      ]
+    }
+  ]
+}

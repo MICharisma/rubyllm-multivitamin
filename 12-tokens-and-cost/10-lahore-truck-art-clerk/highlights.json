@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "truck_art.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 56,
+          "endLine": 56,
+          "focus": {
+            "startLine": 56,
+            "startColumn": 19,
+            "endLine": 56,
+            "endColumn": 22
+          }
+        },
+        {
+          "name": "model-default",
+          "startLine": 58,
+          "endLine": 59,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 26,
+            "endLine": 58,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "price",
+          "startLine": 63,
+          "endLine": 67,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 23,
+            "endLine": 67,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "cost-for",
+          "startLine": 68,
+          "endLine": 69,
+          "focus": {
+            "startLine": 68,
+            "startColumn": 39,
+            "endLine": 68,
+            "endColumn": 47
+          }
+        }
+      ]
+    }
+  }
+}

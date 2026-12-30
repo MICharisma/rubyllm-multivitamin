@@ -1,0 +1,68 @@
+{
+  "title": "Yerevan duduk drone card",
+  "source": "drone_pattern.rb",
+  "steps": [
+    {
+      "label": "Limit the written drone pattern to three values",
+      "api": "enum",
+      "regions": [
+        {
+          "name": "enum",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Extract the pattern and reed size",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        },
+        {
+          "name": "enum",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give the judge an audible definition of each choice",
+      "api": "choice",
+      "regions": [
+        {
+          "name": "choice",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Classify the same card independently",
+      "api": "judge",
+      "regions": [
+        {
+          "name": "judge",
+          "role": "primary"
+        },
+        {
+          "name": "choice",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare the choice distribution with the extracted pattern",
+      "api": "probabilities",
+      "regions": [
+        {
+          "name": "probabilities",
+          "role": "primary"
+        },
+        {
+          "name": "judge",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

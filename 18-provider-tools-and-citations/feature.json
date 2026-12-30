@@ -1,0 +1,33 @@
+{
+  "feature": "provider-tools-and-citations",
+  "title": "Provider tools and citations",
+  "covers": [
+    "with_provider_tools",
+    "citations",
+    "server_tool_calls",
+    "BadRequestError",
+    "search_context_size",
+    "File.expand_path",
+    "with_citations",
+    "SearchResults.new",
+    "with_tools",
+    "from_content",
+    "filter_map",
+    "concat",
+    "uniq",
+    "server_tool_use",
+    "upload",
+    "vector_store_ids",
+    "source_id",
+    "ensure",
+    "allowed_tools",
+    "ask",
+    "UnsupportedServerToolError",
+    "ArgumentError",
+    "provider_tools",
+    "start_index",
+    "Range",
+    "to_h",
+    "instructions"
+  ]
+}

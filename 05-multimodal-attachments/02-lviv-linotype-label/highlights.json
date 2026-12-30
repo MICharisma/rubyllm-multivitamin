@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "magazine_label.rb": {
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "startLine": 16,
+          "endLine": 16,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 12,
+            "endLine": 16,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "attachment-new",
+          "startLine": 31,
+          "endLine": 31,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 45,
+            "endLine": 31,
+            "endColumn": 55
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 32,
+          "endLine": 34,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 21,
+            "endLine": 34,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "resolution",
+          "startLine": 36,
+          "endLine": 41,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 8,
+            "endLine": 38,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

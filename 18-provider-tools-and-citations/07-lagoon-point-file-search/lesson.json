@@ -1,0 +1,72 @@
+{
+  "title": "Lagoon Point file search",
+  "source": "lagoon_store.rb",
+  "steps": [
+    {
+      "label": "See why file search alone is insufficient",
+      "api": "BadRequestError",
+      "regions": [
+        {
+          "name": "badrequesterror",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Upload the posted card and wait for indexing",
+      "api": "upload",
+      "regions": [
+        {
+          "name": "upload",
+          "role": "primary"
+        },
+        {
+          "name": "badrequesterror",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Give a fresh chat the indexed store",
+      "api": "vector_store_ids",
+      "regions": [
+        {
+          "name": "vector-store-ids",
+          "role": "primary"
+        },
+        {
+          "name": "upload",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect titles and source IDs on the reply",
+      "api": "source_id",
+      "regions": [
+        {
+          "name": "source-id",
+          "role": "primary"
+        },
+        {
+          "name": "vector-store-ids",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Release the temporary store on exit",
+      "api": "ensure",
+      "regions": [
+        {
+          "name": "ensure",
+          "role": "primary"
+        },
+        {
+          "name": "source-id",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

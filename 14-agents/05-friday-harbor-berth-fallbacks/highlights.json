@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "berth_fallbacks.rb": {
+      "regions": [
+        {
+          "name": "model",
+          "startLine": 18,
+          "endLine": 20,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 4,
+            "endLine": 19,
+            "endColumn": 9
+          }
+        },
+        {
+          "name": "badrequesterror",
+          "startLine": 50,
+          "endLine": 54,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 56,
+            "endLine": 54,
+            "endColumn": 71
+          }
+        },
+        {
+          "name": "fallbacks",
+          "startLine": 65,
+          "endLine": 67,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 44,
+            "endLine": 66,
+            "endColumn": 51
+          }
+        },
+        {
+          "name": "attempt-new",
+          "startLine": 68,
+          "endLine": 72,
+          "focus": {
+            "startLine": 69,
+            "startColumn": 6,
+            "endLine": 69,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

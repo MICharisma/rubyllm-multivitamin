@@ -1,0 +1,44 @@
+{
+  "title": "Hood Head agent provider tools",
+  "source": "watch_agent.rb",
+  "steps": [
+    {
+      "label": "Declare search on the Hood Head agent",
+      "api": "provider_tools",
+      "regions": [
+        {
+          "name": "provider-tools",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the board and follow up about the lens",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "provider-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Locate the opening search and both turns",
+      "api": "server_tool_calls",
+      "regions": [
+        {
+          "name": "server-tool-calls",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

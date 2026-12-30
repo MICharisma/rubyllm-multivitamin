@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "files": {
+    "vault_stream.rb": {
+      "regions": [
+        {
+          "name": "tracing-capture",
+          "startLine": 16,
+          "endLine": 18,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 18,
+            "endLine": 16,
+            "endColumn": 33
+          }
+        },
+        {
+          "name": "with-thinking",
+          "startLine": 19,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 11,
+            "endLine": 20,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "finished-spans",
+          "startLine": 22,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 34,
+            "endLine": 24,
+            "endColumn": 48
+          }
+        },
+        {
+          "name": "filter-map",
+          "startLine": 26,
+          "endLine": 26,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 41,
+            "endLine": 26,
+            "endColumn": 51
+          }
+        }
+      ]
+    },
+    "vault_stream_test.rb": {
+      "regions": [
+        {
+          "name": "gen-ai-request-stream",
+          "startLine": 14,
+          "endLine": 20,
+          "focus": {
+            "startLine": 18,
+            "startColumn": 46,
+            "endLine": 18,
+            "endColumn": 67
+          }
+        }
+      ]
+    }
+  }
+}

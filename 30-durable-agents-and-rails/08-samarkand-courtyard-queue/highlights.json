@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "courtyard_queue.rb": {
+      "regions": [
+        {
+          "name": "after-tool-result",
+          "startLine": 51,
+          "endLine": 54,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 12,
+            "endLine": 53,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "waiting",
+          "startLine": 55,
+          "endLine": 57,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 73,
+            "endLine": 55,
+            "endColumn": 81
+          }
+        },
+        {
+          "name": "ask-later",
+          "startLine": 61,
+          "endLine": 64,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 10,
+            "endLine": 62,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "each-with-object",
+          "startLine": 65,
+          "endLine": 69,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 32,
+            "endLine": 66,
+            "endColumn": 48
+          }
+        }
+      ]
+    }
+  }
+}

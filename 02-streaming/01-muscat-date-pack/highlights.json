@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "date_dictation.rb": {
+      "regions": [
+        {
+          "name": "with-instructions",
+          "startLine": 66,
+          "endLine": 68,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 11,
+            "endLine": 67,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 70,
+          "endLine": 73,
+          "focus": {
+            "startLine": 71,
+            "startColumn": 21,
+            "endLine": 71,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "chunk-tokens",
+          "startLine": 74,
+          "endLine": 81,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 24,
+            "endLine": 76,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "message-content",
+          "startLine": 84,
+          "endLine": 92,
+          "focus": {
+            "startLine": 85,
+            "startColumn": 16,
+            "endLine": 85,
+            "endColumn": 31
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "funicular_sources.rb": {
+      "regions": [
+        {
+          "name": "refine",
+          "startLine": 12,
+          "endLine": 17,
+          "focus": {
+            "startLine": 13,
+            "startColumn": 4,
+            "endLine": 13,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "research",
+          "startLine": 22,
+          "endLine": 27,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 44,
+            "endLine": 22,
+            "endColumn": 52
+          }
+        },
+        {
+          "name": "each-with-object",
+          "startLine": 28,
+          "endLine": 30,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 31,
+            "endLine": 28,
+            "endColumn": 47
+          }
+        }
+      ]
+    }
+  }
+}

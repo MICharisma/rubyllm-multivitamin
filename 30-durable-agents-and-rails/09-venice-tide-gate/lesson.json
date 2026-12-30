@@ -1,0 +1,58 @@
+{
+  "title": "Venice tide gate",
+  "source": "tide_gate.rb",
+  "steps": [
+    {
+      "label": "Leave the staff reading at a tool boundary",
+      "api": "step",
+      "regions": [
+        {
+          "name": "step",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Check the raw log’s available tools",
+      "api": "WatchLog.find",
+      "regions": [
+        {
+          "name": "watchlog-find",
+          "role": "primary"
+        },
+        {
+          "name": "step",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reload with the agent configuration and read pending names",
+      "api": "TideKeeper.find",
+      "regions": [
+        {
+          "name": "tidekeeper-find",
+          "role": "primary"
+        },
+        {
+          "name": "watchlog-find",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Finish the report for the same barge",
+      "api": "complete",
+      "regions": [
+        {
+          "name": "complete",
+          "role": "primary"
+        },
+        {
+          "name": "tidekeeper-find",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

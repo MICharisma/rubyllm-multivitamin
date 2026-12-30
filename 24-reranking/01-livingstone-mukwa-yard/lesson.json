@@ -1,0 +1,44 @@
+{
+  "title": "Livingstone mukwa yard",
+  "source": "mukwa_yard.rb",
+  "steps": [
+    {
+      "label": "Rank the mukwa yard notes against the order",
+      "api": "RubyLLM.rerank",
+      "regions": [
+        {
+          "name": "rubyllm-rerank",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Take the best match in relevance order",
+      "api": "first",
+      "regions": [
+        {
+          "name": "first",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-rerank",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read its original index, wording and score",
+      "api": "score",
+      "regions": [
+        {
+          "name": "score",
+          "role": "primary"
+        },
+        {
+          "name": "first",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

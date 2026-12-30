@@ -1,0 +1,72 @@
+{
+  "title": "Kiruna skip-hoist relief",
+  "source": "skip_relief.rb",
+  "steps": [
+    {
+      "label": "Require the posted skip card",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Capture the assembled arguments at the call boundary",
+      "api": "before_tool_call",
+      "regions": [
+        {
+          "name": "before-tool-call",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Inspect incomplete argument fragments without running them",
+      "api": "tool_calls",
+      "regions": [
+        {
+          "name": "tool-calls",
+          "role": "primary"
+        },
+        {
+          "name": "before-tool-call",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Wait for the tool and two spoken pieces before stopping",
+      "api": "cancel",
+      "regions": [
+        {
+          "name": "cancel",
+          "role": "primary"
+        },
+        {
+          "name": "before-tool-call",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check for a tool message even after cancellation",
+      "api": "CancelledError",
+      "regions": [
+        {
+          "name": "cancellederror",
+          "role": "primary"
+        },
+        {
+          "name": "cancel",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

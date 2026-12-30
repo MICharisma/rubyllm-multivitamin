@@ -1,0 +1,44 @@
+{
+  "title": "Faenza maiolica-bowl tool then rebatch",
+  "source": "maiolica_bowl.rb",
+  "steps": [
+    {
+      "label": "Put the maiolica lookup on the transcript first",
+      "api": "with_tool_options",
+      "regions": [
+        {
+          "name": "with-tool-options",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Queue a follow-up and check the waiting role",
+      "api": "ask_later",
+      "regions": [
+        {
+          "name": "ask-later",
+          "role": "primary"
+        },
+        {
+          "name": "with-tool-options",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Submit the chat with its existing tool history",
+      "api": "RubyLLM.batch",
+      "regions": [
+        {
+          "name": "rubyllm-batch",
+          "role": "primary"
+        },
+        {
+          "name": "ask-later",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

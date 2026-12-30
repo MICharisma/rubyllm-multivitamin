@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "leaf_compact.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 66,
+          "endLine": 70,
+          "focus": {
+            "startLine": 68,
+            "startColumn": 16,
+            "endLine": 68,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "ask-2",
+          "startLine": 71,
+          "endLine": 72,
+          "focus": {
+            "startLine": 71,
+            "startColumn": 21,
+            "endLine": 71,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "messages",
+          "startLine": 74,
+          "endLine": 76,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 11,
+            "endLine": 76,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "length",
+          "startLine": 77,
+          "endLine": 79,
+          "focus": {
+            "startLine": 78,
+            "startColumn": 33,
+            "endLine": 78,
+            "endColumn": 39
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 87,
+          "endLine": 90,
+          "focus": {
+            "startLine": 89,
+            "startColumn": 29,
+            "endLine": 89,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

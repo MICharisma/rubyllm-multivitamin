@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "market_tenants.rb": {
+      "regions": [
+        {
+          "name": "with-usage-owner",
+          "startLine": 69,
+          "endLine": 72,
+          "focus": {
+            "startLine": 70,
+            "startColumn": 16,
+            "endLine": 70,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 73,
+          "endLine": 76,
+          "focus": {
+            "startLine": 74,
+            "startColumn": 22,
+            "endLine": 74,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "proc-call",
+          "startLine": 78,
+          "endLine": 79,
+          "focus": {
+            "startLine": 78,
+            "startColumn": 32,
+            "endLine": 78,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "cost-aggregate",
+          "startLine": 84,
+          "endLine": 86,
+          "focus": {
+            "startLine": 86,
+            "startColumn": 34,
+            "endLine": 86,
+            "endColumn": 48
+          }
+        },
+        {
+          "name": "usage-entries",
+          "startLine": 89,
+          "endLine": 91,
+          "focus": {
+            "startLine": 89,
+            "startColumn": 30,
+            "endLine": 89,
+            "endColumn": 43
+          }
+        }
+      ]
+    }
+  }
+}

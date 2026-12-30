@@ -1,0 +1,58 @@
+{
+  "title": "Luang Prabang ferry ledger",
+  "source": "ferry_ledger.rb",
+  "steps": [
+    {
+      "label": "Observe which turns receive a reply",
+      "api": "after_message",
+      "regions": [
+        {
+          "name": "after-message",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Estimate the queued ferry notice and sample the callback log",
+      "api": "count_tokens",
+      "regions": [
+        {
+          "name": "count-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "after-message",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Obtain the real input and output counts",
+      "api": "complete",
+      "regions": [
+        {
+          "name": "complete",
+          "role": "primary"
+        },
+        {
+          "name": "count-tokens",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare estimated input with the completed ledger",
+      "api": "sum",
+      "regions": [
+        {
+          "name": "sum",
+          "role": "primary"
+        },
+        {
+          "name": "complete",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

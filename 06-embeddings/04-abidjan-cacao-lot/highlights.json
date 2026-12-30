@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "cacao_vectors.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "startLine": 38,
+          "endLine": 39,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 16,
+            "endLine": 39,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "dimensions",
+          "startLine": 40,
+          "endLine": 40,
+          "focus": {
+            "startLine": 40,
+            "startColumn": 48,
+            "endLine": 40,
+            "endColumn": 58
+          }
+        },
+        {
+          "name": "length",
+          "startLine": 42,
+          "endLine": 47,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 16,
+            "endLine": 43,
+            "endColumn": 22
+          }
+        }
+      ]
+    }
+  }
+}

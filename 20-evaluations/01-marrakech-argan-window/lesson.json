@@ -1,0 +1,44 @@
+{
+  "title": "Marrakech argan return window",
+  "source": "argan_window.rb",
+  "steps": [
+    {
+      "label": "Pair the Marrakech return cases with a grader",
+      "api": "dataset",
+      "regions": [
+        {
+          "name": "dataset",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Ask the case question under the posted rules",
+      "api": "perform",
+      "regions": [
+        {
+          "name": "perform",
+          "role": "primary"
+        },
+        {
+          "name": "dataset",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Execute the cases after configuration",
+      "api": "run",
+      "regions": [
+        {
+          "name": "run",
+          "role": "primary"
+        },
+        {
+          "name": "perform",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "title": "Alexandria papyrus reject",
+  "source": "papyrus_reject.rb",
+  "steps": [
+    {
+      "label": "Catch the provider’s schema rejection",
+      "api": "rescue",
+      "regions": [
+        {
+          "name": "rescue",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Let the corrected notice carry an unknown findspot",
+      "api": "any_of",
+      "regions": [
+        {
+          "name": "any-of",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Retry with the corrected schema",
+      "api": "with_schema",
+      "regions": [
+        {
+          "name": "with-schema",
+          "role": "primary"
+        },
+        {
+          "name": "any-of",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Reject a blank shelfmark even after parsing succeeds",
+      "api": "MissingShelfmark",
+      "regions": [
+        {
+          "name": "missingshelfmark",
+          "role": "primary"
+        },
+        {
+          "name": "with-schema",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the rejected attempt beside the accepted notice",
+      "api": "parsed",
+      "regions": [
+        {
+          "name": "parsed",
+          "role": "primary"
+        },
+        {
+          "name": "with-schema",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

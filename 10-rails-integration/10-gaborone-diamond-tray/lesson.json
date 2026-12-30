@@ -1,0 +1,72 @@
+{
+  "title": "Gaborone diamond-tray empty",
+  "source": "empty_tray.rb",
+  "steps": [
+    {
+      "label": "Require text in a second model on the same table",
+      "api": "validates",
+      "regions": [
+        {
+          "name": "validates",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Persist an empty placeholder through the ordinary model",
+      "api": "create!",
+      "regions": [
+        {
+          "name": "create",
+          "role": "primary"
+        },
+        {
+          "name": "validates",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Try the same insert through the stricter model",
+      "api": "RecordInvalid",
+      "regions": [
+        {
+          "name": "recordinvalid",
+          "role": "primary"
+        },
+        {
+          "name": "create",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Complete the tray request on the original log",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "recordinvalid",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check that the original placeholder was saved",
+      "api": "persisted?",
+      "regions": [
+        {
+          "name": "persisted",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

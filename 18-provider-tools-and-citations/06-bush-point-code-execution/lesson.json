@@ -1,0 +1,44 @@
+{
+  "title": "Bush Point code execution",
+  "source": "staff_interp.rb",
+  "steps": [
+    {
+      "label": "Give the provider the Bush Point calculation",
+      "api": "with_provider_tools",
+      "regions": [
+        {
+          "name": "with-provider-tools",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Look for an execution call in the response",
+      "api": "server_tool_calls",
+      "regions": [
+        {
+          "name": "server-tool-calls",
+          "role": "primary"
+        },
+        {
+          "name": "with-provider-tools",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Compare billed tool use with conversation roles",
+      "api": "server_tool_use",
+      "regions": [
+        {
+          "name": "server-tool-use",
+          "role": "primary"
+        },
+        {
+          "name": "server-tool-calls",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

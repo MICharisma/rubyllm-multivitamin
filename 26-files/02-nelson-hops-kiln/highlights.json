@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "hops_kiln.rb": {
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "startLine": 14,
+          "endLine": 14,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 12,
+            "endLine": 14,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "rubyllm-upload",
+          "startLine": 21,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 63,
+            "endLine": 21,
+            "endColumn": 70
+          }
+        },
+        {
+          "name": "byte-size",
+          "startLine": 24,
+          "endLine": 28,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 8,
+            "endLine": 27,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

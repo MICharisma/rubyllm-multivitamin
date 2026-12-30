@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "guadameci.rb": {
+      "regions": [
+        {
+          "name": "with-thinking",
+          "startLine": 45,
+          "endLine": 47,
+          "focus": {
+            "startLine": 45,
+            "startColumn": 11,
+            "endLine": 45,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 48,
+          "endLine": 48,
+          "focus": {
+            "startLine": 48,
+            "startColumn": 23,
+            "endLine": 48,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "signature",
+          "startLine": 50,
+          "endLine": 53,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 16,
+            "endLine": 53,
+            "endColumn": 25
+          }
+        },
+        {
+          "name": "tokens",
+          "startLine": 54,
+          "endLine": 57,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 16,
+            "endLine": 54,
+            "endColumn": 22
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Kigali drone corridor check",
+  "source": "corridor_check.rb",
+  "steps": [
+    {
+      "label": "Take a note on every corridor check",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Record token counters as they arrive",
+      "api": "Chunk#tokens",
+      "regions": [
+        {
+          "name": "chunk-tokens",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Read final usage and cost from the complete message",
+      "api": "Message#cost",
+      "regions": [
+        {
+          "name": "message-cost",
+          "role": "primary"
+        },
+        {
+          "name": "chunk-tokens",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

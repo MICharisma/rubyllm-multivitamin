@@ -1,0 +1,58 @@
+{
+  "title": "Lalibela manuscript refusal",
+  "source": "manuscript_refusal.rb",
+  "steps": [
+    {
+      "label": "Describe the two manuscript operations separately",
+      "api": "lambda",
+      "regions": [
+        {
+          "name": "lambda",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Call each and require a refusal",
+      "api": "each_with_object",
+      "regions": [
+        {
+          "name": "each-with-object",
+          "role": "primary"
+        },
+        {
+          "name": "lambda",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Match the message to the missing capability",
+      "api": "case/in",
+      "regions": [
+        {
+          "name": "case-in",
+          "role": "primary"
+        },
+        {
+          "name": "each-with-object",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Save the diagnosis under its operation",
+      "api": "refusals",
+      "regions": [
+        {
+          "name": "refusals",
+          "role": "primary"
+        },
+        {
+          "name": "case-in",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

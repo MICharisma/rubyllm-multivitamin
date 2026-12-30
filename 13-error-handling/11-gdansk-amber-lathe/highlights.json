@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "amber_retries.rb": {
+      "regions": [
+        {
+          "name": "with-timeout-server",
+          "startLine": 41,
+          "endLine": 43,
+          "focus": {
+            "startLine": 41,
+            "startColumn": 37,
+            "endLine": 41,
+            "endColumn": 56
+          }
+        },
+        {
+          "name": "max-retries",
+          "startLine": 44,
+          "endLine": 50,
+          "focus": {
+            "startLine": 44,
+            "startColumn": 17,
+            "endLine": 44,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 51,
+          "endLine": 57,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 13,
+            "endLine": 57,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "timeouterror",
+          "startLine": 58,
+          "endLine": 60,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 22,
+            "endLine": 58,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "hits",
+          "startLine": 62,
+          "endLine": 66,
+          "focus": {
+            "startLine": 64,
+            "startColumn": 8,
+            "endLine": 64,
+            "endColumn": 12
+          }
+        }
+      ]
+    }
+  }
+}

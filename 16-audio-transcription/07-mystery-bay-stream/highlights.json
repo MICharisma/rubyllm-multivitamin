@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "mystery_stream.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-transcribe",
+          "startLine": 24,
+          "endLine": 25,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 13,
+            "endLine": 25,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "delta",
+          "startLine": 26,
+          "endLine": 32,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 28,
+            "endLine": 29,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "filter-map",
+          "startLine": 34,
+          "endLine": 39,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 30,
+            "endLine": 38,
+            "endColumn": 40
+          }
+        }
+      ]
+    }
+  }
+}

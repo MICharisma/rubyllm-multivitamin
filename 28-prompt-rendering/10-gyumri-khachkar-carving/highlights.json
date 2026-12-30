@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "khachkar.rb": {
+      "regions": [
+        {
+          "name": "render-prompt",
+          "startLine": 19,
+          "endLine": 20,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 31,
+            "endLine": 20,
+            "endColumn": 44
+          }
+        },
+        {
+          "name": "render-prompt-2",
+          "startLine": 21,
+          "endLine": 25,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 27,
+            "endLine": 21,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 26,
+          "endLine": 29,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 21,
+            "endLine": 29,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "result-new",
+          "startLine": 30,
+          "endLine": 30,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 8,
+            "endLine": 30,
+            "endColumn": 18
+          }
+        }
+      ]
+    }
+  }
+}

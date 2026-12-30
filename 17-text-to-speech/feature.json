@@ -1,0 +1,30 @@
+{
+  "feature": "text-to-speech",
+  "title": "Text to speech",
+  "covers": [
+    "HAIL",
+    "RubyLLM.speak",
+    "mime_type",
+    "voice",
+    "save",
+    "byteslice",
+    "Method#to_proc",
+    "speech",
+    "join",
+    "map",
+    "RubyLLM.context",
+    "speak",
+    "default_speech_model",
+    "ask",
+    "to_blob",
+    "INSTRUCTIONS",
+    "provider_options",
+    "speed",
+    "format",
+    "tokens",
+    "cost",
+    "getbyte",
+    "File.binread",
+    "BadRequestError"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "title": "Avarua tivaevae square",
+  "source": "tivaevae_square.rb",
+  "steps": [
+    {
+      "label": "Resolve the tivaevae image",
+      "api": "File.expand_path",
+      "regions": [
+        {
+          "name": "file-expand-path",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Submit a square without accompanying text",
+      "api": "RubyLLM.moderate",
+      "regions": [
+        {
+          "name": "rubyllm-moderate",
+          "role": "primary"
+        },
+        {
+          "name": "file-expand-path",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the image result and model",
+      "api": "flagged?",
+      "regions": [
+        {
+          "name": "flagged",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-moderate",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

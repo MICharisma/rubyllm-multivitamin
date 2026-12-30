@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "files": {
+    "windcatcher_draft.rb": {
+      "regions": [
+        {
+          "name": "heredoc",
+          "startLine": 24,
+          "endLine": 29,
+          "focus": {
+            "startLine": 25,
+            "startColumn": 6,
+            "endLine": 25,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "save",
+          "startLine": 40,
+          "endLine": 42,
+          "focus": {
+            "startLine": 42,
+            "startColumn": 13,
+            "endLine": 42,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "json-parse",
+          "startLine": 43,
+          "endLine": 43,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 52,
+            "endLine": 43,
+            "endColumn": 62
+          }
+        }
+      ]
+    },
+    "windcatcher_draft_test.rb": {
+      "regions": [
+        {
+          "name": "dig",
+          "startLine": 13,
+          "endLine": 18,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 58,
+            "endLine": 15,
+            "endColumn": 61
+          }
+        }
+      ]
+    }
+  }
+}

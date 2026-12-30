@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "curing_note.rb": {
+      "regions": [
+        {
+          "name": "heredoc",
+          "startLine": 16,
+          "endLine": 22,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 14
+          }
+        },
+        {
+          "name": "rubyllm-embed",
+          "startLine": 35,
+          "endLine": 35,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 18,
+            "endLine": 35,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "vectors",
+          "startLine": 38,
+          "endLine": 42,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 8,
+            "endLine": 38,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "models-embed",
+          "startLine": 46,
+          "endLine": 48,
+          "focus": {
+            "startLine": 47,
+            "startColumn": 20,
+            "endLine": 47,
+            "endColumn": 32
+          }
+        }
+      ]
+    }
+  }
+}

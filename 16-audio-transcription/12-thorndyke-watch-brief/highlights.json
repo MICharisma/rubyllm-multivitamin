@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "thorndyke_brief.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-transcribe",
+          "startLine": 28,
+          "endLine": 28,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 13,
+            "endLine": 28,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "with-instructions",
+          "startLine": 29,
+          "endLine": 31,
+          "focus": {
+            "startLine": 30,
+            "startColumn": 11,
+            "endLine": 30,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 32,
+          "endLine": 32,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 66,
+            "endLine": 32,
+            "endColumn": 75
+          }
+        },
+        {
+          "name": "content",
+          "startLine": 34,
+          "endLine": 39,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 21,
+            "endLine": 36,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

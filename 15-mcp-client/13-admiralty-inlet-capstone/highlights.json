@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "watch_capstone.rb": {
+      "regions": [
+        {
+          "name": "prefix",
+          "startLine": 17,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 4,
+            "endLine": 20,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "resource",
+          "startLine": 53,
+          "endLine": 53,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 19,
+            "endLine": 53,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "with-mcp",
+          "startLine": 58,
+          "endLine": 59,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 11,
+            "endLine": 58,
+            "endColumn": 19
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 60,
+          "endLine": 60,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 37,
+            "endLine": 60,
+            "endColumn": 42
+          }
+        },
+        {
+          "name": "messages",
+          "startLine": 62,
+          "endLine": 69,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 20,
+            "endLine": 65,
+            "endColumn": 28
+          }
+        }
+      ]
+    }
+  }
+}

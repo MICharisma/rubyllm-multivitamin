@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "tweed_mill.rb": {
+      "regions": [
+        {
+          "name": "rubyllm-embed",
+          "startLine": 31,
+          "endLine": 31,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 18,
+            "endLine": 31,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "rubyllm-rerank",
+          "startLine": 32,
+          "endLine": 33,
+          "focus": {
+            "startLine": 32,
+            "startColumn": 15,
+            "endLine": 32,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "vectors",
+          "startLine": 36,
+          "endLine": 40,
+          "focus": {
+            "startLine": 38,
+            "startColumn": 37,
+            "endLine": 38,
+            "endColumn": 44
+          }
+        }
+      ]
+    }
+  }
+}

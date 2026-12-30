@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "teff_mill.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 54,
+          "endLine": 55,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 21,
+            "endLine": 54,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "tokens",
+          "startLine": 60,
+          "endLine": 61,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 31,
+            "endLine": 60,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "chat-tokens",
+          "startLine": 62,
+          "endLine": 64,
+          "focus": {
+            "startLine": 62,
+            "startColumn": 20,
+            "endLine": 62,
+            "endColumn": 31
+          }
+        }
+      ]
+    }
+  }
+}

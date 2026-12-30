@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "acai_lot.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 52,
+          "endLine": 55,
+          "focus": {
+            "startLine": 55,
+            "startColumn": 21,
+            "endLine": 55,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "ask-2",
+          "startLine": 57,
+          "endLine": 60,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 23,
+            "endLine": 60,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "tokens",
+          "startLine": 65,
+          "endLine": 68,
+          "focus": {
+            "startLine": 65,
+            "startColumn": 23,
+            "endLine": 65,
+            "endColumn": 29
+          }
+        }
+      ]
+    }
+  }
+}

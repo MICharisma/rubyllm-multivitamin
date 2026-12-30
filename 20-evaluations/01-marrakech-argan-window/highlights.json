@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "argan_window.rb": {
+      "regions": [
+        {
+          "name": "dataset",
+          "startLine": 15,
+          "endLine": 17,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 11
+          }
+        },
+        {
+          "name": "perform",
+          "startLine": 27,
+          "endLine": 32,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 8,
+            "endLine": 27,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "run",
+          "startLine": 34,
+          "endLine": 37,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 6,
+            "endLine": 36,
+            "endColumn": 9
+          }
+        }
+      ]
+    }
+  }
+}

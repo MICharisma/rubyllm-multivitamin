@@ -1,0 +1,30 @@
+{
+  "feature": "batches",
+  "title": "Batches",
+  "covers": [
+    "ask_later",
+    "RubyLLM.batch",
+    "complete?",
+    "Batch.find",
+    "status",
+    "map",
+    "messages",
+    "with_tool_options",
+    "Hash",
+    "embed_later",
+    "results",
+    "ArgumentError",
+    "refresh",
+    "tokens",
+    "cancel",
+    "cancelled?",
+    "rescue",
+    "create!",
+    "find_by!",
+    "chat_ids",
+    "with_headers",
+    "render",
+    "transform_values",
+    "statuses"
+  ]
+}

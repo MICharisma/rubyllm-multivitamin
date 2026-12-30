@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "ukulele_fallback.rb": {
+      "regions": [
+        {
+          "name": "badrequesterror",
+          "startLine": 50,
+          "endLine": 53,
+          "focus": {
+            "startLine": 53,
+            "startColumn": 56,
+            "endLine": 53,
+            "endColumn": 71
+          }
+        },
+        {
+          "name": "message-model",
+          "startLine": 56,
+          "endLine": 60,
+          "focus": {
+            "startLine": 60,
+            "startColumn": 40,
+            "endLine": 60,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "with-fallbacks",
+          "startLine": 74,
+          "endLine": 78,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 13,
+            "endLine": 75,
+            "endColumn": 27
+          }
+        },
+        {
+          "name": "attempt-new",
+          "startLine": 80,
+          "endLine": 84,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 6,
+            "endLine": 81,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

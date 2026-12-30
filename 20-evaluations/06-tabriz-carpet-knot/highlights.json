@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "carpet_knot.rb": {
+      "regions": [
+        {
+          "name": "probability",
+          "startLine": 12,
+          "endLine": 15,
+          "focus": {
+            "startLine": 14,
+            "startColumn": 4,
+            "endLine": 14,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "evaluator",
+          "startLine": 17,
+          "endLine": 20,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 4,
+            "endLine": 19,
+            "endColumn": 13
+          }
+        },
+        {
+          "name": "heredoc",
+          "startLine": 28,
+          "endLine": 33,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 6,
+            "endLine": 29,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 34,
+          "endLine": 38,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 11,
+            "endLine": 37,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}

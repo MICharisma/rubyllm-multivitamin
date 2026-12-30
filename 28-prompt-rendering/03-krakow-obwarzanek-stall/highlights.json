@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "obwarzanek.rb": {
+      "regions": [
+        {
+          "name": "in-root",
+          "startLine": 21,
+          "endLine": 21,
+          "focus": {
+            "startLine": 21,
+            "startColumn": 28,
+            "endLine": 21,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "render-prompt",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 27,
+            "endLine": 22,
+            "endColumn": 40
+          }
+        },
+        {
+          "name": "with-instructions",
+          "startLine": 23,
+          "endLine": 26,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 13,
+            "endLine": 24,
+            "endColumn": 30
+          }
+        }
+      ]
+    }
+  }
+}

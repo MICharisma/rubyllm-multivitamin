@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "lagoon_store.rb": {
+      "regions": [
+        {
+          "name": "badrequesterror",
+          "startLine": 51,
+          "endLine": 56,
+          "focus": {
+            "startLine": 54,
+            "startColumn": 22,
+            "endLine": 54,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "upload",
+          "startLine": 58,
+          "endLine": 65,
+          "focus": {
+            "startLine": 58,
+            "startColumn": 6,
+            "endLine": 58,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "vector-store-ids",
+          "startLine": 67,
+          "endLine": 70,
+          "focus": {
+            "startLine": 69,
+            "startColumn": 46,
+            "endLine": 69,
+            "endColumn": 62
+          }
+        },
+        {
+          "name": "source-id",
+          "startLine": 75,
+          "endLine": 79,
+          "focus": {
+            "startLine": 76,
+            "startColumn": 17,
+            "endLine": 76,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "ensure",
+          "startLine": 81,
+          "endLine": 83,
+          "focus": {
+            "startLine": 81,
+            "startColumn": 4,
+            "endLine": 81,
+            "endColumn": 10
+          }
+        }
+      ]
+    }
+  }
+}

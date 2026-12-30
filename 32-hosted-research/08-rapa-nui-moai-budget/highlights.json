@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "moai_budget.rb": {
+      "regions": [
+        {
+          "name": "wait",
+          "startLine": 15,
+          "endLine": 19,
+          "focus": {
+            "startLine": 19,
+            "startColumn": 5,
+            "endLine": 19,
+            "endColumn": 10
+          }
+        },
+        {
+          "name": "job-status",
+          "startLine": 20,
+          "endLine": 21,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 24,
+            "endLine": 20,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "incomplete",
+          "startLine": 22,
+          "endLine": 23,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 17,
+            "endLine": 22,
+            "endColumn": 28
+          }
+        },
+        {
+          "name": "completed",
+          "startLine": 24,
+          "endLine": 25,
+          "focus": {
+            "startLine": 24,
+            "startColumn": 17,
+            "endLine": 24,
+            "endColumn": 27
+          }
+        }
+      ]
+    }
+  }
+}

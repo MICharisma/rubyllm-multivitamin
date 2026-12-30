@@ -1,0 +1,58 @@
+{
+  "title": "Juan de Fuca chart handoff",
+  "source": "chart_handoff.rb",
+  "steps": [
+    {
+      "label": "File the chart correction",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Give the buoy clerk the existing conversation",
+      "api": "new",
+      "regions": [
+        {
+          "name": "new",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Write a ticket based on that correction",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask-3",
+          "role": "primary"
+        },
+        {
+          "name": "new",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check chat identity and the second clerk’s instructions",
+      "api": "equal?",
+      "regions": [
+        {
+          "name": "equal",
+          "role": "primary"
+        },
+        {
+          "name": "ask-3",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

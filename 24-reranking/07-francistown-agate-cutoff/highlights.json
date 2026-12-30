@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "agate_cutoff.rb": {
+      "regions": [
+        {
+          "name": "score",
+          "startLine": 30,
+          "endLine": 32,
+          "focus": {
+            "startLine": 31,
+            "startColumn": 33,
+            "endLine": 31,
+            "endColumn": 38
+          }
+        },
+        {
+          "name": "partition",
+          "startLine": 33,
+          "endLine": 33,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 37,
+            "endLine": 33,
+            "endColumn": 46
+          }
+        },
+        {
+          "name": "lambda",
+          "startLine": 34,
+          "endLine": 34,
+          "focus": {
+            "startLine": 34,
+            "startColumn": 14,
+            "endLine": 34,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "map",
+          "startLine": 36,
+          "endLine": 39,
+          "focus": {
+            "startLine": 37,
+            "startColumn": 23,
+            "endLine": 37,
+            "endColumn": 29
+          }
+        }
+      ]
+    }
+  }
+}

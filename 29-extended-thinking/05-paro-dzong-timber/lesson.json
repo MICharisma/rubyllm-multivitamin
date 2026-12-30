@@ -1,0 +1,44 @@
+{
+  "title": "Paro dzong timber",
+  "source": "dzong.rb",
+  "steps": [
+    {
+      "label": "Request low effort and omit display text",
+      "api": "with_thinking",
+      "regions": [
+        {
+          "name": "with-thinking",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Read the timber card",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        },
+        {
+          "name": "with-thinking",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check which fields accompany the visible answer",
+      "api": "signature",
+      "regions": [
+        {
+          "name": "signature",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

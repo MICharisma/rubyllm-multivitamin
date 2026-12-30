@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "carillon_tape.rb": {
+      "regions": [
+        {
+          "name": "attachment-new",
+          "startLine": 39,
+          "endLine": 39,
+          "focus": {
+            "startLine": 39,
+            "startColumn": 22,
+            "endLine": 39,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 41,
+          "endLine": 46,
+          "focus": {
+            "startLine": 43,
+            "startColumn": 32,
+            "endLine": 43,
+            "endColumn": 37
+          }
+        },
+        {
+          "name": "response",
+          "startLine": 48,
+          "endLine": 55,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 8,
+            "endLine": 51,
+            "endColumn": 16
+          }
+        }
+      ]
+    }
+  }
+}

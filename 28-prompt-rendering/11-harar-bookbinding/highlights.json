@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "bookbinding.rb": {
+      "regions": [
+        {
+          "name": "instructions",
+          "startLine": 14,
+          "endLine": 18,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 17,
+            "endLine": 17,
+            "endColumn": 29
+          }
+        },
+        {
+          "name": "slice",
+          "startLine": 28,
+          "endLine": 30,
+          "focus": {
+            "startLine": 29,
+            "startColumn": 25,
+            "endLine": 29,
+            "endColumn": 30
+          }
+        },
+        {
+          "name": "find",
+          "startLine": 31,
+          "endLine": 33,
+          "focus": {
+            "startLine": 33,
+            "startColumn": 32,
+            "endLine": 33,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "content",
+          "startLine": 35,
+          "endLine": 38,
+          "focus": {
+            "startLine": 35,
+            "startColumn": 23,
+            "endLine": 35,
+            "endColumn": 30
+          }
+        }
+      ]
+    }
+  }
+}

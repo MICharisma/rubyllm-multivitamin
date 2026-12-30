@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "files": {
+    "stitch_tickets.rb": {
+      "regions": [
+        {
+          "name": "has-many",
+          "startLine": 16,
+          "endLine": 19,
+          "focus": {
+            "startLine": 16,
+            "startColumn": 4,
+            "endLine": 16,
+            "endColumn": 12
+          }
+        },
+        {
+          "name": "acts-as-chat",
+          "startLine": 20,
+          "endLine": 22,
+          "focus": {
+            "startLine": 20,
+            "startColumn": 4,
+            "endLine": 20,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "ask",
+          "startLine": 63,
+          "endLine": 66,
+          "focus": {
+            "startLine": 66,
+            "startColumn": 18,
+            "endLine": 66,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "create",
+          "startLine": 67,
+          "endLine": 67,
+          "focus": {
+            "startLine": 67,
+            "startColumn": 25,
+            "endLine": 67,
+            "endColumn": 32
+          }
+        },
+        {
+          "name": "count",
+          "startLine": 71,
+          "endLine": 75,
+          "focus": {
+            "startLine": 72,
+            "startColumn": 12,
+            "endLine": 72,
+            "endColumn": 17
+          }
+        }
+      ]
+    }
+  }
+}

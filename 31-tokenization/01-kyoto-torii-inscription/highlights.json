@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "torii_inscription.rb": {
+      "regions": [
+        {
+          "name": "remaining",
+          "startLine": 13,
+          "endLine": 16,
+          "focus": {
+            "startLine": 15,
+            "startColumn": 8,
+            "endLine": 15,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "inscription",
+          "startLine": 22,
+          "endLine": 22,
+          "focus": {
+            "startLine": 22,
+            "startColumn": 4,
+            "endLine": 22,
+            "endColumn": 15
+          }
+        },
+        {
+          "name": "rubyllm-tokenize",
+          "startLine": 23,
+          "endLine": 25,
+          "focus": {
+            "startLine": 23,
+            "startColumn": 19,
+            "endLine": 23,
+            "endColumn": 35
+          }
+        },
+        {
+          "name": "inscription-new",
+          "startLine": 26,
+          "endLine": 26,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 4,
+            "endLine": 26,
+            "endColumn": 19
+          }
+        }
+      ]
+    }
+  }
+}

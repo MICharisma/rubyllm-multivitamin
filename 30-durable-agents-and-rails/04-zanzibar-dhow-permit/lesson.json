@@ -1,0 +1,58 @@
+{
+  "title": "Zanzibar dhow permit",
+  "source": "dhow_permit.rb",
+  "steps": [
+    {
+      "label": "Stage Mwangaza’s application and drain the queue",
+      "api": "perform_later",
+      "regions": [
+        {
+          "name": "perform-later",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Reopen the permit that stopped the job",
+      "api": "pending_approvals",
+      "regions": [
+        {
+          "name": "pending-approvals",
+          "role": "primary"
+        },
+        {
+          "name": "perform-later",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Authorize that call ID and enqueue the continuation",
+      "api": "approve",
+      "regions": [
+        {
+          "name": "approve",
+          "role": "primary"
+        },
+        {
+          "name": "pending-approvals",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Check the saved approval and resulting tool entry",
+      "api": "reload",
+      "regions": [
+        {
+          "name": "reload",
+          "role": "primary"
+        },
+        {
+          "name": "approve",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

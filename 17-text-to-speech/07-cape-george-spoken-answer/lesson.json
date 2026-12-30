@@ -1,0 +1,44 @@
+{
+  "title": "Cape George spoken chat answer",
+  "source": "cape_george_answer.rb",
+  "steps": [
+    {
+      "label": "Ask the Cape George clerk for the wording",
+      "api": "ask",
+      "regions": [
+        {
+          "name": "ask",
+          "role": "primary"
+        }
+      ]
+    },
+    {
+      "label": "Speak the clerk’s actual reply",
+      "api": "RubyLLM.speak",
+      "regions": [
+        {
+          "name": "rubyllm-speak",
+          "role": "primary"
+        },
+        {
+          "name": "ask",
+          "role": "setup"
+        }
+      ]
+    },
+    {
+      "label": "Keep the words beside the encoded byte count",
+      "api": "to_blob",
+      "regions": [
+        {
+          "name": "to-blob",
+          "role": "primary"
+        },
+        {
+          "name": "rubyllm-speak",
+          "role": "setup"
+        }
+      ]
+    }
+  ]
+}

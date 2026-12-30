@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "indigo_halt.rb": {
+      "regions": [
+        {
+          "name": "cancel",
+          "startLine": 63,
+          "endLine": 69,
+          "focus": {
+            "startLine": 68,
+            "startColumn": 15,
+            "endLine": 68,
+            "endColumn": 21
+          }
+        },
+        {
+          "name": "cancellederror",
+          "startLine": 70,
+          "endLine": 72,
+          "focus": {
+            "startLine": 70,
+            "startColumn": 22,
+            "endLine": 70,
+            "endColumn": 36
+          }
+        },
+        {
+          "name": "usage-entries",
+          "startLine": 74,
+          "endLine": 75,
+          "focus": {
+            "startLine": 75,
+            "startColumn": 21,
+            "endLine": 75,
+            "endColumn": 34
+          }
+        },
+        {
+          "name": "reported-cost",
+          "startLine": 84,
+          "endLine": 90,
+          "focus": {
+            "startLine": 88,
+            "startColumn": 43,
+            "endLine": 88,
+            "endColumn": 56
+          }
+        }
+      ]
+    }
+  }
+}

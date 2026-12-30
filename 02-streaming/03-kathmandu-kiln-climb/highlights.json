@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "files": {
+    "kiln_climb.rb": {
+      "regions": [
+        {
+          "name": "ask",
+          "startLine": 51,
+          "endLine": 54,
+          "focus": {
+            "startLine": 51,
+            "startColumn": 21,
+            "endLine": 51,
+            "endColumn": 24
+          }
+        },
+        {
+          "name": "message-content",
+          "startLine": 56,
+          "endLine": 58,
+          "focus": {
+            "startLine": 57,
+            "startColumn": 16,
+            "endLine": 57,
+            "endColumn": 31
+          }
+        },
+        {
+          "name": "equal",
+          "startLine": 59,
+          "endLine": 62,
+          "focus": {
+            "startLine": 59,
+            "startColumn": 41,
+            "endLine": 59,
+            "endColumn": 47
+          }
+        }
+      ]
+    }
+  }
+}

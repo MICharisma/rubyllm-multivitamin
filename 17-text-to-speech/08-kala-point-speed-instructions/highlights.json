@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "files": {
+    "kala_speed.rb": {
+      "regions": [
+        {
+          "name": "instructions",
+          "startLine": 16,
+          "endLine": 17,
+          "focus": {
+            "startLine": 17,
+            "startColumn": 4,
+            "endLine": 17,
+            "endColumn": 16
+          }
+        },
+        {
+          "name": "provider-options",
+          "startLine": 23,
+          "endLine": 27,
+          "focus": {
+            "startLine": 26,
+            "startColumn": 10,
+            "endLine": 26,
+            "endColumn": 26
+          }
+        },
+        {
+          "name": "speed",
+          "startLine": 28,
+          "endLine": 31,
+          "focus": {
+            "startLine": 28,
+            "startColumn": 12,
+            "endLine": 28,
+            "endColumn": 17
+          }
+        },
+        {
+          "name": "format",
+          "startLine": 34,
+          "endLine": 36,
+          "focus": {
+            "startLine": 36,
+            "startColumn": 8,
+            "endLine": 36,
+            "endColumn": 14
+          }
+        }
+      ]
+    }
+  }
+}
