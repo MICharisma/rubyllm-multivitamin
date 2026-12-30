@@ -41,10 +41,10 @@
           "startLine": 65,
           "endLine": 72,
           "focus": {
-            "startLine": 67,
-            "startColumn": 8,
-            "endLine": 67,
-            "endColumn": 13
+            "startLine": 68,
+            "startColumn": 30,
+            "endLine": 68,
+            "endColumn": 53
           }
         }
       ]

@@ -52,10 +52,10 @@
           "startLine": 65,
           "endLine": 70,
           "focus": {
-            "startLine": 65,
-            "startColumn": 8,
-            "endLine": 70,
-            "endColumn": 9
+            "startLine": 68,
+            "startColumn": 32,
+            "endLine": 68,
+            "endColumn": 52
           }
         },
         {

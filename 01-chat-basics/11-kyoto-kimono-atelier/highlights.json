@@ -63,10 +63,10 @@
           "startLine": 93,
           "endLine": 104,
           "focus": {
-            "startLine": 93,
-            "startColumn": 8,
-            "endLine": 104,
-            "endColumn": 9
+            "startLine": 99,
+            "startColumn": 38,
+            "endLine": 99,
+            "endColumn": 59
           }
         }
       ]

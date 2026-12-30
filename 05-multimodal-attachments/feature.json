@@ -22,6 +22,8 @@
     "StringIO.new",
     "filename",
     "mime_type",
-    "map"
+    "map",
+    "filter_map",
+    "assert_includes"
   ]
 }

@@ -31,9 +31,9 @@
           "endLine": 51,
           "focus": {
             "startLine": 50,
-            "startColumn": 6,
+            "startColumn": 21,
             "endLine": 50,
-            "endColumn": 10
+            "endColumn": 31
           }
         },
         {
@@ -42,9 +42,9 @@
           "endLine": 52,
           "focus": {
             "startLine": 52,
-            "startColumn": 13,
+            "startColumn": 20,
             "endLine": 52,
-            "endColumn": 17
+            "endColumn": 30
           }
         },
         {
@@ -52,10 +52,10 @@
           "startLine": 59,
           "endLine": 63,
           "focus": {
-            "startLine": 60,
-            "startColumn": 8,
-            "endLine": 60,
-            "endColumn": 27
+            "startLine": 62,
+            "startColumn": 15,
+            "endLine": 62,
+            "endColumn": 41
           }
         }
       ]

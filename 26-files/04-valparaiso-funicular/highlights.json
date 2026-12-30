@@ -19,10 +19,10 @@
           "startLine": 23,
           "endLine": 28,
           "focus": {
-            "startLine": 23,
-            "startColumn": 6,
-            "endLine": 23,
-            "endColumn": 14
+            "startLine": 25,
+            "startColumn": 8,
+            "endLine": 25,
+            "endColumn": 24
           }
         },
         {
@@ -31,9 +31,9 @@
           "endLine": 36,
           "focus": {
             "startLine": 34,
-            "startColumn": 8,
+            "startColumn": 17,
             "endLine": 34,
-            "endColumn": 15
+            "endColumn": 30
           }
         }
       ]

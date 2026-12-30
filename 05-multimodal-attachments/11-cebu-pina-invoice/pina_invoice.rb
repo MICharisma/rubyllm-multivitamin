@@ -43,13 +43,13 @@ module CebuPinaInvoice
       chat.with_instructions(INSTRUCTIONS)
       bolt = chat.ask(BOLT_QUESTION, with: INVOICE)
       metres = chat.ask(METRES_QUESTION)
-      users = chat.messages.select { |message| message.role == :user }
-      invoice = users.first.attachments.first
+      per_turn = chat.messages.filter_map { |message| message.attachments if message.role == :user }
+      invoice = per_turn.fetch(0).fetch(0)
 
       Result.new(
         bolt: bolt.content,
         metres: metres.content,
-        attachment_counts: users.map { |message| message.attachments.length },
+        attachment_counts: per_turn.map(&:length),
         byte_size: invoice.byte_size,
         finish: metres.finish_reason,
         cost: metres.cost.total

@@ -19,10 +19,10 @@
           "startLine": 43,
           "endLine": 45,
           "focus": {
-            "startLine": 44,
-            "startColumn": 18,
-            "endLine": 44,
-            "endColumn": 21
+            "startLine": 45,
+            "startColumn": 15,
+            "endLine": 45,
+            "endColumn": 40
           }
         },
         {
@@ -30,21 +30,36 @@
           "startLine": 46,
           "endLine": 47,
           "focus": {
-            "startLine": 47,
-            "startColumn": 28,
-            "endLine": 47,
-            "endColumn": 39
+            "startLine": 46,
+            "startColumn": 31,
+            "endLine": 46,
+            "endColumn": 41
           }
         },
         {
-          "name": "byte-size",
+          "name": "count-per-turn",
           "startLine": 49,
-          "endLine": 54,
+          "endLine": 56,
           "focus": {
-            "startLine": 53,
-            "startColumn": 8,
-            "endLine": 53,
-            "endColumn": 17
+            "startLine": 52,
+            "startColumn": 27,
+            "endLine": 52,
+            "endColumn": 49
+          }
+        }
+      ]
+    },
+    "pina_invoice_test.rb": {
+      "regions": [
+        {
+          "name": "repeated-data",
+          "startLine": 24,
+          "endLine": 29,
+          "focus": {
+            "startLine": 27,
+            "startColumn": 29,
+            "endLine": 27,
+            "endColumn": 70
           }
         }
       ]
